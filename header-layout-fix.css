@@ -54,7 +54,7 @@ body.coverage-home>.site-header{
   width:40px!important;min-width:40px!important;max-width:40px!important;
   height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;
   gap:0!important;overflow:hidden!important;border:1px solid #aeb69a!important;
-  border-radius:2px!important;background:#f9f8ef!important;color:#394337!important;
+  border-radius:2px!important;background:#fffdf7!important;color:#241016!important;
   font-size:0!important;line-height:0!important;text-indent:-9999px!important;
   text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;
   transform:none!important;cursor:pointer!important;
@@ -64,12 +64,12 @@ body.coverage-home>.site-header{
 .site-header .primary-nav>.owner-sign-in-button::before{
   position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
   width:auto!important;height:auto!important;margin:0!important;padding:0!important;
-  color:#54202a!important;font:22px/1 Arial,sans-serif!important;text-indent:0!important;
+  color:#241016!important;font:700 22px/1 Arial,sans-serif!important;text-indent:0!important;text-shadow:0 0 .35px currentColor!important;
 }
-.site-header .primary-nav>a[href="search.html"]::before{content:"⌕"!important;font-size:27px!important}
-.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"✝"!important;font:21px/1 Georgia,serif!important}
-.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important;font-size:23px!important}
-.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"▤"!important;font-size:20px!important}
+.site-header .primary-nav>a[href="search.html"]::before{content:"⌕"!important;font-size:27px!important;font-weight:700!important}
+.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"✝"!important;font:700 21px/1 Georgia,serif!important}
+.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important;font-size:23px!important;font-weight:700!important}
+.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"▤"!important;font-size:20px!important;font-weight:700!important}
 .site-header .primary-nav>.owner-sign-in-button::before{content:"♙"!important;font-size:22px!important}
 .site-header .account-control{
   box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
@@ -78,14 +78,14 @@ body.coverage-home>.site-header{
 }
 .site-header .account-icon-button svg{
   display:block!important;width:19px!important;height:19px!important;flex:0 0 auto!important;
-  fill:currentColor!important;
+  fill:#241016!important;
 }
 .site-header .account-icon-button::after{content:none!important;display:none!important}
 .site-header .primary-nav>a:hover,
 .site-header .primary-nav>.header-add-record-button:hover,
 .site-header .primary-nav>.owner-sign-in-button:hover,
 .site-header .account-icon-button:hover{
-  background:#e6ead7!important;border-color:#788568!important;color:#54202a!important;
+  background:#e6ead7!important;border-color:#788568!important;color:#241016!important;
 }
 .site-header .primary-nav>a:focus-visible,
 .site-header .primary-nav>.header-add-record-button:focus-visible,
