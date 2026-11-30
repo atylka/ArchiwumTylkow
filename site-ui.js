@@ -14,6 +14,8 @@
   addLink.className = "header-add-record-button";
   addLink.dataset.addRecordLink = "";
   addLink.textContent = "Add Record";
+  addLink.setAttribute("aria-label", "Add Record");
+  addLink.title = "Add Record";
   addLink.hidden = true;
   nav.insertBefore(addLink, original);
 
@@ -22,6 +24,8 @@
   manageLink.className = "header-add-record-button";
   manageLink.dataset.manageRecordsLink = "";
   manageLink.textContent = "Manage Records";
+  manageLink.setAttribute("aria-label", "Manage Records");
+  manageLink.title = "Manage Records";
   manageLink.hidden = true;
   nav.insertBefore(manageLink, original);
 
