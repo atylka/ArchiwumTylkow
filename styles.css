@@ -10045,3 +10045,12 @@ button,.small-button,.archive-folder,.area-folder-button,.genealogy-folder-butto
   .site-header .primary-nav a,.site-header .primary-nav button{width:100%!important;justify-content:flex-start!important}
   .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Remove the stray animated hairline that leaks into the upper-left page margin. */
+html body header.site-header::before,
+html body header.site-header:before{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
