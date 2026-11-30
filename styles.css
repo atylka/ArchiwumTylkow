@@ -10084,3 +10084,14 @@ html body header.site-header:before{
 .home-place-search button{height:29px;padding:3px 9px;border:1px solid #6f202b;border-radius:2px;background:#6f202b;color:#fff;font:.76rem Georgia,serif;white-space:nowrap}
 
 .genealogy-search-grid label:has(#global-category){display:none!important}
+
+.area-search-page{width:calc(100% - 24px)!important;max-width:780px!important}
+.area-search-panel{padding:10px!important}
+.area-search-controls.geneteka-area-search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px;margin:10px 0!important}
+.area-search-controls.geneteka-area-search label{display:flex;flex-direction:column;gap:3px;font-size:.75rem}
+.area-search-controls.geneteka-area-search input{box-sizing:border-box;min-width:0;width:100%;min-height:30px;padding:4px 7px;border:1px solid #b9a78e;border-radius:2px;background:#fffdf7;font: .8rem Georgia,serif}
+.area-folder-bar{display:flex;flex-wrap:wrap;gap:3px!important;margin:9px 0!important}
+.area-folder-button{padding:5px 9px!important;min-height:28px!important;font-size:.76rem!important}
+.area-results-section .geneteka-results-table{font-size:.76rem!important}
+.area-results-section .geneteka-results-table th,.area-results-section .geneteka-results-table td{padding:5px 7px!important}
+@media(max-width:650px){.area-search-controls.geneteka-area-search{grid-template-columns:repeat(2,minmax(0,1fr))}}
