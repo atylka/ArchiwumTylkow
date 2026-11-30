@@ -20,7 +20,9 @@ function render(){
   const people=norm(peopleText(r)),title=norm(r.title),all=people+" "+title;
   if(sur&&!all.split(" ").some(w=>w.startsWith(sur)))return false;
   if(giv&&!all.split(" ").some(w=>w.startsWith(giv)))return false;
-  if(yr&&recordYear(r)!==yr)return false;
+  if(sur2&&!all.split(" ").some(w=>w.startsWith(sur2)))return false;
+  if(giv2&&!all.split(" ").some(w=>w.startsWith(giv2)))return false;
+  const recordYr=Number(recordYear(r));if(yrFrom&&(!recordYr||recordYr<Number(yrFrom)))return false;if(yrTo&&(!recordYr||recordYr>Number(yrTo)))return false;
   return true;
  });
  list.sort((a,b)=>{const da=String(a.record_date||a.registration_date||"9999"),db=String(b.record_date||b.registration_date||"9999");return da.localeCompare(db);});
@@ -49,7 +51,7 @@ function render(){
  table.append(tbody);wrap.append(table);results.append(wrap);
 }
 folderBar.addEventListener("click",e=>{const btn=e.target.closest("[data-folder]");if(!btn)return;activeFolder=btn.dataset.folder;folderBar.querySelectorAll("button").forEach(b=>{const active=b===btn;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});render();});
-[surname,given,year].forEach(input=>input.addEventListener("input",render));
+[surname,given,$("area-surname-2"),$("area-given-2"),$("area-year-from"),$("area-year-to")].forEach(input=>input.addEventListener("input",render));
 async function load(){
  if(!config.url||!config.anonKey||!window.supabase){results.textContent="Archive connection unavailable.";return;}
  const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey));
