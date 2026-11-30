@@ -17,14 +17,6 @@ body.coverage-home>.site-header{
   margin:0!important;padding:0!important;gap:12px!important;overflow:hidden!important;
   text-decoration:none!important;transform:none!important;
 }
-.site-header .monogram{
-  box-sizing:border-box!important;display:grid!important;position:static!important;
-  flex:0 0 38px!important;place-items:center!important;width:38px!important;height:38px!important;
-  max-width:38px!important;margin:0!important;padding:0!important;
-  border:1px solid #7b4d3b!important;background:transparent!important;color:#541522!important;
-  font:400 25px/1 Georgia,"Times New Roman",serif!important;
-}
-
 .site-header .wordmark-title{
   display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
   align-items:flex-start!important;justify-content:center!important;gap:2px!important;
@@ -129,13 +121,7 @@ body.coverage-home>.site-header{
 
 /* Archiwum Genealogiczne – Rodzina Tylków wordmark */
 .site-header .wordmark.archive-wordmark{
-  flex:0 1 420px!important;max-width:420px!important;gap:13px!important;
-}
-.site-header .archive-wordmark .monogram{
-  flex-basis:42px!important;width:42px!important;height:42px!important;max-width:42px!important;
-  border:1px solid #8b5b4d!important;outline:1px solid rgba(139,91,77,.42)!important;
-  outline-offset:3px!important;background:#f1e6d3!important;color:#541522!important;
-  font:500 27px/1 "EB Garamond",Georgia,serif!important;
+  flex:0 1 420px!important;max-width:420px!important;gap:0!important;
 }
 .site-header .archive-wordmark .wordmark-title{
   gap:1px!important;overflow:visible!important;
@@ -154,7 +140,10 @@ body.coverage-home>.site-header{
   .site-header .archive-wordmark .wordmark-title small{font-size:18px!important}
 }
 @media(max-width:390px){
-  .site-header .archive-wordmark .monogram{flex-basis:36px!important;width:36px!important;height:36px!important;max-width:36px!important}
   .site-header .archive-wordmark .wordmark-title strong{font-size:18px!important}
   .site-header .archive-wordmark .wordmark-title small{font-size:17px!important}
 }
+
+/* Wordmark is text-only: no initials, badge, or monogram. */
+.site-header .wordmark.archive-wordmark{gap:0!important}
+.site-header .archive-wordmark .wordmark-title{margin-left:0!important}
