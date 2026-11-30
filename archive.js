@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const recordsList = $("records-list"), recordSearch = $("record-search");
   const categoryNames = {births:"Births",deaths:"Deaths",marriages:"Marriages",immigration:"Immigration",photos:"Photographs",notes:"Sources"};
-  let client = null, currentUser = null, records = [], activeFolder = "all", catalogFieldsAvailable = true;
+  let client = null, currentUser = null, records = [], activeFolder = "all";
   const canonical = value => { const key=String(value||"").toLowerCase().trim().replace(/[ &-]+/g,"_"); const aliases={research_notes:"notes",sources:"notes",source_notes:"notes",family_photos:"photos",photographs:"photos",birth:"births",baptism:"births",burials:"deaths",death:"deaths",marriage:"marriages",naturalization:"immigration"}; return aliases[key]||key; };
   const setMessage = (node,text,error=false) => { if(node){node.textContent=text;node.classList.toggle("message-error",error);} };
   const publicFileUrl = path => path ? client.storage.from("family-archive").getPublicUrl(path).data.publicUrl : null;
@@ -272,25 +272,16 @@
   if($("save-confidence"))$("save-confidence").addEventListener("click",async()=>{const record=window.tylkaActiveDetailRecord;if(!record||!currentUser)return;const value=$("detail-confidence-select").value;const clean=String(record.description||"").replace(/^Research confidence:\s*(?:confirmed|probable|uncertain|unverified|unassessed)\s*\r?\n?/im,"").replace(/^Person relationship:\s*[^\r\n]*\s*/gim,"").replace(/^Record participant:\s*[^\r\n]*\s*/gim,"");const description="Research confidence: "+value+(clean?"\n\n"+clean:"");const button=$("save-confidence");button.disabled=true;$("confidence-save-status").textContent="Saving…";try{const {error}=await client.from("archive_records").update({description}).eq("id",record.id);if(error)throw error;record.description=description;$("detail-confidence").textContent="Research confidence: "+confidenceLabel(value);$("detail-confidence").className="detail-confidence confidence-"+value;$("confidence-save-status").textContent="Saved ✓";renderRecords();}catch(error){$("confidence-save-status").textContent=error.message||"Could not save assessment.";}finally{button.disabled=false;}});
   async function loadRecords(){
     recordsList.textContent="Loading records…";
-    const full="id,title,category,description,location,persons_mentioned,record_date,accession_number,collection_name,record_type,record_language,repository,source_reference,provenance,transcription_status,translation_status,preservation_notes,file_path,file_name,mime_type,created_at,thumbnail_settings,source_attachments";
-    const fullNoThumb=full.replace(",thumbnail_settings","");
-    const fullCore=fullNoThumb.replace(",source_attachments","");
-    const minimal="id,title,category,description,location,persons_mentioned,record_date,file_path,file_name,mime_type,created_at,thumbnail_settings,source_attachments";
-    const minimalNoThumb=minimal.replace(",thumbnail_settings","");
-    const minimalCore=minimalNoThumb.replace(",source_attachments","");
-    const select=fields=>client.from("archive_records").select(fields).order("created_at",{ascending:false});
-    let result=await select(full);
-    if(result.error&&/thumbnail_settings/i.test(result.error.message||""))result=await select(fullNoThumb);
-    if(result.error&&/source_attachments/i.test(result.error.message||""))result=await select(fullCore);
-    if(result.error&&/(?:column .* does not exist|schema cache)/i.test(result.error.message||"")){
-      catalogFieldsAvailable=false;
-      document.querySelectorAll(".archive-catalog-field").forEach(field=>field.hidden=true);
-      result=await select(minimal);
-      if(result.error&&/thumbnail_settings/i.test(result.error.message||""))result=await select(minimalNoThumb);
-      if(result.error&&/source_attachments/i.test(result.error.message||""))result=await select(minimalCore);
+    const all=[];
+    for(let offset=0;;offset+=1000){
+      const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false}).range(offset,offset+999);
+      if(error){console.error("Tylka archive record query failed:",error);recordsList.textContent="Could not load records. "+error.message;return;}
+      const batch=data||[];
+      all.push(...batch);
+      if(batch.length<1000)break;
     }
-    if(result.error){recordsList.textContent="Could not load records. "+result.error.message;return;}
-    records=result.data||[];renderRecords();
+    records=all;
+    renderRecords();
   }
   async function start(){
     if(!configured||!window.supabase){recordsList.textContent="Archive connection is not configured.";return;}
