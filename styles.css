@@ -10572,3 +10572,14 @@ body.coverage-home>.site-footer{box-sizing:border-box!important;width:100%!impor
  body.coverage-home .coverage-vector-map{max-height:none!important}
  body.coverage-home .coverage-stats-scroll{max-height:240px!important}
 }
+
+/* Homepage map: give the map the clear majority of the available panel space. */
+.coverage-home-main{max-width:1120px!important;padding:1.1rem 1rem 1.8rem!important}
+.coverage-panel{padding:1rem 1.05rem .85rem!important}
+.coverage-map-frame{grid-template-columns:minmax(0,2.65fr) minmax(205px,.8fr)!important;min-height:570px!important}
+.coverage-map-column{display:flex!important;flex-direction:column!important;min-width:0!important;padding:7px!important}
+#coverage-map-canvas{width:100%!important;height:530px!important;min-height:530px!important;flex:1 1 auto!important}
+.coverage-stats{min-width:0!important;padding:.65rem .6rem!important}
+.coverage-stats-scroll{max-height:490px!important}
+@media(max-width:760px){.coverage-map-frame{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}#coverage-map-canvas{height:390px!important;min-height:390px!important}.coverage-stats-scroll{max-height:230px!important}}
+@media(max-width:560px){.coverage-home-main{padding:.7rem .55rem 1rem!important}.coverage-panel{padding:.7rem!important}.coverage-map-column{padding:4px!important}#coverage-map-canvas{height:330px!important;min-height:330px!important}}
