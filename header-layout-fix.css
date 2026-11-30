@@ -182,18 +182,22 @@ html body header.site-header .wordmark.archive-wordmark .wordmark-title small{
 }
 
 
-/* Center the larger family line beneath the archive title, with balanced rules. */
+/* Family name centered directly beneath the archive title, between dashed rules. */
+html body header.site-header .archive-wordmark .wordmark-title{
+  align-items:center!important;
+}
 html body header.site-header .archive-wordmark .wordmark-title small{
   display:flex!important;align-items:center!important;justify-content:center!important;
   align-self:stretch!important;width:100%!important;box-sizing:border-box!important;
   gap:9px!important;margin-top:3px!important;
-  font-size:20px!important;line-height:1.1!important;
+  font:400 20px/1.1 "Great Vibes",cursive!important;
+  text-align:center!important;white-space:nowrap!important;
 }
 html body header.site-header .archive-wordmark .wordmark-title small::before,
 html body header.site-header .archive-wordmark .wordmark-title small::after{
   content:""!important;display:block!important;flex:1 1 auto!important;
-  min-width:18px!important;height:0!important;border-top:1px solid #9b6d70!important;
-  opacity:.9!important;
+  min-width:18px!important;height:0!important;
+  border-top:1px dashed #9b6d70!important;opacity:.95!important;
 }
 @media(max-width:760px){
   html body header.site-header .archive-wordmark .wordmark-title small{font-size:18px!important;gap:7px!important}
