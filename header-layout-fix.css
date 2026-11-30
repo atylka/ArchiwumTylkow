@@ -1,0 +1,36 @@
+/* Shared header repair: consistent compact controls and no logo/nav collision. */
+.site-header{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;min-width:0!important;overflow:visible!important}
+.site-header .wordmark{box-sizing:border-box!important;display:flex!important;align-items:center!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;gap:8px!important;overflow:hidden!important}
+.site-header .brand-seal{box-sizing:border-box!important;display:block!important;flex:0 0 40px!important;width:40px!important;height:40px!important;max-width:40px!important;object-fit:contain!important}
+.site-header .wordmark-title{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;overflow:hidden!important;gap:2px!important}
+.site-header .wordmark-title strong{display:block!important;max-width:100%!important;font:700 12px/1.12 Georgia,serif!important;letter-spacing:1.35px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+.site-header .wordmark-title small{display:block!important;font:italic 9px/1.15 Georgia,serif!important;white-space:nowrap!important}
+.site-header .menu-toggle{display:none!important}
+.site-header .primary-nav{box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+.site-header .primary-nav>a,
+.site-header .primary-nav>.header-add-record-button,
+.site-header .primary-nav>.owner-sign-in-button{box-sizing:border-box!important;position:relative!important;display:inline-flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid #b5b99e!important;border-radius:1px!important;background:#f4f3e2!important;color:#5b342d!important;font-size:0!important;line-height:0!important;text-indent:-9999px!important;text-decoration:none!important;box-shadow:none!important}
+.site-header .primary-nav>a::before,
+.site-header .primary-nav>.header-add-record-button::before,
+.site-header .primary-nav>.owner-sign-in-button::before{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;color:#683a32!important;font:16px/1 Arial,sans-serif!important;text-indent:0!important}
+.site-header .primary-nav>a[href="search.html"]::before{content:"";inset:auto!important;width:10px;height:10px;border:1.6px solid currentColor;border-radius:50%;transform:translate(-2px,-2px)}
+.site-header .primary-nav>a[href="search.html"]::after{content:"";position:absolute;width:6px;height:1.6px;background:currentColor;transform:translate(5px,5px) rotate(45deg)}
+.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"";inset:6px!important;border:1.5px solid currentColor;background:linear-gradient(to bottom,transparent 30%,currentColor 31%,currentColor 38%,transparent 39%,transparent 62%,currentColor 63%,currentColor 70%,transparent 71%),linear-gradient(to right,transparent 47%,currentColor 48%,currentColor 54%,transparent 55%)}
+.site-header .primary-nav>.owner-sign-in-button::before{content:"";inset:auto!important;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateY(-5px)}
+.site-header .primary-nav>.owner-sign-in-button::after{content:"";position:absolute;width:15px;height:8px;left:6px;bottom:4px;border-radius:9px 9px 2px 2px;background:currentColor}
+.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important;font:18px/1 Arial,sans-serif!important}
+.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"☷"!important;font:15px/1 Arial,sans-serif!important}
+.site-header .primary-nav>a:hover,
+.site-header .primary-nav>.header-add-record-button:hover,
+.site-header .primary-nav>.owner-sign-in-button:hover,
+.site-header .account-icon-button:hover{background:#e2e6c9!important;border-color:#81886c!important}
+.site-header .primary-nav .account-control{box-sizing:border-box!important;display:inline-flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;margin:0!important;padding:0!important}
+.site-header .account-icon-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:28px!important;min-width:28px!important;height:28px!important;margin:0!important;padding:4px!important;border:1px solid #b5b99e!important;border-radius:1px!important;background:#f4f3e2!important}
+.site-header .account-icon-button svg{display:block!important;width:16px!important;height:16px!important}
+.site-header .account-menu{z-index:2000!important;top:calc(100% + 4px)!important;right:0!important;left:auto!important}
+@media(max-width:600px){
+ .site-header{height:auto!important;min-height:58px!important;flex-wrap:wrap!important;padding:6px 8px!important}
+ .site-header .wordmark{flex:1 1 210px!important}
+ .site-header .wordmark-title strong{font-size:11px!important;letter-spacing:1px!important}
+ .site-header .primary-nav{flex:0 0 auto!important;margin-left:auto!important}
+}
