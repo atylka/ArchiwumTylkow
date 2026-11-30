@@ -9969,3 +9969,6 @@ main,.archive-page,.section,.hero,.research-band{max-width:var(--site-width);mar
 .coverage-panel{padding:1rem!important}.coverage-map-frame{gap:.8rem}.coverage-detail{padding:.65rem!important}.coverage-legend{font-size:.68rem;gap:.4rem}.coverage-stats{font-size:.78rem}
 .section,.archive-page{padding:1.5rem 1rem}.hero{padding:1.5rem 1rem;min-height:unset;gap:1rem}.research-band{padding:1.25rem 1rem}.site-footer{padding:.6rem .8rem;min-height:50px;gap:.7rem}
 @media(max-width:800px){.site-header,.site-footer{width:100%}.site-header .primary-nav{gap:.4rem}.coverage-panel{padding:.6rem!important}}
+
+/* Search cleanup and compact region-first layout */
+.genealogy-search-panel,.genealogy-directory-panel{max-width:820px;margin-inline:auto}.genealogy-search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.genealogy-search-grid{grid-template-columns:1fr 1fr}}
