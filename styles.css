@@ -10583,3 +10583,33 @@ body.coverage-home>.site-footer{box-sizing:border-box!important;width:100%!impor
 .coverage-stats-scroll{max-height:490px!important}
 @media(max-width:760px){.coverage-map-frame{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}#coverage-map-canvas{height:390px!important;min-height:390px!important}.coverage-stats-scroll{max-height:230px!important}}
 @media(max-width:560px){.coverage-home-main{padding:.7rem .55rem 1rem!important}.coverage-panel{padding:.7rem!important}.coverage-map-column{padding:4px!important}#coverage-map-canvas{height:330px!important;min-height:330px!important}}
+
+
+/* 2026-11-30: enlarge the Małopolskie map itself, not its empty frame */
+body.coverage-home .coverage-map-frame{
+  display:grid!important;
+  grid-template-columns:minmax(0,3.6fr) minmax(185px,.62fr)!important;
+  min-height:650px!important;
+  align-items:stretch!important;
+}
+body.coverage-home .coverage-map-column{
+  min-width:0!important;padding:3px!important;border-right:1px solid var(--line)!important;
+}
+body.coverage-home #coverage-map-canvas{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:620px!important;min-height:620px!important;max-height:620px!important;
+  padding:0!important;overflow:hidden!important;background:#f0f0df!important;
+}
+body.coverage-home .coverage-vector-map{
+  display:block!important;width:108%!important;max-width:none!important;
+  height:auto!important;max-height:none!important;margin:0 -4%!important;
+  overflow:visible!important;flex:0 0 auto!important;
+}
+body.coverage-home .coverage-stats{min-width:0!important;padding:8px!important}
+body.coverage-home .coverage-stats-scroll{max-height:565px!important}
+@media(max-width:760px){
+ body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+ body.coverage-home #coverage-map-canvas{height:auto!important;min-height:0!important;max-height:none!important;padding:0!important}
+ body.coverage-home .coverage-vector-map{width:108%!important;max-height:none!important;margin:0 -4%!important}
+ body.coverage-home .coverage-stats-scroll{max-height:250px!important}
+}
