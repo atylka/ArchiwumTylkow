@@ -10644,3 +10644,11 @@ body.coverage-home .coverage-stats-scroll{max-height:440px!important}
  .parish-results-table{font-size:.74rem}
  .parish-results-table th,.parish-results-table td{padding:6px}
 }
+
+
+/* Enlarge only the Małopolskie map artwork inside its existing map card.
+   The card, surrounding layout, statistics column, and other pages remain unchanged. */
+body.coverage-home #coverage-map-canvas .coverage-vector-map[aria-label^="Clickable map of Małopolskie"]{
+  width:120%!important;max-width:none!important;height:auto!important;
+  margin:0 0 0 -10%!important;flex:0 0 auto!important;
+}
