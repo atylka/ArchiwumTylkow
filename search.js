@@ -25,6 +25,32 @@ function exportCsv(){const columns=["record_date","title","persons_mentioned","l
 function regionMatches(record,region){if(!region)return true;const [country,area]=region.split(":");const loc=norm([record.location,record.description].filter(Boolean).join(" "));const areaNorm=norm(area.replace(/\s*\(city\)/,""));if(country==="US")return loc.includes(areaNorm);const aliases={"dabrowa":["dabrowa tarnowska"],"krakowski":["krakow county","powiat krakowski"],"nowy sadecki":["nowy sacz county"],"tarnowski":["tarnow county"],"tatrzanski":["tatra county"],"krakow city":["city of krakow","krakow (city)"],"nowy sacz city":["city of nowy sacz"],"tarnow city":["city of tarnow"]};return [areaNorm,...(aliases[areaNorm]||[])].some(n=>loc.includes(norm(n)));}
 function updatePlaces(){const region=$("global-region").value,select=$("global-place"),prev=select.value;select.replaceChildren(new Option("All towns / parishes",""));const vals=[...new Set(records.filter(r=>regionMatches(r,region)).map(r=>String(r.location||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));vals.forEach(v=>select.add(new Option(v,v)));if(vals.includes(prev))select.value=prev;}
 $("global-region").addEventListener("change",()=>{updatePlaces();$("global-location").value="";renderResults();});$("global-place").addEventListener("change",()=>{$("global-location").value=$("global-place").value;renderResults();});
-async function start(){if(!config.url||!config.anonKey||!window.supabase){$("global-search-status").textContent="The archive connection is not configured.";return;}client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false});if(error){$("global-search-status").textContent="Could not load the public index: "+error.message;return;}records=data||[];const params=new URLSearchParams(location.search);if(params.has("parish"))parishFilter=norm(params.get("parish"));if(params.has("location"))$("global-location").value=params.get("location");if(params.has("area"))$("global-region").value=(params.get("country")==="US"?"US:":"PL:")+params.get("area");updatePlaces();if(params.has("location"))$("global-place").value=params.get("location");renderResults();renderStats();}
+async function start(){
+ try{
+  if(!config.url||!config.anonKey||!window.supabase){$("global-search-status").textContent="The archive connection is not configured.";return;}
+  client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));
+  const all=[];
+  for(let offset=0;;offset+=1000){
+   const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false}).range(offset,offset+999);
+   if(error)throw error;
+   const batch=data||[];
+   all.push(...batch);
+   if(batch.length<1000)break;
+  }
+  records=all;
+  const params=new URLSearchParams(location.search);
+  if(params.has("parish"))parishFilter=norm(params.get("parish"));
+  if(params.has("location"))$("global-location").value=params.get("location");
+  if(params.has("area"))$("global-region").value=(params.get("country")==="US"?"US:":"PL:")+params.get("area");
+  updatePlaces();
+  if(params.has("location"))$("global-place").value=params.get("location");
+  renderResults();renderStats();
+ }catch(error){
+  console.error("Tylka public record index failed to load:",error);
+  $("global-search-status").textContent="Could not load the public index: "+(error?.message||String(error));
+  $("global-search-results").replaceChildren();
+  const message=document.createElement("p");message.className="empty-state";message.textContent="The record index could not be reached. The error is shown above."; $("global-search-results").append(message);
+ }
+}
 start();
 })();
