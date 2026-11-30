@@ -10231,3 +10231,64 @@ body:not(.no-site-frame)>.site-footer p{font-size:.64rem!important}
  .coverage-vector-map{max-height:390px!important}
  .coverage-stats-scroll{max-height:390px!important}
 }
+
+
+/* 2026-11-30: Geneteka-inspired masthead identity: seal, divider, title and tagline */
+body:not(.no-site-frame)>.site-header{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:66px!important;height:66px!important;
+  padding:6px 10px!important;
+  background:linear-gradient(90deg,#e9ebd5 0%,#dce4c7 70%,#e9ebd5 100%)!important;
+}
+body:not(.no-site-frame)>.site-header::after{
+  content:""!important;
+  position:absolute!important;z-index:-1!important;
+  width:118px!important;height:118px!important;
+  right:145px!important;top:-28px!important;
+  background:url("brand-seal.svg") center/contain no-repeat!important;
+  opacity:.055!important;pointer-events:none!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark{
+  position:relative!important;z-index:1!important;
+  display:flex!important;align-items:center!important;
+  flex:1 1 auto!important;min-width:0!important;
+  gap:12px!important;max-width:none!important;
+}
+body:not(.no-site-frame)>.site-header .brand-seal{
+  box-sizing:content-box!important;
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+  padding-right:12px!important;
+  border-right:2px solid #999d7f!important;
+  object-fit:contain!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title{
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;gap:3px!important;
+  min-width:0!important;white-space:normal!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title strong{
+  display:block!important;
+  color:#505b43!important;
+  font:700 .88rem/1.1 Georgia,serif!important;
+  letter-spacing:.19em!important;
+  white-space:nowrap!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title small{
+  display:block!important;
+  color:#7a8069!important;
+  font:italic .68rem/1.2 Georgia,serif!important;
+  letter-spacing:.015em!important;
+  white-space:nowrap!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav{
+  position:relative!important;z-index:2!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:760px){
+ body:not(.no-site-frame)>.site-header{height:auto!important;min-height:62px!important}
+ body:not(.no-site-frame)>.site-header .wordmark{flex:1 1 230px!important}
+ body:not(.no-site-frame)>.site-header .wordmark-title strong{font-size:.78rem!important;letter-spacing:.13em!important}
+ body:not(.no-site-frame)>.site-header .wordmark-title small{font-size:.62rem!important}
+}
