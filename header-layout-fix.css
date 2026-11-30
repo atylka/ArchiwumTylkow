@@ -78,7 +78,7 @@ body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{
 /* Search: recognizable magnifying glass. */
 body:not(.no-site-frame)>.site-header .primary-nav>a[href="search.html"]::before,
 body.coverage-home>.site-header .primary-nav>a[href="search.html"]::before{
- content:"⌕"!important;font: bold 20px/1 Arial,sans-serif!important;
+ content:"🔍"!important;font:14px/1 "Segoe UI Emoji",sans-serif!important;
 }
 /* Parish directory: church cross. */
 body:not(.no-site-frame)>.site-header .primary-nav>a[href="parish-directory.html"]::before,
