@@ -205,3 +205,34 @@ html body header.site-header .archive-wordmark .wordmark-title small::after{
 @media(max-width:390px){
   html body header.site-header .archive-wordmark .wordmark-title small{font-size:16px!important;gap:5px!important}
 }
+
+
+/* Final wordmark treatment: one solid horizontal rule on each side of the centered family name. */
+html body header.site-header .archive-wordmark .wordmark-title small{
+  display:grid!important;
+  grid-template-columns:minmax(18px,1fr) auto minmax(18px,1fr)!important;
+  align-items:center!important;justify-content:stretch!important;
+  align-self:stretch!important;width:100%!important;box-sizing:border-box!important;
+  column-gap:9px!important;margin-top:3px!important;
+  font:400 20px/1.1 "Great Vibes",cursive!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title small span{
+  display:block!important;grid-column:2!important;grid-row:1!important;
+  justify-self:center!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title small::before,
+html body header.site-header .archive-wordmark .wordmark-title small::after{
+  content:""!important;display:block!important;position:static!important;
+  width:100%!important;min-width:18px!important;height:0!important;
+  border:0!important;border-top:1px solid #9b6d70!important;
+  grid-row:1!important;opacity:.95!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title small::before{grid-column:1!important}
+html body header.site-header .archive-wordmark .wordmark-title small::after{grid-column:3!important}
+@media(max-width:760px){
+  html body header.site-header .archive-wordmark .wordmark-title small{font-size:18px!important;column-gap:7px!important}
+}
+@media(max-width:390px){
+  html body header.site-header .archive-wordmark .wordmark-title small{font-size:16px!important;column-gap:5px!important}
+}
