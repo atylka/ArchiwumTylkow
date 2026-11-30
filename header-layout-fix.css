@@ -217,3 +217,58 @@ body.coverage-home>.site-header .primary-nav>.owner-sign-in-button:hover{
  body.coverage-home>.site-header .primary-nav>.header-add-record-button,
  body.coverage-home>.site-header .primary-nav>.owner-sign-in-button{height:34px!important;min-height:34px!important;padding:0 9px!important;font-size:12px!important}
 }
+
+
+/* 2026-11-30: icon-only header controls; accessible names remain in HTML. */
+body:not(.no-site-frame)>.site-header .primary-nav>a,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button,
+body:not(.no-site-frame)>.site-header .account-icon-button,
+body.coverage-home>.site-header .primary-nav>a,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button,
+body.coverage-home>.site-header .account-icon-button{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;gap:0!important;font-size:0!important;line-height:0!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button::before,
+body.coverage-home>.site-header .primary-nav>a::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{
+  display:flex!important;flex:0 0 22px!important;width:22px!important;height:24px!important;
+  font:22px/1 Arial,sans-serif!important;color:#54202a!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="search.html"]::before,
+body.coverage-home>.site-header .primary-nav>a[href="search.html"]::before{content:"⌕"!important;font-size:27px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="parish-directory.html"]::before,
+body.coverage-home>.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"✝"!important;font-size:21px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important;font-size:23px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"▤"!important;font-size:20px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{content:"♙"!important;font-size:22px!important}
+body:not(.no-site-frame)>.site-header .account-icon-button::after,
+body.coverage-home>.site-header .account-icon-button::after{content:none!important;display:none!important}
+body:not(.no-site-frame)>.site-header .account-icon-button svg,
+body.coverage-home>.site-header .account-icon-button svg{width:19px!important;height:19px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a:hover::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button:hover::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button:hover::before,
+body.coverage-home>.site-header .primary-nav>a:hover::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button:hover::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button:hover::before{color:#762033!important}
+@media(max-width:760px){
+ body:not(.no-site-frame)>.site-header .primary-nav>a,
+ body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+ body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button,
+ body:not(.no-site-frame)>.site-header .account-icon-button,
+ body.coverage-home>.site-header .primary-nav>a,
+ body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+ body.coverage-home>.site-header .primary-nav>.owner-sign-in-button,
+ body.coverage-home>.site-header .account-icon-button{
+  width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+ }
+}
