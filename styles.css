@@ -10113,3 +10113,121 @@ html body header.site-header:before{
 .owner-access-notice p{margin:.35rem 0 .8rem;font-size:.88rem}
 .owner-access-notice a{display:inline-block;margin-left:12px;color:#702630;font-size:.82rem}
 @media(max-width:800px){.site-header .account-control{width:100%;justify-content:flex-start}.site-header .account-menu{position:static!important;width:100%!important;min-width:0!important;margin:4px 0!important}.site-header .account-menu[hidden]{display:none!important}}
+
+
+/* 2026-11-30: compact one-screen Geneteka-style layout and square icon toolbar */
+:root{--site-width:780px}
+body:not(.no-site-frame){
+  box-sizing:border-box!important;
+  width:min(calc(100% - 16px),780px)!important;
+  min-height:100vh!important;
+  margin:0 auto!important;
+  border:1px solid #aab19a!important;
+  background:#f4f3df!important;
+}
+body:not(.no-site-frame)>.site-header,
+body:not(.no-site-frame)>main.coverage-home-main,
+body:not(.no-site-frame)>main.archive-page,
+body:not(.no-site-frame)>.site-footer{
+  box-sizing:border-box!important;
+  width:auto!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+body:not(.no-site-frame)>.site-header{
+  min-height:56px!important;height:56px!important;
+  padding:5px 9px!important;
+  gap:8px!important;
+  border-bottom:1px solid #b8bea6!important;
+  background:#e7ead3!important;
+}
+body:not(.no-site-frame)>.site-header .brand-seal{
+  width:42px!important;height:42px!important;flex-basis:42px!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark{gap:7px!important}
+body:not(.no-site-frame)>.site-header .wordmark-title strong{font-size:1.18rem!important}
+body:not(.no-site-frame)>.site-header .wordmark-title small{font-size:.58rem!important}
+body:not(.no-site-frame)>.site-header .primary-nav{
+  flex:0 1 auto!important;gap:3px!important;flex-wrap:nowrap!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+body:not(.no-site-frame)>.site-header .primary-nav>.account-control{
+  box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+  padding:0!important;margin:0!important;
+  border:1px solid #b4b99f!important;border-radius:1px!important;
+  background:#f3f2df!important;color:#5c322a!important;
+  font-size:0!important;line-height:1!important;text-decoration:none!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button::before{
+  display:block!important;font:16px/1 Arial,sans-serif!important;color:#6b302d!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="search.html"]::before{content:"⌕"}
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"▤"}
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"}
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"☷"}
+body:not(.no-site-frame)>.site-header .primary-nav>a:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.account-control:focus-within{
+  background:#e2e6c9!important;border-color:#777f68!important;
+}
+body:not(.no-site-frame)>.site-header .account-control{position:relative!important;display:inline-flex!important;align-items:center!important}
+body:not(.no-site-frame)>.site-header .account-icon-button{
+  width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+  padding:5px!important;border:1px solid #b4b99f!important;border-radius:1px!important;
+  background:#f3f2df!important;color:#5c322a!important;
+}
+body:not(.no-site-frame)>.site-header .account-icon-button svg{width:17px!important;height:17px!important}
+body:not(.no-site-frame)>.site-header .account-menu{right:0!important;top:calc(100% + 4px)!important}
+body:not(.no-site-frame)>main.coverage-home-main{padding:8px 9px 10px!important}
+body.coverage-home{width:min(calc(100% - 16px),780px)!important;min-height:100vh!important;margin:0 auto!important}
+.coverage-home-main{max-width:none!important}
+.coverage-panel{padding:8px!important}
+.coverage-heading{margin:0 0 5px!important;padding:0 0 5px!important}
+.coverage-heading h1{font-size:1.3rem!important}
+.coverage-map-frame{grid-template-columns:minmax(0,1.8fr) minmax(190px,.85fr)!important}
+.coverage-map-column{padding:4px!important}
+#coverage-map-canvas{padding:3px!important;max-height:calc(100vh - 225px)!important;min-height:280px!important}
+.coverage-vector-map{max-height:calc(100vh - 240px)!important;width:100%!important}
+.coverage-stats{padding:5px 6px!important;font-size:.72rem!important}
+.coverage-stats h2{font-size:1rem!important;margin-bottom:3px!important}
+.coverage-stats-scroll{max-height:calc(100vh - 265px)!important}
+.coverage-stats-table{font-size:.7rem!important;line-height:1.12!important}
+.coverage-stats-table th,.coverage-stats-table td{padding:2px 2px!important}
+.home-place-search{margin:4px 0!important}
+.home-place-search label{font-size:.68rem!important}
+.home-place-search input,.home-place-search button{min-height:25px!important;padding:3px 5px!important;font-size:.7rem!important}
+.coverage-legend{gap:2px 6px!important;padding:4px 2px 0!important;font-size:.62rem!important}
+.coverage-legend strong{font-size:.65rem!important}
+.coverage-detail{margin-top:5px!important;padding:5px 7px!important;gap:7px!important}
+.coverage-detail h2{font-size:1rem!important}
+.coverage-detail p,.coverage-note{font-size:.68rem!important;margin:2px 0!important}
+.coverage-area-records{max-height:75px!important}
+body:not(.no-site-frame)>.site-footer{min-height:38px!important;padding:5px 9px!important;gap:8px!important}
+body:not(.no-site-frame)>.site-footer .brand-seal{width:26px!important;height:26px!important}
+body:not(.no-site-frame)>.site-footer .wordmark strong{font-size:.9rem!important}
+body:not(.no-site-frame)>.site-footer .wordmark small{font-size:.48rem!important}
+body:not(.no-site-frame)>.site-footer p{font-size:.64rem!important}
+@media(max-width:760px){
+ body:not(.no-site-frame){width:100%!important;border-left:0!important;border-right:0!important}
+ body:not(.no-site-frame)>.site-header{height:auto!important;min-height:52px!important;flex-wrap:wrap!important}
+ body:not(.no-site-frame)>.site-header .primary-nav{flex-wrap:wrap!important;gap:4px!important}
+ body:not(.no-site-frame)>.site-header .primary-nav>a,
+ body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+ body:not(.no-site-frame)>.site-header .primary-nav>.account-control{width:32px!important;height:32px!important}
+ .coverage-map-frame{grid-template-columns:1fr!important}
+ .coverage-map-column{border-right:0!important;border-bottom:1px solid var(--line)!important}
+ #coverage-map-canvas{max-height:none!important;min-height:0!important}
+ .coverage-vector-map{max-height:none!important}
+ .coverage-stats-scroll{max-height:230px!important}
+ .coverage-detail{grid-template-columns:1fr!important}
+}
+@media(min-height:650px) and (min-width:761px){
+ #coverage-map-canvas{max-height:390px!important}
+ .coverage-vector-map{max-height:390px!important}
+ .coverage-stats-scroll{max-height:390px!important}
+}
