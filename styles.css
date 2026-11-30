@@ -9954,3 +9954,9 @@ main,.archive-page,.section,.hero,.research-band{max-width:var(--site-width);mar
 
 /* Region-first search dropdown layout */
 .genealogy-search-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1rem}.genealogy-search-grid label{font-size:.82rem}.genealogy-search-grid input,.genealogy-search-grid select{padding:.45rem .55rem;font-size:.82rem;min-height:32px}.genealogy-search-grid select{background:var(--paper-light);border:1px solid var(--line);color:var(--ink);font:inherit}.genealogy-search-wide{grid-column:1/-1}@media(max-width:700px){.genealogy-search-grid{grid-template-columns:1fr 1fr}}
+
+/* Consistent shared header across every archive page */
+.site-header{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:64px;padding:.65rem clamp(1rem,3vw,2rem);gap:1rem;border-bottom:1px solid var(--line);background:var(--paper-light)}
+.site-header .wordmark{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}.site-header .brand-seal{width:38px;height:38px;object-fit:contain}.site-header .wordmark-title{display:flex;flex-direction:column}.site-header .wordmark-title strong{font-size:1.2rem;line-height:1.1}.site-header .wordmark-title small{font-size:.58rem;letter-spacing:.16em}
+.site-header .primary-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.55rem}.site-header .primary-nav a,.site-header .primary-nav button{font-size:.72rem;line-height:1.2;padding:6px 8px;white-space:nowrap}
+@media(max-width:800px){.site-header{gap:.6rem}.site-header .primary-nav{width:100%;justify-content:flex-start}}
