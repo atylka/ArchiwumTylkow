@@ -1,93 +1,159 @@
-/* Clean, labeled navigation: compact controls with a symbol AND readable text. */
-.site-header{
+/* Unified compact header. Loaded after styles.css to override legacy header rules. */
+body:not(.no-site-frame)>.site-header,
+body.coverage-home>.site-header{
  box-sizing:border-box!important;display:flex!important;align-items:center!important;
  justify-content:space-between!important;flex-wrap:nowrap!important;gap:12px!important;
- min-width:0!important;overflow:visible!important;
+ min-height:54px!important;height:54px!important;padding:5px 12px!important;
+ width:auto!important;background:#f7f1e9!important;border-bottom:1px solid #d4bdb6!important;
+ box-shadow:none!important;overflow:visible!important;
 }
-.site-header .wordmark{
- display:flex!important;align-items:center!important;flex:1 1 auto!important;
- min-width:0!important;max-width:none!important;gap:8px!important;overflow:hidden!important;
- text-decoration:none!important;
+body:not(.no-site-frame)>.site-header .wordmark,
+body.coverage-home>.site-header .wordmark{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ flex:0 1 245px!important;min-width:0!important;max-width:245px!important;
+ gap:7px!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ text-decoration:none!important;transform:none!important;
 }
-.site-header .brand-seal{display:block!important;flex:0 0 36px!important;width:36px!important;height:36px!important;max-width:36px!important;object-fit:contain!important}
-.site-header .wordmark-title{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;gap:2px!important;overflow:hidden!important}
-.site-header .wordmark-title strong{display:block!important;font:700 12px/1.12 Georgia,serif!important;letter-spacing:1.1px!important;white-space:nowrap!important;overflow:hidden!important}
-.site-header .wordmark-title small{display:block!important;font:italic 9px/1.15 Georgia,serif!important;white-space:nowrap!important}
-.site-header .menu-toggle{display:none!important}
-.site-header .primary-nav{
- display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
- align-items:center!important;justify-content:flex-end!important;gap:5px!important;
- min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;
+body:not(.no-site-frame)>.site-header .brand-seal,
+body.coverage-home>.site-header .brand-seal{
+ box-sizing:border-box!important;display:block!important;position:static!important;
+ flex:0 0 27px!important;width:27px!important;height:27px!important;max-width:27px!important;
+ margin:0!important;padding:0!important;border:0!important;object-fit:contain!important;
 }
-.site-header .primary-nav>a,
-.site-header .primary-nav>.header-add-record-button,
-.site-header .primary-nav>.owner-sign-in-button{
- box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
+body:not(.no-site-frame)>.site-header .wordmark-title,
+body.coverage-home>.site-header .wordmark-title{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ justify-content:center!important;align-items:flex-start!important;gap:2px!important;
+ min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title strong,
+body.coverage-home>.site-header .wordmark-title strong{
+ display:block!important;margin:0!important;color:#541522!important;
+ font:700 11px/1.15 Georgia,serif!important;letter-spacing:.8px!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title small,
+body.coverage-home>.site-header .wordmark-title small{
+ display:block!important;margin:0!important;color:#80666a!important;
+ font:italic 9px/1.1 Georgia,serif!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+body:not(.no-site-frame)>.site-header .menu-toggle,
+body.coverage-home>.site-header .menu-toggle{display:none!important}
+body:not(.no-site-frame)>.site-header .primary-nav,
+body.coverage-home>.site-header .primary-nav{
+ display:flex!important;flex:0 1 auto!important;align-items:center!important;
+ justify-content:flex-end!important;flex-flow:row nowrap!important;gap:5px!important;
+ width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
+ position:static!important;background:transparent!important;box-shadow:none!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button,
+body:not(.no-site-frame)>.site-header .account-icon-button,
+body.coverage-home>.site-header .primary-nav>a,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button,
+body.coverage-home>.site-header .account-icon-button{
+ box-sizing:border-box!important;display:inline-flex!important;position:relative!important;
  flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
- gap:6px!important;width:auto!important;min-width:0!important;max-width:none!important;
- height:32px!important;min-height:32px!important;margin:0!important;padding:0 9px!important;
- overflow:visible!important;border:1px solid #b5b99e!important;border-radius:2px!important;
- background:#f4f3e2!important;color:#49342d!important;
+ gap:6px!important;width:auto!important;min-width:0!important;height:30px!important;
+ min-height:30px!important;margin:0!important;padding:0 9px!important;
+ border:1px solid #c9b4a8!important;border-radius:3px!important;
+ background:#fffaf5!important;color:#54232d!important;
  font:600 11px/1 Arial,sans-serif!important;letter-spacing:0!important;
  text-indent:0!important;text-decoration:none!important;white-space:nowrap!important;
- box-shadow:none!important;
+ box-shadow:none!important;transform:none!important;cursor:pointer!important;
 }
-.site-header .primary-nav>a::before,
-.site-header .primary-nav>.header-add-record-button::before,
-.site-header .primary-nav>.owner-sign-in-button::before{
- position:static!important;inset:auto!important;display:inline-flex!important;
- flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
- color:#683a32!important;font:16px/1 Arial,sans-serif!important;text-indent:0!important;
+body:not(.no-site-frame)>.site-header .primary-nav>a::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button::before,
+body.coverage-home>.site-header .primary-nav>a::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{
+ display:inline-flex!important;position:static!important;inset:auto!important;
+ flex:0 0 15px!important;align-items:center!important;justify-content:center!important;
+ width:15px!important;height:16px!important;margin:0!important;padding:0!important;
+ color:#762033!important;font:17px/1 Arial,sans-serif!important;text-indent:0!important;
 }
-/* Search Records: magnifying glass beside the label. */
-.site-header .primary-nav>a[href="search.html"]::before{
- content:""!important;width:9px;height:9px;border:1.6px solid currentColor;border-radius:50%;
- transform:translateY(-1px);
+/* Search: recognizable magnifying glass. */
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="search.html"]::before,
+body.coverage-home>.site-header .primary-nav>a[href="search.html"]::before{
+ content:"⌕"!important;font: bold 20px/1 Arial,sans-serif!important;
 }
-.site-header .primary-nav>a[href="search.html"]::after{
- content:""!important;position:absolute!important;left:19px!important;top:19px!important;
- width:5px;height:1.5px;background:currentColor;transform:rotate(45deg);
-}
-/* Parish Directory: Christian cross beside the label. */
-.site-header .primary-nav>a[href="parish-directory.html"]::before{
+/* Parish directory: church cross. */
+body:not(.no-site-frame)>.site-header .primary-nav>a[href="parish-directory.html"]::before,
+body.coverage-home>.site-header .primary-nav>a[href="parish-directory.html"]::before{
  content:"✝"!important;font:18px/1 Georgia,serif!important;
 }
-.site-header .primary-nav>a[href="parish-directory.html"]::after{content:none!important}
-/* Owner sign-in fallback button; site-ui replaces it with the account control. */
-.site-header .primary-nav>.owner-sign-in-button::before{
- content:"♙"!important;font:17px/1 Arial,sans-serif!important;
+/* Add record: plus in a clear circle. */
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{
+ content:"＋"!important;font:18px/1 Arial,sans-serif!important;
 }
-.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important;font:17px/1 Arial,sans-serif!important}
-.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"▤"!important;font:15px/1 Arial,sans-serif!important}
-.site-header .primary-nav>a:hover,
-.site-header .primary-nav>.header-add-record-button:hover,
-.site-header .primary-nav>.owner-sign-in-button:hover,
-.site-header .account-icon-button:hover{background:#e7e8d4!important;border-color:#81886c!important}
-.site-header .primary-nav .account-control{
- box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
- flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
- width:auto!important;height:32px!important;margin:0!important;padding:0!important;
+/* Manage records: archive/document mark. */
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{
+ content:"▤"!important;font:17px/1 Arial,sans-serif!important;
 }
-.site-header .account-icon-button{
- box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;
- justify-content:center!important;gap:6px!important;width:auto!important;min-width:0!important;
- height:32px!important;margin:0!important;padding:0 9px!important;
- border:1px solid #b5b99e!important;border-radius:2px!important;background:#f4f3e2!important;
- color:#49342d!important;font:600 11px/1 Arial,sans-serif!important;cursor:pointer!important;
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{content:"♙"!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a::after,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button::after,
+body.coverage-home>.site-header .primary-nav>a::after,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button::after{content:none!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button:hover,
+body:not(.no-site-frame)>.site-header .account-icon-button:hover,
+body.coverage-home>.site-header .primary-nav>a:hover,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button:hover,
+body.coverage-home>.site-header .account-icon-button:hover{
+ background:#f0e4df!important;border-color:#a98280!important;color:#541522!important;
 }
-.site-header .account-icon-button svg{display:block!important;width:14px!important;height:14px!important;fill:currentColor!important;flex:0 0 auto!important}
-.site-header .account-icon-button::after{content:"Account"!important;display:inline!important}
-.site-header .account-menu{
+body:not(.no-site-frame)>.site-header .account-control,
+body.coverage-home>.site-header .account-control{
+ display:inline-flex!important;position:relative!important;flex:0 0 auto!important;
+ align-items:center!important;width:auto!important;height:30px!important;margin:0!important;padding:0!important;
+}
+body:not(.no-site-frame)>.site-header .account-icon-button svg,
+body.coverage-home>.site-header .account-icon-button svg{
+ display:block!important;width:15px!important;height:15px!important;fill:currentColor!important;
+ flex:0 0 auto!important;
+}
+body:not(.no-site-frame)>.site-header .account-icon-button::after,
+body.coverage-home>.site-header .account-icon-button::after{content:"Account"!important;display:inline!important}
+body:not(.no-site-frame)>.site-header .account-menu,
+body.coverage-home>.site-header .account-menu{
  z-index:2000!important;top:calc(100% + 4px)!important;right:0!important;left:auto!important;
- min-width:112px!important;padding:4px!important;border:1px solid #a69b7f!important;
- background:#f4f3e2!important;box-shadow:0 4px 12px rgba(35,25,15,.18)!important;
+ min-width:112px!important;padding:4px!important;border:1px solid #c9b4a8!important;
+ background:#fffaf5!important;box-shadow:0 4px 12px rgba(35,25,15,.14)!important;
 }
-.site-header .account-menu[hidden]{display:none!important}
-.site-header .account-menu-action{display:block!important;width:100%!important;padding:7px 9px!important;border:0!important;background:transparent!important;text-align:left!important;font:12px Arial,sans-serif!important;color:#49342d!important;cursor:pointer!important}
-.site-header .account-menu-action:hover{background:#e7e8d4!important}
+body:not(.no-site-frame)>.site-header .account-menu[hidden],
+body.coverage-home>.site-header .account-menu[hidden]{display:none!important}
+body:not(.no-site-frame)>.site-header .account-menu-action,
+body.coverage-home>.site-header .account-menu-action{
+ display:block!important;width:100%!important;padding:7px 9px!important;border:0!important;
+ background:transparent!important;text-align:left!important;font:12px Arial,sans-serif!important;
+ color:#54232d!important;cursor:pointer!important;
+}
 @media(max-width:760px){
- .site-header{height:auto!important;min-height:58px!important;flex-wrap:wrap!important;padding:7px 9px!important;gap:7px!important}
- .site-header .wordmark{flex:1 1 100%!important}
- .site-header .primary-nav{flex:1 1 100%!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:5px!important}
- .site-header .primary-nav>a,.site-header .primary-nav>.header-add-record-button,.site-header .account-icon-button{height:30px!important;padding:0 8px!important;font-size:10px!important}
+ body:not(.no-site-frame)>.site-header,body.coverage-home>.site-header{
+  height:auto!important;min-height:52px!important;flex-wrap:wrap!important;
+  padding:6px 9px!important;gap:6px!important;
+ }
+ body:not(.no-site-frame)>.site-header .wordmark,body.coverage-home>.site-header .wordmark{
+  flex:1 1 100%!important;max-width:none!important;
+ }
+ body:not(.no-site-frame)>.site-header .primary-nav,body.coverage-home>.site-header .primary-nav{
+  flex:1 1 100%!important;justify-content:flex-start!important;flex-wrap:wrap!important;
+  gap:4px!important;
+ }
+ body:not(.no-site-frame)>.site-header .primary-nav>a,
+ body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+ body:not(.no-site-frame)>.site-header .account-icon-button,
+ body.coverage-home>.site-header .primary-nav>a,
+ body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+ body.coverage-home>.site-header .account-icon-button{
+  height:29px!important;min-height:29px!important;padding:0 8px!important;font-size:10px!important;
+ }
 }
