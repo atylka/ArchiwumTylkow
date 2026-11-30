@@ -14,14 +14,17 @@ body.coverage-home>.site-header{
 .site-header .wordmark{
   box-sizing:border-box!important;display:flex!important;align-items:center!important;
   flex:0 1 310px!important;min-width:0!important;max-width:310px!important;
-  margin:0!important;padding:0!important;gap:10px!important;overflow:hidden!important;
+  margin:0!important;padding:0!important;gap:12px!important;overflow:hidden!important;
   text-decoration:none!important;transform:none!important;
 }
-.site-header .brand-seal{
-  box-sizing:border-box!important;display:block!important;position:static!important;
-  flex:0 0 46px!important;width:46px!important;height:46px!important;max-width:46px!important;
-  margin:0!important;padding:0!important;border:0!important;object-fit:contain!important;
+.site-header .monogram{
+  box-sizing:border-box!important;display:grid!important;position:static!important;
+  flex:0 0 38px!important;place-items:center!important;width:38px!important;height:38px!important;
+  max-width:38px!important;margin:0!important;padding:0!important;
+  border:1px solid #7b4d3b!important;background:transparent!important;color:#541522!important;
+  font:400 25px/1 Georgia,"Times New Roman",serif!important;
 }
+
 .site-header .wordmark-title{
   display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
   align-items:flex-start!important;justify-content:center!important;gap:2px!important;
@@ -29,13 +32,13 @@ body.coverage-home>.site-header{
 }
 .site-header .wordmark-title strong{
   display:block!important;margin:0!important;padding:0!important;color:#541522!important;
-  font:400 27px/1.05 'Great Vibes',cursive!important;letter-spacing:0!important;
+  font:400 27px/1.05 Georgia,'Times New Roman',serif!important;letter-spacing:.02em!important;
   text-transform:none!important;white-space:nowrap!important;
 }
 .site-header .wordmark-title small{
   display:block!important;margin:0!important;padding:0!important;color:#80666a!important;
-  font:italic 12px/1.1 'EB Garamond',Georgia,serif!important;
-  letter-spacing:.55px!important;white-space:nowrap!important;text-transform:none!important;
+  font:400 10px/1.1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:1.5px!important;white-space:nowrap!important;text-transform:uppercase!important;
 }
 .site-header .menu-toggle{display:none!important}
 .site-header .primary-nav{
