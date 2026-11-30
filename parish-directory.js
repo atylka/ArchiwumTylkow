@@ -5,7 +5,44 @@ const categoryNames={births:"Births",deaths:"Deaths",marriages:"Marriages",immig
 function yearOf(record){const match=[record.record_date,record.registration_date,record.title,record.description].join(" ").match(/(?:17|18|19|20)\d{2}/);return match?Number(match[0]):null;}
 function parishName(record){const match=String(record.description||"").match(/^Parish:\s*([^\r\n]+)/im);if(!match)return "";const name=match[1].trim();if(!name)return "";if(/\b(civil registry|registry office|urzad stanu cywilnego|urząd stanu cywilnego|\bUSC\b|institution)\b/i.test(name))return "";return name;}
 function isPolishRecord(record){return /(?:\bpoland\b|\bpolska\b|rzeczpospolita)/i.test(String(record.location||""));}
-function renderDirectory(records){const query=norm($("directory-filter").value),map=new Map();records.forEach(record=>{if(!isPolishRecord(record))return;const name=parishName(record);if(!name)return;const key=norm(name);if(!map.has(key))map.set(key,{name,records:[],years:[],types:new Set()});const item=map.get(key);item.records.push(record);const year=yearOf(record);if(year)item.years.push(year);item.types.add(record.category);});const entries=[...map.values()].filter(item=>!query||norm(item.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name));const host=$("parish-directory-list");host.replaceChildren();if(!entries.length){const p=document.createElement("p");p.className="empty-state";p.textContent=records.length?"No named Polish church parishes match this search. Only explicit parish names recorded on Polish records appear here.":"No records have been indexed yet.";host.append(p);return;}entries.forEach(item=>{const card=document.createElement("a");card.className="genealogy-directory-item";card.href="search.html?parish="+encodeURIComponent(item.name)+"#record-search";const name=document.createElement("strong");name.textContent=item.name;const years=item.years.length?Math.min(...item.years)+"–"+Math.max(...item.years):"Year not indexed";const meta=document.createElement("span");meta.textContent=item.records.length+" record"+(item.records.length===1?"":"s")+" · "+years+" · "+[...item.types].map(type=>categoryNames[type]||type).join(", ");card.append(name,meta);host.append(card);});}
+function renderDirectory(records){
+ const query=norm($("directory-filter").value),map=new Map();
+ records.forEach(record=>{
+  if(!isPolishRecord(record))return;
+  const name=parishName(record);if(!name)return;
+  const key=norm(name);
+  if(!map.has(key))map.set(key,{name,records:[],years:[],types:new Set()});
+  const item=map.get(key);item.records.push(record);
+  const year=yearOf(record);if(year)item.years.push(year);
+  item.types.add(record.category);
+ });
+ const entries=[...map.values()].filter(item=>!query||norm(item.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name));
+ const host=$("parish-directory-list"),count=$("parish-directory-count");
+ host.replaceChildren();
+ count.textContent=entries.length+" parishes";
+ if(!entries.length){
+  const p=document.createElement("p");p.className="empty-state";
+  p.textContent=records.length?"No named Polish church parishes match this search.":"No records have been indexed yet.";
+  host.append(p);return;
+ }
+ const wrap=document.createElement("div");wrap.className="parish-table-wrap";
+ const table=document.createElement("table");table.className="parish-results-table";
+ const thead=document.createElement("thead"),headRow=document.createElement("tr");
+ ["Parish","Records","Year range","Record types"].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;headRow.append(th);});
+ thead.append(headRow);table.append(thead);
+ const tbody=document.createElement("tbody");
+ entries.forEach(item=>{
+  const row=document.createElement("tr");
+  const nameCell=document.createElement("td"),link=document.createElement("a");
+  link.href="search.html?parish="+encodeURIComponent(item.name)+"#record-search";
+  link.textContent=item.name;nameCell.append(link);
+  const recordCell=document.createElement("td");recordCell.className="parish-number";recordCell.textContent=String(item.records.length);
+  const yearsCell=document.createElement("td");yearsCell.textContent=item.years.length?Math.min(...item.years)+"–"+Math.max(...item.years):"—";
+  const typesCell=document.createElement("td");typesCell.textContent=[...item.types].map(type=>categoryNames[type]||type).join(", ")||"—";
+  row.append(nameCell,recordCell,yearsCell,typesCell);tbody.append(row);
+ });
+ table.append(tbody);wrap.append(table);host.append(wrap);
+}
 $("directory-filter").addEventListener("input",()=>renderDirectory(window.tylkaDirectoryRecords||[]));
 async function start(){if(!config.url||!config.anonKey||!window.supabase){$("parish-directory-list").textContent="The archive connection is not configured.";return;}const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false});if(error){$("parish-directory-list").textContent="Could not load the parish directory: "+error.message;return;}window.tylkaDirectoryRecords=data||[];renderDirectory(window.tylkaDirectoryRecords);}
 start();})();
