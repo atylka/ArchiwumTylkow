@@ -10318,3 +10318,8 @@ body:not(.no-site-frame)>.site-header .primary-nav>a:hover,body:not(.no-site-fra
 body.coverage-home>.site-footer{margin-top:0!important}
 body.coverage-home>.site-footer .footer-mark{display:none!important}
 @media(max-width:600px){body.coverage-home{width:100%!important;border-left:0!important;border-right:0!important}body:not(.no-site-frame)>.site-header{height:auto!important;min-height:58px!important;flex-wrap:wrap!important}body:not(.no-site-frame)>.site-header .wordmark{flex:1 1 210px!important}body:not(.no-site-frame)>.site-header .wordmark-title strong{font-size:11px!important;letter-spacing:1.4px!important}body:not(.no-site-frame)>.site-header .primary-nav{flex:0 0 auto!important}}
+
+
+/* The coverage home no longer uses a selected-area detail panel or install prompt. */
+body.coverage-home .coverage-detail,
+body.coverage-home .pwa-install-button{display:none!important}
