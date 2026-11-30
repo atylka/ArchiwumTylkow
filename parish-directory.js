@@ -44,5 +44,27 @@ function renderDirectory(records){
  table.append(tbody);wrap.append(table);host.append(wrap);
 }
 $("directory-filter").addEventListener("input",()=>renderDirectory(window.tylkaDirectoryRecords||[]));
-async function start(){if(!config.url||!config.anonKey||!window.supabase){$("parish-directory-list").textContent="The archive connection is not configured.";return;}const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false});if(error){$("parish-directory-list").textContent="Could not load the parish directory: "+error.message;return;}window.tylkaDirectoryRecords=data||[];renderDirectory(window.tylkaDirectoryRecords);}
+async function start(){
+ const host=$("parish-directory-list"),count=$("parish-directory-count");
+ try{
+  if(!config.url||!config.anonKey||!window.supabase)throw new Error("The archive connection is not configured.");
+  const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));
+  const all=[];
+  for(let offset=0;;offset+=1000){
+   const {data,error}=await client.from("archive_records").select("*").order("created_at",{ascending:false}).range(offset,offset+999);
+   if(error)throw error;
+   all.push(...(data||[]));
+   if(!data||data.length<1000)break;
+  }
+  window.tylkaDirectoryRecords=all;
+  renderDirectory(all);
+ }catch(error){
+  host.replaceChildren();
+  const message=document.createElement("p");message.className="empty-state";
+  message.textContent="The parish directory could not load records. "+(error?.message||"Please refresh and try again.");
+  host.append(message);
+  count.textContent="Unable to load";
+  console.error("Parish directory load failed:",error);
+ }
+}
 start();})();
