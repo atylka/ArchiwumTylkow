@@ -147,3 +147,36 @@ body.coverage-home>.site-header{
 /* Wordmark is text-only: no initials, badge, or monogram. */
 .site-header .wordmark.archive-wordmark{gap:0!important}
 .site-header .archive-wordmark .wordmark-title{margin-left:0!important}
+
+
+/* Final compact two-line archive wordmark: modest title with family name beneath. */
+html body header.site-header .wordmark.archive-wordmark{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 1 330px!important;max-width:330px!important;min-width:0!important;
+  gap:0!important;white-space:normal!important;
+}
+html body header.site-header .wordmark.archive-wordmark .wordmark-title{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:0!important;min-width:0!important;
+  white-space:normal!important;line-height:1.05!important;
+}
+html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{
+  display:block!important;margin:0!important;padding:0!important;
+  font:500 20px/1.08 "EB Garamond",Georgia,serif!important;
+  letter-spacing:.01em!important;color:#541522!important;white-space:nowrap!important;
+}
+html body header.site-header .wordmark.archive-wordmark .wordmark-title small{
+  display:block!important;margin:2px 0 0!important;padding:0!important;
+  font:400 16px/1.05 "Great Vibes",cursive!important;
+  letter-spacing:.01em!important;text-transform:none!important;
+  color:#762b3d!important;white-space:nowrap!important;
+}
+@media(max-width:760px){
+  html body header.site-header .wordmark.archive-wordmark{flex:1 1 auto!important;max-width:100%!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{font-size:18px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:15px!important}
+}
+@media(max-width:390px){
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{font-size:16px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:14px!important}
+}
