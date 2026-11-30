@@ -125,3 +125,36 @@ body.coverage-home>.site-header{
     max-width:36px!important;height:36px!important;min-height:36px!important;
   }
 }
+
+
+/* Archiwum Genealogiczne – Rodzina Tylków wordmark */
+.site-header .wordmark.archive-wordmark{
+  flex:0 1 420px!important;max-width:420px!important;gap:13px!important;
+}
+.site-header .archive-wordmark .monogram{
+  flex-basis:42px!important;width:42px!important;height:42px!important;max-width:42px!important;
+  border:1px solid #8b5b4d!important;outline:1px solid rgba(139,91,77,.42)!important;
+  outline-offset:3px!important;background:#f1e6d3!important;color:#541522!important;
+  font:500 27px/1 "EB Garamond",Georgia,serif!important;
+}
+.site-header .archive-wordmark .wordmark-title{
+  gap:1px!important;overflow:visible!important;
+}
+.site-header .archive-wordmark .wordmark-title strong{
+  color:#541522!important;font:500 24px/1.05 "EB Garamond",Georgia,serif!important;
+  letter-spacing:.015em!important;white-space:nowrap!important;
+}
+.site-header .archive-wordmark .wordmark-title small{
+  color:#762b3d!important;font:400 20px/1.05 "Great Vibes",cursive!important;
+  letter-spacing:.01em!important;text-transform:none!important;white-space:nowrap!important;
+}
+@media(max-width:760px){
+  .site-header .wordmark.archive-wordmark{flex:1 1 auto!important;max-width:100%!important;min-width:0!important}
+  .site-header .archive-wordmark .wordmark-title strong{font-size:21px!important}
+  .site-header .archive-wordmark .wordmark-title small{font-size:18px!important}
+}
+@media(max-width:390px){
+  .site-header .archive-wordmark .monogram{flex-basis:36px!important;width:36px!important;height:36px!important;max-width:36px!important}
+  .site-header .archive-wordmark .wordmark-title strong{font-size:18px!important}
+  .site-header .archive-wordmark .wordmark-title small{font-size:17px!important}
+}
