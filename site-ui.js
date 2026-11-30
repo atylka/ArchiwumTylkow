@@ -13,7 +13,7 @@
   addLink.href = "add-record.html";
   addLink.className = "header-add-record-button";
   addLink.dataset.addRecordLink = "";
-  addLink.textContent = "Add Record";
+  addLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
   addLink.setAttribute("aria-label", "Add Record");
   addLink.title = "Add Record";
   addLink.hidden = true;
@@ -23,7 +23,7 @@
   manageLink.href = "archive.html";
   manageLink.className = "header-add-record-button";
   manageLink.dataset.manageRecordsLink = "";
-  manageLink.textContent = "Manage Records";
+  manageLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v13H4zM4 4h16v3H4zM8 11h8M8 15h8"/></svg>';
   manageLink.setAttribute("aria-label", "Manage Records");
   manageLink.title = "Manage Records";
   manageLink.hidden = true;
