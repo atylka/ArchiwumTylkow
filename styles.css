@@ -10095,3 +10095,21 @@ html body header.site-header:before{
 .area-results-section .geneteka-results-table{font-size:.76rem!important}
 .area-results-section .geneteka-results-table th,.area-results-section .geneteka-results-table td{padding:5px 7px!important}
 @media(max-width:650px){.area-search-controls.geneteka-area-search{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Owner account control: keep the dropdown attached to its icon and easy to use. */
+.site-header .account-control{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;z-index:1200}
+.site-header .account-icon-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;padding:6px!important;border:1px solid #8b7658!important;border-radius:50%!important;background:#f0e5d1!important;color:#542027!important;cursor:pointer}
+.site-header .account-icon-button svg{display:block;width:19px;height:19px;fill:currentColor}
+.site-header .account-icon-button:hover,.site-header .account-icon-button[aria-expanded=true]{background:#e2cfb2!important;border-color:#641f2a!important}
+.site-header .account-menu{position:absolute!important;top:calc(100% + 6px)!important;right:0!important;left:auto!important;width:max-content!important;min-width:145px!important;margin:0!important;padding:4px!important;border:1px solid #a58c6c!important;background:#f0e5d1!important;box-shadow:0 5px 14px rgba(46,29,19,.2)!important;z-index:1300!important}
+.site-header .account-menu[hidden]{display:none!important}
+.site-header .account-menu-action{display:block!important;width:100%!important;min-height:32px!important;padding:7px 10px!important;border:0!important;border-radius:2px!important;background:transparent!important;text-align:left!important;color:#442c25!important;font:600 .78rem/1.2 Arial,Helvetica,sans-serif!important;cursor:pointer}
+.site-header .account-menu-action:hover{background:#e2cfb2!important;color:#6b2029!important}
+.site-header .header-add-record-button[hidden]{display:none!important}
+#main-content[hidden]{display:none!important}
+.owner-access-notice{box-sizing:border-box;width:calc(100% - 24px);max-width:780px;margin:18px auto;padding:18px;border:1px solid #c8b99f;background:rgba(248,243,231,.94);color:#49352b}
+.owner-access-notice h1{margin:.15rem 0 .45rem;font-size:1.45rem}
+.owner-access-notice p{margin:.35rem 0 .8rem;font-size:.88rem}
+.owner-access-notice a{display:inline-block;margin-left:12px;color:#702630;font-size:.82rem}
+@media(max-width:800px){.site-header .account-control{width:100%;justify-content:flex-start}.site-header .account-menu{position:static!important;width:100%!important;min-width:0!important;margin:4px 0!important}.site-header .account-menu[hidden]{display:none!important}}
