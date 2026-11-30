@@ -10646,9 +10646,10 @@ body.coverage-home .coverage-stats-scroll{max-height:440px!important}
 }
 
 
-/* Enlarge only the Małopolskie map artwork inside its existing map card.
-   The card, surrounding layout, statistics column, and other pages remain unchanged. */
+/* Enlarge only the Małopolskie SVG artwork within its existing map viewport.
+   Transform scaling leaves the card and every surrounding dimension untouched. */
 body.coverage-home #coverage-map-canvas .coverage-vector-map[aria-label^="Clickable map of Małopolskie"]{
-  width:120%!important;max-width:none!important;height:auto!important;
-  margin:0 0 0 -10%!important;flex:0 0 auto!important;
+  width:100%!important;max-width:100%!important;height:auto!important;
+  margin:0!important;transform:scale(1.22)!important;
+  transform-origin:50% 50%!important;
 }
