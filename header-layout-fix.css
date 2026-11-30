@@ -157,3 +157,63 @@ body.coverage-home>.site-header .account-menu-action{
   height:32px!important;min-height:32px!important;padding:0 9px!important;font-size:11px!important;
  }
 }
+
+
+/* 2026-11-30: Geneteka-referenced masthead with plainly labelled controls */
+body:not(.no-site-frame)>.site-header,
+body.coverage-home>.site-header{
+  min-height:82px!important;height:82px!important;padding:12px 22px!important;
+  gap:18px!important;background:#f4f2e7!important;border-bottom:1px solid #b8bea2!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark,
+body.coverage-home>.site-header .wordmark{flex:0 1 310px!important;max-width:310px!important;gap:10px!important}
+body:not(.no-site-frame)>.site-header .brand-seal,
+body.coverage-home>.site-header .brand-seal{width:46px!important;height:46px!important;flex-basis:46px!important}
+body:not(.no-site-frame)>.site-header .wordmark-title strong,
+body.coverage-home>.site-header .wordmark-title strong{
+  font:400 27px/1.05 'Great Vibes',cursive!important;letter-spacing:0!important;
+}
+body:not(.no-site-frame)>.site-header .wordmark-title small,
+body.coverage-home>.site-header .wordmark-title small{
+  font:italic 12px/1.1 'EB Garamond',Georgia,serif!important;letter-spacing:.55px!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav,
+body.coverage-home>.site-header .primary-nav{gap:7px!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button,
+body:not(.no-site-frame)>.site-header .account-icon-button,
+body.coverage-home>.site-header .primary-nav>a,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button,
+body.coverage-home>.site-header .account-icon-button{
+  height:38px!important;min-height:38px!important;padding:0 13px!important;
+  border:1px solid #aeb69a!important;border-radius:2px!important;
+  background:#f9f8ef!important;color:#394337!important;
+  font:600 13px/1.1 'EB Garamond',Georgia,serif!important;letter-spacing:.1px!important;
+  text-indent:0!important;white-space:nowrap!important;
+}
+body:not(.no-site-frame)>.site-header .primary-nav>a::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button::before,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button::before,
+body.coverage-home>.site-header .primary-nav>a::before,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button::before,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button::before{content:none!important;display:none!important}
+body:not(.no-site-frame)>.site-header .primary-nav>a:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button:hover,
+body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button:hover,
+body.coverage-home>.site-header .primary-nav>a:hover,
+body.coverage-home>.site-header .primary-nav>.header-add-record-button:hover,
+body.coverage-home>.site-header .primary-nav>.owner-sign-in-button:hover{
+  background:#e6ead7!important;border-color:#788568!important;color:#54202a!important;
+}
+@media(max-width:760px){
+ body:not(.no-site-frame)>.site-header,body.coverage-home>.site-header{height:auto!important;min-height:64px!important;padding:8px 10px!important}
+ body:not(.no-site-frame)>.site-header .primary-nav,body.coverage-home>.site-header .primary-nav{gap:5px!important}
+ body:not(.no-site-frame)>.site-header .primary-nav>a,
+ body:not(.no-site-frame)>.site-header .primary-nav>.header-add-record-button,
+ body:not(.no-site-frame)>.site-header .primary-nav>.owner-sign-in-button,
+ body.coverage-home>.site-header .primary-nav>a,
+ body.coverage-home>.site-header .primary-nav>.header-add-record-button,
+ body.coverage-home>.site-header .primary-nav>.owner-sign-in-button{height:34px!important;min-height:34px!important;padding:0 9px!important;font-size:12px!important}
+}
