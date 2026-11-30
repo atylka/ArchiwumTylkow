@@ -10323,3 +10323,252 @@ body.coverage-home>.site-footer .footer-mark{display:none!important}
 /* The coverage home no longer uses a selected-area detail panel or install prompt. */
 body.coverage-home .coverage-detail,
 body.coverage-home .pwa-install-button{display:none!important}
+
+
+/* Final shared layout correction: compact, aligned Geneteka-style masthead */
+html,body{box-sizing:border-box}
+body.coverage-home,
+body:not(.no-site-frame){
+  box-sizing:border-box!important;
+  width:min(calc(100vw - 24px),720px)!important;
+  max-width:720px!important;
+  min-height:100vh!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow-x:hidden!important;
+}
+body.coverage-home>.site-header,
+body:not(.no-site-frame)>.site-header{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:58px!important;
+  min-height:58px!important;
+  margin:0!important;
+  padding:5px 8px!important;
+  gap:8px!important;
+  overflow:visible!important;
+  border:0!important;
+  border-bottom:1px solid #aab19a!important;
+  background:linear-gradient(90deg,#e9ead4 0%,#dce3c8 72%,#e9ead4 100%)!important;
+  box-shadow:none!important;
+}
+body.coverage-home>.site-header::before,
+body.coverage-home>.site-header::after,
+body:not(.no-site-frame)>.site-header::before,
+body:not(.no-site-frame)>.site-header::after{content:none!important;display:none!important}
+.site-header .wordmark{
+  box-sizing:border-box!important;
+  position:static!important;
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  gap:9px!important;
+  overflow:hidden!important;
+  transform:none!important;
+  text-decoration:none!important;
+}
+.site-header .brand-seal{
+  box-sizing:border-box!important;
+  position:static!important;
+  display:block!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  max-width:42px!important;
+  margin:0!important;
+  padding:0 8px 0 0!important;
+  border:0!important;
+  border-right:2px solid #92977b!important;
+  border-radius:0!important;
+  object-fit:contain!important;
+  transform:none!important;
+}
+.site-header .wordmark-title{
+  box-sizing:border-box!important;
+  position:static!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  gap:2px!important;
+  overflow:hidden!important;
+  transform:none!important;
+}
+.site-header .wordmark-title strong{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:#596047!important;
+  font:700 13px/1.12 Georgia,serif!important;
+  letter-spacing:1.7px!important;
+  white-space:nowrap!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+.site-header .wordmark-title small{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#777d66!important;
+  font:italic 9px/1.15 Georgia,serif!important;
+  letter-spacing:.1px!important;
+  white-space:nowrap!important;
+  text-transform:none!important;
+}
+.site-header .menu-toggle{display:none!important}
+.site-header .primary-nav{
+  box-sizing:border-box!important;
+  position:static!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  gap:3px!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+.site-header .primary-nav>a,
+.site-header .primary-nav>.header-add-record-button{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:inline-flex!important;
+  flex:0 0 27px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:27px!important;
+  min-width:27px!important;
+  max-width:27px!important;
+  height:27px!important;
+  min-height:27px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid #b5b99e!important;
+  border-radius:1px!important;
+  background:#f4f3e2!important;
+  color:#5b342d!important;
+  font-size:0!important;
+  line-height:0!important;
+  text-indent:-9999px!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+}
+.site-header .primary-nav>a::before,
+.site-header .primary-nav>.header-add-record-button::before{
+  position:absolute!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  color:#683a32!important;
+  font:16px/1 Arial,sans-serif!important;
+  text-indent:0!important;
+}
+.site-header .primary-nav>a[href="search.html"]::before{content:"⌕"!important}
+.site-header .primary-nav>a[href="parish-directory.html"]::before{content:"▤"!important;font-size:14px!important}
+.site-header .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important}
+.site-header .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"☷"!important;font-size:14px!important}
+.site-header .primary-nav .account-control{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:inline-flex!important;
+  flex:0 0 27px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:27px!important;
+  min-width:27px!important;
+  height:27px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.site-header .account-icon-button{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:27px!important;
+  min-width:27px!important;
+  height:27px!important;
+  margin:0!important;
+  padding:4px!important;
+  border:1px solid #b5b99e!important;
+  border-radius:1px!important;
+  background:#f4f3e2!important;
+  color:#5b342d!important;
+}
+.site-header .account-icon-button svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important}
+.site-header .account-menu{z-index:2000!important;top:calc(100% + 4px)!important;right:0!important;left:auto!important}
+.site-header .primary-nav>a:hover,
+.site-header .primary-nav>.header-add-record-button:hover,
+.site-header .account-icon-button:hover{background:#e2e6c9!important;border-color:#81886c!important}
+body.coverage-home>.coverage-home-main{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:8px!important;
+}
+body.coverage-home .coverage-panel{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;padding:8px!important}
+body.coverage-home .coverage-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 6px!important;padding:0 0 6px!important}
+body.coverage-home .coverage-heading .eyebrow,
+body.coverage-home .coverage-heading p:not(.eyebrow){display:none!important}
+body.coverage-home .coverage-heading h1{margin:0!important;font:1.2rem/1.2 Georgia,serif!important}
+body.coverage-home .coverage-selectors{margin:0!important;min-width:0!important;grid-template-columns:auto minmax(110px,145px)!important;gap:5px!important}
+body.coverage-home .coverage-map-frame{display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(190px,.85fr)!important;align-items:stretch!important;gap:0!important;min-width:0!important;padding:0!important}
+body.coverage-home .coverage-map-column{min-width:0!important;padding:4px!important}
+body.coverage-home #coverage-map-canvas{height:390px!important;min-height:0!important;max-height:390px!important;padding:2px!important}
+body.coverage-home .coverage-vector-map{display:block!important;width:100%!important;height:auto!important;max-height:380px!important;margin:auto!important}
+body.coverage-home .coverage-legend{display:flex!important;flex-wrap:wrap!important;gap:3px 7px!important;padding:4px 2px 0!important;font-size:.62rem!important}
+body.coverage-home .coverage-legend strong{width:100%!important;font-size:.66rem!important}
+body.coverage-home .coverage-stats{box-sizing:border-box!important;min-width:0!important;padding:5px 6px!important}
+body.coverage-home .coverage-stats h2{margin:0 0 4px!important;padding:0 0 4px!important;font-size:.95rem!important}
+body.coverage-home .coverage-stats-scroll{max-height:335px!important;overflow:auto!important}
+body.coverage-home .coverage-stats-table{font-size:.68rem!important;line-height:1.12!important}
+body.coverage-home .coverage-stats-table th,
+body.coverage-home .coverage-stats-table td{padding:2px 2px!important}
+body.coverage-home .home-place-search{margin:4px 0!important}
+body.coverage-home .home-place-search label{font-size:.65rem!important}
+body.coverage-home .home-place-search input,
+body.coverage-home .home-place-search button{min-height:25px!important;padding:3px 5px!important;font-size:.68rem!important}
+body.coverage-home .coverage-detail{display:none!important}
+body.coverage-home .coverage-note{margin:4px 0 0!important;font-size:.62rem!important}
+body.coverage-home>.site-footer{box-sizing:border-box!important;width:100%!important;margin:0!important;padding:5px 8px!important;min-height:32px!important}
+@media(max-width:600px){
+ body.coverage-home,body:not(.no-site-frame){width:100%!important;max-width:100%!important;border-left:0!important;border-right:0!important}
+ body.coverage-home>.site-header,body:not(.no-site-frame)>.site-header{height:auto!important;min-height:58px!important;flex-wrap:wrap!important}
+ .site-header .wordmark{flex:1 1 210px!important}
+ .site-header .wordmark-title strong{font-size:11px!important;letter-spacing:1.2px!important}
+ .site-header .primary-nav{flex:0 0 auto!important}
+ body.coverage-home .coverage-map-frame{grid-template-columns:1fr!important}
+ body.coverage-home #coverage-map-canvas{height:auto!important;max-height:none!important}
+ body.coverage-home .coverage-vector-map{max-height:none!important}
+ body.coverage-home .coverage-stats-scroll{max-height:240px!important}
+}
