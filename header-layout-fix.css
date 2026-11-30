@@ -149,7 +149,7 @@ body.coverage-home>.site-header{
 .site-header .archive-wordmark .wordmark-title{margin-left:0!important}
 
 
-/* Final compact two-line archive wordmark: modest title with family name beneath. */
+/* Final compact two-line archive wordmark: emphasize only the family surname. */
 html body header.site-header .wordmark.archive-wordmark{
   display:flex!important;align-items:center!important;justify-content:flex-start!important;
   flex:0 1 330px!important;max-width:330px!important;min-width:0!important;
@@ -167,16 +167,21 @@ html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{
 }
 html body header.site-header .wordmark.archive-wordmark .wordmark-title small{
   display:block!important;margin:2px 0 0!important;padding:0!important;
-  font:400 20px/1.05 "Great Vibes",cursive!important;
+  font:400 16px/1.05 "Great Vibes",cursive!important;
   letter-spacing:.01em!important;text-transform:none!important;
   color:#762b3d!important;white-space:nowrap!important;
+}
+html body header.site-header .wordmark.archive-wordmark .wordmark-title small .wordmark-family-name{
+  display:inline-block!important;font-size:20px!important;line-height:1!important;
 }
 @media(max-width:760px){
   html body header.site-header .wordmark.archive-wordmark{flex:1 1 auto!important;max-width:100%!important}
   html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{font-size:18px!important}
-  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:18px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:15px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small .wordmark-family-name{font-size:19px!important}
 }
 @media(max-width:390px){
   html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{font-size:16px!important}
-  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:17px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:14px!important}
+  html body header.site-header .wordmark.archive-wordmark .wordmark-title small .wordmark-family-name{font-size:18px!important}
 }
