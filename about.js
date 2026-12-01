@@ -7,6 +7,8 @@
   const status=document.querySelector("#about-status");
   const publicContent=document.querySelector("#about-public-content");
   if(!main||!editor||!field||!save||!publicContent)return;
+  // The About page is public; only the editing controls are owner-restricted.
+  main.hidden=false;
   const config=window.TYLKA_SUPABASE_CONFIG||{};
   if(!window.tylkaSupabaseClient&&config.url&&config.anonKey&&window.supabase){
     window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
