@@ -1372,16 +1372,15 @@ html body.coverage-home{
 }
 
 
-/* Very subtle, evenly spaced fine lines on the outer canvas only.
-   Keep the centered content, header and toolbar surfaces unchanged. */
+/* Tighter, evenly spaced micro-lines on the outer canvas only. */
 html{
   background-color:#cdbb9f!important;
   background-image:repeating-linear-gradient(
     to bottom,
-    rgba(104,78,49,.035) 0,
-    rgba(104,78,49,.035) 1px,
+    rgba(104,78,49,.028) 0,
+    rgba(104,78,49,.028) 1px,
     transparent 1px,
-    transparent 7px
+    transparent 4px
   )!important;
 }
 html body,
@@ -1390,9 +1389,9 @@ html body.coverage-home{
   background-color:#e5dac8!important;
   background-image:repeating-linear-gradient(
     to bottom,
-    rgba(104,78,49,.035) 0,
-    rgba(104,78,49,.035) 1px,
+    rgba(104,78,49,.028) 0,
+    rgba(104,78,49,.028) 1px,
     transparent 1px,
-    transparent 7px
+    transparent 4px
   )!important;
 }
