@@ -25,9 +25,13 @@
 
   async function loadHeaderBanner() {
     if (!client) return;
-    const { data, error } = await client.from("site_settings")
-      .select("banner_image_url").eq("id", "home").maybeSingle();
-    if (!error) applyHeaderBanner(data?.banner_image_url || "");
+    try {
+      const { data, error } = await client.from("site_settings")
+        .select("banner_image_url").eq("id", "home").maybeSingle();
+      if (!error) applyHeaderBanner(data?.banner_image_url || "");
+    } catch (_) {
+      // Keep the default text masthead if the optional banner settings are unavailable.
+    }
   }
 
   function ensureBannerEditor() {
