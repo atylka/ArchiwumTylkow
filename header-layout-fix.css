@@ -1526,3 +1526,29 @@ html body header.site-header .header-banner-edit:hover{
 }
 .site-toolbar .about-toolbar-button:focus-visible{outline:2px solid #762033!important;outline-offset:2px!important;}
 @media(max-width:760px){.site-toolbar .about-toolbar-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:1px!important;}.site-toolbar .about-toolbar-button img{width:23px!important;height:23px!important;}}
+
+
+/* Profile toolbar control: remove the square tile while preserving the circular avatar. */
+html body .site-toolbar>.primary-nav>.account-icon-button,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{
+  background:transparent!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:none!important;
+}
+html body .site-toolbar>.primary-nav>.account-icon-button:hover,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button:hover{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avatar{
+  display:block!important;
+  width:30px!important;
+  height:30px!important;
+  max-width:30px!important;
+  max-height:30px!important;
+  object-fit:cover!important;
+  border:1px solid #9b805c!important;
+  border-radius:50%!important;
+}
