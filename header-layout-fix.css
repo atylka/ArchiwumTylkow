@@ -1509,3 +1509,20 @@ html body header.site-header .header-banner-edit:hover{
   border-radius:0 0 0 2px!important;
   z-index:20!important;
 }
+
+
+/* About toolbar shortcut: same compact framed square as the account/profile control. */
+.site-toolbar .about-toolbar-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 30px!important;
+  align-items:center!important;justify-content:center!important;width:30px!important;
+  min-width:30px!important;height:30px!important;min-height:30px!important;margin:0!important;
+  padding:2px!important;overflow:hidden!important;border:1px solid #9b805c!important;
+  border-radius:2px!important;background:#f4ead8!important;text-decoration:none!important;
+  line-height:0!important;box-shadow:none!important;
+}
+.site-toolbar .about-toolbar-button img{display:block!important;width:24px!important;height:24px!important;object-fit:contain!important;}
+.site-toolbar .about-toolbar-button:hover,.site-toolbar .about-toolbar-button:focus-visible{
+  background:#e8d7b9!important;border-color:#765a3d!important;
+}
+.site-toolbar .about-toolbar-button:focus-visible{outline:2px solid #762033!important;outline-offset:2px!important;}
+@media(max-width:760px){.site-toolbar .about-toolbar-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:1px!important;}.site-toolbar .about-toolbar-button img{width:23px!important;height:23px!important;}}
