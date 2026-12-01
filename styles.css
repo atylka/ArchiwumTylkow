@@ -10768,6 +10768,7 @@ body.account-page .account-owner-note a{color:#762b3d;}
 body.account-page .account-card[hidden],body.account-page .account-form[hidden]{display:none!important;}
 @media(max-width:560px){body.account-page .account-main{width:calc(100% - 20px);margin:18px auto 30px;}body.account-page .account-card{padding:16px 14px;}body.account-page .account-profile-top{align-items:flex-start;}}
 
-/* Move banner edit pencil up and toward the header corner. */
+/* Pin banner edit pencil tightly to the header's upper-right corner. */
 .site-header{position:relative!important;}
-.site-header .header-banner-edit{top:5px!important;right:5px!important;}
+.site-header .header-banner-edit{top:0!important;right:0!important;margin:0!important;transform:translate(0,0)!important;}
+.site-header .header-banner-edit{z-index:20!important;}
