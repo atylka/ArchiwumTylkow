@@ -3,7 +3,7 @@
 
 create table if not exists public.site_settings (
   id text primary key check (id = 'home'),
-  banner_title text not null default 'Tylka Genealogical Log',
+  banner_title text not null default 'Archiwum Tylków',
   banner_subtitle text not null default 'A living archive of names, places, photographs, and family records.',
   banner_fade text not null default 'black' check (banner_fade in ('black','white','none')),
   banner_image_url text not null default '',
