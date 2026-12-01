@@ -183,3 +183,10 @@ html body header.site-header .wordmark.archive-wordmark .wordmark-title small .w
   html body header.site-header .wordmark.archive-wordmark .wordmark-title strong{font-size:16px!important}
   html body header.site-header .wordmark.archive-wordmark .wordmark-title small{font-size:18px!important}
 }
+
+
+/* Use the uploaded original crest banner as the complete clickable site masthead. */
+html body header.site-header{box-sizing:border-box!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-bottom:1px solid #b7a58b!important;background:#f8f2df!important;}
+html body header.site-header .wordmark.archive-wordmark{box-sizing:border-box!important;display:block!important;flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;gap:0!important;line-height:0!important;}
+html body header.site-header .archive-wordmark .site-header-banner{box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;object-fit:contain!important;object-position:center!important;}
+html body header.site-header .menu-toggle{display:none!important;}
