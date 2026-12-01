@@ -978,3 +978,45 @@ body.genealogy-search-page .geneteka-results-table td a{color:#702630!important;
 body.genealogy-search-page .genealogy-search-results .empty-state{margin:8px 0!important;padding:12px!important;border:1px dashed #c9b99e!important;background:#faf6ee!important;color:#665747!important;font-size:.78rem!important}
 @media(max-width:700px){body.genealogy-search-page>.genealogy-search-main{width:calc(100% - 12px)!important;margin:7px auto 16px!important}body.genealogy-search-page .genealogy-search-panel{padding:8px!important}body.genealogy-search-page .genealogy-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.genealogy-search-page .geneteka-results-toolbar{align-items:flex-start!important}body.genealogy-search-page .geneteka-toolbar-actions{margin-left:auto!important}}
 @media(max-width:420px){body.genealogy-search-page .genealogy-search-grid{grid-template-columns:1fr!important}body.genealogy-search-page .geneteka-advanced-wide{grid-column:auto!important}}
+
+
+/* Restore the compact, warm-brown toolbar used before the Search redesign. */
+html body .site-toolbar,
+html body.coverage-home>.site-toolbar{
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  padding:3px 12px!important;background:#d8c6a6!important;
+  border:0!important;border-bottom:1px solid #a58d69!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+html body .site-toolbar>.primary-nav{gap:5px!important;}
+html body .site-toolbar>.primary-nav>a,
+html body .site-toolbar>.primary-nav>.header-add-record-button,
+html body .site-toolbar>.primary-nav>.owner-sign-in-button,
+html body .site-toolbar>.primary-nav>.account-icon-button{
+  flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  border:1px solid #9b805c!important;border-radius:2px!important;
+  background:#f4ead8!important;color:#3b251b!important;
+}
+html body .site-toolbar>.primary-nav .nav-icon{width:17px!important;height:17px!important;flex-basis:17px!important;stroke:#3b251b!important;}
+html body .site-toolbar>.primary-nav .account-icon-button svg{width:16px!important;height:16px!important;fill:#3b251b!important;}
+html body .site-toolbar>.primary-nav>a:hover,
+html body .site-toolbar>.primary-nav>.header-add-record-button:hover,
+html body .site-toolbar>.primary-nav>.owner-sign-in-button:hover,
+html body .site-toolbar>.primary-nav>.account-icon-button:hover{
+  background:#e8d7b9!important;border-color:#765a3d!important;
+}
+@media(max-width:760px){
+  html body .site-toolbar,html body.coverage-home>.site-toolbar{
+    height:40px!important;min-height:40px!important;max-height:40px!important;padding:3px 8px!important;
+  }
+  html body .site-toolbar>.primary-nav{gap:4px!important;}
+  html body .site-toolbar>.primary-nav>a,
+  html body .site-toolbar>.primary-nav>.header-add-record-button,
+  html body .site-toolbar>.primary-nav>.owner-sign-in-button,
+  html body .site-toolbar>.primary-nav>.account-icon-button{
+    flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;
+    height:28px!important;min-height:28px!important;max-height:28px!important;
+  }
+  html body .site-toolbar>.primary-nav .nav-icon{width:16px!important;height:16px!important;flex-basis:16px!important;}
+}
