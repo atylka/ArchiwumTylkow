@@ -37,10 +37,10 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid
     or exists (select 1 from public.site_admins a where a.user_id = auth.uid());
-$;
+$$;
 revoke all on function public.is_site_admin() from public;
 grant execute on function public.is_site_admin() to authenticated;
 
