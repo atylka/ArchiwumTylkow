@@ -108,6 +108,7 @@
     const button = profileForm.querySelector('button[type="submit"]');
     const name = document.querySelector("#profile-name").value.trim();
     const email = document.querySelector("#profile-email").value.trim();
+    const currentEmail = (await client.auth.getUser()).data.user?.email || "";
     const password = document.querySelector("#profile-password").value;
     button.disabled = true;
     message(profileMessage, "Saving account details…");
@@ -118,7 +119,7 @@
       const { data, error } = await client.auth.updateUser(updates);
       if (error) throw error;
       showSignedIn(data.user);
-      message(profileMessage, email !== data.user.email
+      message(profileMessage, email !== currentEmail
         ? "Details saved. Confirm the email change using the message sent to your inbox."
         : "Your account details have been saved.");
     } catch (error) {
