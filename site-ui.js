@@ -239,6 +239,16 @@
   async function updateOwnerUI(session) {
     const user=session?.user||null;
     const signedIn=!!user;
+    // Show a compact identity indicator beside the header controls while signed in.
+    let identity=document.querySelector(".header-user-identity");
+    if(signedIn){
+      if(!identity){identity=document.createElement("a");identity.className="header-user-identity";identity.href="account.html";identity.title="View your account";identity.setAttribute("aria-label","Signed in account");nav.insertBefore(identity,accountLink);}
+      const metadata=user.user_metadata||{};
+      const username=metadata.username||metadata.display_name||metadata.name||user.email?.split("@")[0]||"Account";
+      const avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
+      identity.innerHTML=avatar?'<img class="header-user-avatar" alt="" src="'+String(avatar).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="header-user-name"></span>':'<span class="header-user-avatar-placeholder" aria-hidden="true">👤</span><span class="header-user-name"></span>';
+      identity.querySelector(".header-user-name").textContent=username;
+    }else if(identity){identity.remove();}
     let admin=!!user&&user.id===ownerId;
     if(user&&!admin&&client){
       try{const {data,error}=await client.rpc("is_site_admin");if(!error)admin=!!data;}catch(_){}
