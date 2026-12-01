@@ -69,7 +69,7 @@
   directoryLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 20v-1.5c0-2-1.8-3.5-4-3.5H6c-2.2 0-4 1.5-4 3.5V20M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 8v6M15 11h6"/></svg>';
   directoryLink.setAttribute("aria-label", "User Directory");
   directoryLink.title = "User Directory";
-  directoryLink.hidden = true;
+  directoryLink.hidden = false;
   nav.insertBefore(directoryLink, original);
   original.replaceWith(accountLink);
   const closeMenu = () => {};
@@ -155,7 +155,6 @@
     const owner = session?.user?.id === ownerId;
     addLink.hidden = !owner;
     manageLink.hidden = !owner;
-    directoryLink.hidden = !Boolean(session?.user);
     if (main) {
       main.hidden = !owner;
       if (accessNotice) accessNotice.hidden = owner;
