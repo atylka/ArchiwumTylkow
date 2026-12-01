@@ -119,7 +119,7 @@
         card.addEventListener("mouseleave",()=>highlightPageName(null));
         card.addEventListener("focus",()=>highlightPageName(matchIndex));
         card.addEventListener("blur",()=>highlightPageName(null));
-        if(currentUser){
+        if(isAdmin){
           const box=document.createElement("button");box.type="button";box.className="small-button";box.textContent=matchIndex>=0?"Rebox":"Box name";
           box.addEventListener("click",()=>matchIndex>=0?editPageName(matchIndex):openPageNameTool(name));
           actions.append(box);
@@ -134,7 +134,7 @@
       const li=document.createElement("li"),label=document.createElement("span"),actions=document.createElement("div");
       li.className="identified-name-row";label.textContent=entry.name;actions.className="identified-name-actions";
       li.addEventListener("mouseenter",()=>highlightPageName(index));li.addEventListener("mouseleave",()=>highlightPageName(null));
-      if(currentUser){
+      if(isAdmin){
         const edit=document.createElement("button");edit.type="button";edit.className="small-button";edit.textContent="Rebox";edit.addEventListener("click",()=>editPageName(index));
         const remove=document.createElement("button");remove.type="button";remove.className="small-button danger-button";remove.textContent="Remove box";remove.addEventListener("click",()=>removePageName(index));
         actions.append(edit,remove);
