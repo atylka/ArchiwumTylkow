@@ -452,7 +452,7 @@ html body header.site-header::before{
       rgba(231,227,217,0) 100%),
     var(--header-banner-image, none)!important;
   background-position:center center,right center!important;
-  background-size:100% 100%,58% 100%!important;
+  background-size:100% 100%,100% 100%!important;
   background-repeat:no-repeat!important;
 }
 html body header.site-header::after{content:none!important;display:none!important;}
@@ -509,7 +509,7 @@ html body header.site-header .header-banner-edit{
   html body header.site-header .archive-wordmark .wordmark-title strong{font-size:18px!important;}
   html body header.site-header .archive-wordmark .wordmark-title small{font-size:20px!important;}
   html body header.site-header::before{
-    background-size:100% 100%,54% 100%!important;
+    background-size:100% 100%,100% 100%!important;
     background-image:
       linear-gradient(90deg,#e7e3d9 0%,rgba(231,227,217,.98) 35%,rgba(231,227,217,.72) 58%,rgba(231,227,217,.18) 82%,rgba(231,227,217,0) 100%),
       var(--header-banner-image, none)!important;
@@ -591,7 +591,7 @@ html body header.site-header.has-header-banner::before{
       rgba(248,242,223,0) 100%),
     var(--header-banner-image, none)!important;
   background-position:center center,right center!important;
-  background-size:100% 100%,58% 100%!important;
+  background-size:100% 100%,100% 100%!important;
   background-repeat:no-repeat!important;
 }
 @media(max-width:760px){
