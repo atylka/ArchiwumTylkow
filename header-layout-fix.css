@@ -570,3 +570,40 @@ html body.coverage-home{
   background-image:none!important;
   background-attachment:scroll!important;
 }
+
+
+/* Final banner color correction: use the original warm cream, including the more-specific responsive rules. */
+html body header.site-header,
+html body header.site-header.has-header-banner{
+  background-color:#f8f2df!important;
+  background-image:none!important;
+}
+html body header.site-header::before,
+html body header.site-header.has-header-banner::before{
+  background-color:#f8f2df!important;
+  background-image:
+    linear-gradient(90deg,
+      #f8f2df 0%,
+      rgba(248,242,223,.98) 30%,
+      rgba(248,242,223,.82) 48%,
+      rgba(248,242,223,.42) 68%,
+      rgba(248,242,223,.08) 86%,
+      rgba(248,242,223,0) 100%),
+    var(--header-banner-image, none)!important;
+  background-position:center center,right center!important;
+  background-size:100% 100%,58% 100%!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:760px){
+  html body header.site-header::before,
+  html body header.site-header.has-header-banner::before{
+    background-image:
+      linear-gradient(90deg,
+        #f8f2df 0%,
+        rgba(248,242,223,.98) 30%,
+        rgba(248,242,223,.82) 52%,
+        rgba(248,242,223,.35) 74%,
+        rgba(248,242,223,0) 100%),
+      var(--header-banner-image, none)!important;
+  }
+}
