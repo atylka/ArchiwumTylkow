@@ -2,6 +2,8 @@
   const nav = document.querySelector(".primary-nav");
   const original = nav?.querySelector("[data-owner-sign-in]");
   if (!nav || !original) return;
+  const toolbar = document.querySelector(".site-toolbar");
+  if (toolbar) toolbar.appendChild(nav);
 
   const ownerId = "7a8cd586-c68f-4078-b61d-a87f3842b07e";
   const config = window.TYLKA_SUPABASE_CONFIG || {};
