@@ -7,7 +7,7 @@ body.coverage-home>.site-header{
   flex-flow:row nowrap!important;width:100%!important;max-width:100%!important;
   height:82px!important;min-height:82px!important;margin:0!important;
   padding:12px 22px!important;gap:18px!important;overflow:visible!important;
-  background:#f4f2e7!important;border:0!important;border-bottom:1px solid #b8bea2!important;
+  background:#e7e3d9!important;border:0!important;border-bottom:1px solid #b8bea2!important;
   box-shadow:none!important;
 }
 .site-header::before,.site-header::after{display:none!important;content:none!important}
