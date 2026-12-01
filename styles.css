@@ -10823,3 +10823,39 @@ input:is([type="text"],[type="search"],[type="email"],[type="url"],[type="tel"],
 
 /* Compact homepage map header after removing the coverage title. */
 body.coverage-home .coverage-heading{min-height:0!important;justify-content:flex-end!important;margin:0 0 3px!important;padding:0!important}
+
+
+/* 2026-12-01: narrow the homepage map area and enlarge the map artwork within it. */
+body.coverage-home .coverage-home-main{
+  width:calc(100% - 32px)!important;
+  max-width:980px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.coverage-home .coverage-map-frame{
+  width:100%!important;
+  max-width:100%!important;
+  grid-template-columns:minmax(0,2.25fr) minmax(190px,.78fr)!important;
+  align-items:start!important;
+}
+body.coverage-home .coverage-map-column{
+  min-width:0!important;
+  overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas{
+  width:100%!important;
+  overflow:hidden!important;
+  padding:8px 0!important;
+}
+body.coverage-home #coverage-map-canvas .coverage-vector-map{
+  width:112%!important;
+  max-width:none!important;
+  height:auto!important;
+  margin-left:-6%!important;
+  margin-right:-6%!important;
+}
+@media(max-width:760px){
+  body.coverage-home .coverage-home-main{width:calc(100% - 16px)!important}
+  body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important}
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{width:100%!important;max-width:100%!important;margin:0 auto!important}
+}
