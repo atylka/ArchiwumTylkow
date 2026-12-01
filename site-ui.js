@@ -7,6 +7,8 @@
 
   const ownerId = "7a8cd586-c68f-4078-b61d-a87f3842b07e";
   const header = document.querySelector(".site-header");
+  let bannerEditButton=null;
+  if(header){bannerEditButton=document.createElement("button");bannerEditButton.type="button";bannerEditButton.className="header-banner-edit";bannerEditButton.hidden=true;bannerEditButton.setAttribute("aria-label","Edit banner artwork");bannerEditButton.title="Edit banner artwork";bannerEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m14.9 6.6 2.9 2.9"/></svg>';bannerEditButton.addEventListener("click",openBannerEditor);header.append(bannerEditButton);}
 
   function applyHeaderBanner(url) {
     if (!header) return;
@@ -20,15 +22,63 @@
     }
   }
 
-  async function loadHeaderBanner() {
-    if (!client) return;
-    try {
-      const { data, error } = await client.from("site_settings")
-        .select("banner_image_url").eq("id", "home").maybeSingle();
-      if (!error) applyHeaderBanner(data?.banner_image_url || "");
-    } catch (_) {
-      // Keep the default text masthead if the optional banner settings are unavailable.
-    }
+  let bannerSettings={banner_image_url:"",banner_art_x:50,banner_art_y:50,banner_art_size:100,banner_art_fade:48};
+  let bannerEditor=null;
+  function applyBannerSettings(settings){
+    bannerSettings={...bannerSettings,...(settings||{})}; applyHeaderBanner(bannerSettings.banner_image_url||"");
+    if(!header)return;
+    header.style.setProperty("--header-banner-position",bannerSettings.banner_art_x+"% "+bannerSettings.banner_art_y+"%");
+    header.style.setProperty("--header-banner-size",bannerSettings.banner_art_size+"%");
+    header.style.setProperty("--header-banner-fade",bannerSettings.banner_art_fade+"%");
+  }
+  function refreshBannerPreview(){
+    if(!bannerEditor)return;
+    const keys={x:"banner_art_x",y:"banner_art_y",size:"banner_art_size",fade:"banner_art_fade"};
+    Object.keys(keys).forEach(k=>{const v=+bannerEditor.querySelector("#banner-"+k).value;bannerSettings[keys[k]]=v;bannerEditor.querySelector("#banner-"+k+"-value").textContent=v+"%";});
+    const preview=bannerEditor.querySelector(".header-banner-preview"),url=bannerSettings.previewUrl||bannerSettings.banner_image_url;
+    preview.style.setProperty("--preview-image",url?'url("'+url.replace(/["\\\n\r]/g,"")+'")':"none");
+    preview.style.setProperty("--preview-x",bannerSettings.banner_art_x+"%");preview.style.setProperty("--preview-y",bannerSettings.banner_art_y+"%");
+    preview.style.setProperty("--preview-size",bannerSettings.banner_art_size+"%");preview.style.setProperty("--preview-fade",bannerSettings.banner_art_fade+"%");
+    applyBannerSettings(bannerSettings);
+  }
+  function ensureBannerEditor(){
+    if(bannerEditor)return bannerEditor;
+    bannerEditor=document.createElement("section");bannerEditor.className="site-modal";bannerEditor.id="header-banner-editor";bannerEditor.hidden=true;bannerEditor.setAttribute("role","dialog");bannerEditor.setAttribute("aria-modal","true");
+    bannerEditor.innerHTML='<div class="modal-card header-banner-editor-card"><button type="button" class="modal-close" aria-label="Close">×</button><h2>Edit banner artwork</h2><p>The left side of the header stays unchanged. Adjust only the artwork on the right.</p><label for="banner-file">Banner image</label><input id="banner-file" type="file" accept="image/jpeg,image/png,image/webp"><div class="header-banner-preview"><span>Archiwum Genealogiczne<br>Rodzina Tylków</span></div><label>Horizontal position <output id="banner-x-value">50%</output></label><input id="banner-x" type="range" min="0" max="100" value="50"><label>Vertical position <output id="banner-y-value">50%</output></label><input id="banner-y" type="range" min="0" max="100" value="50"><label>Artwork size <output id="banner-size-value">100%</output></label><input id="banner-size" type="range" min="70" max="180" value="100"><label>Fade distance <output id="banner-fade-value">48%</output></label><input id="banner-fade" type="range" min="10" max="90" value="48"><p id="banner-message" role="status"></p><button type="button" class="button button-dark" id="banner-save">Save banner</button> <button type="button" class="small-button" id="banner-reset">Restore default</button></div>';
+    document.body.append(bannerEditor);
+    bannerEditor.querySelector(".modal-close").addEventListener("click",()=>bannerEditor.hidden=true);
+    bannerEditor.addEventListener("click",e=>{if(e.target===bannerEditor)bannerEditor.hidden=true;});
+    ["x","y","size","fade"].forEach(k=>bannerEditor.querySelector("#banner-"+k).addEventListener("input",refreshBannerPreview));
+    bannerEditor.querySelector("#banner-file").addEventListener("change",e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      if(file.size>10*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){bannerEditor.querySelector("#banner-message").textContent="Choose a JPG, PNG, or WebP image under 10 MB.";e.target.value="";return;}
+      bannerSettings.pendingFile=file;bannerSettings.previewUrl=URL.createObjectURL(file);refreshBannerPreview();
+    });
+    bannerEditor.querySelector("#banner-save").addEventListener("click",saveBannerSettings);
+    bannerEditor.querySelector("#banner-reset").addEventListener("click",restoreDefaultBanner);
+    return bannerEditor;
+  }
+  function openBannerEditor(){
+    const e=ensureBannerEditor(),keys={x:"banner_art_x",y:"banner_art_y",size:"banner_art_size",fade:"banner_art_fade"};
+    Object.keys(keys).forEach(k=>e.querySelector("#banner-"+k).value=bannerSettings[keys[k]]);
+    e.querySelector("#banner-file").value="";e.querySelector("#banner-message").textContent="";e.hidden=false;refreshBannerPreview();
+  }
+  async function saveBannerSettings(){
+    const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),btn=e.querySelector("#banner-save");btn.disabled=true;msg.textContent="Saving…";
+    try{
+      const values={banner_image_url:bannerSettings.banner_image_url||"",banner_art_x:bannerSettings.banner_art_x,banner_art_y:bannerSettings.banner_art_y,banner_art_size:bannerSettings.banner_art_size,banner_art_fade:bannerSettings.banner_art_fade,updated_by:ownerId,updated_at:new Date().toISOString()};
+      if(bannerSettings.pendingFile){const f=bannerSettings.pendingFile,ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg",path=ownerId+"/banner-"+Date.now()+"."+ext,up=await client.storage.from("banner-images").upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;}
+      const result=await client.from("site_settings").update(values).eq("id","home");if(result.error)throw result.error;
+      bannerSettings={...bannerSettings,...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);msg.textContent="Banner saved.";setTimeout(()=>e.hidden=true,400);
+    }catch(err){msg.textContent=err.message||"Could not save the banner.";}finally{btn.disabled=false;}
+  }
+  async function restoreDefaultBanner(){
+    const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),values={banner_image_url:"",banner_art_x:50,banner_art_y:50,banner_art_size:100,banner_art_fade:48,updated_by:ownerId,updated_at:new Date().toISOString()};
+    try{const result=await client.from("site_settings").update(values).eq("id","home");if(result.error)throw result.error;bannerSettings={...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);e.hidden=true;}catch(err){msg.textContent=err.message||"Could not restore the default.";}
+  }
+  async function loadHeaderBanner(){
+    if(!client)return;
+    try{const {data,error}=await client.from("site_settings").select("banner_image_url,banner_art_x,banner_art_y,banner_art_size,banner_art_fade").eq("id","home").maybeSingle();if(!error&&data)applyBannerSettings(data);}catch(_){}
   }
 
   const config = window.TYLKA_SUPABASE_CONFIG || {};
@@ -155,6 +205,7 @@
     const owner = session?.user?.id === ownerId;
     addLink.hidden = !owner;
     manageLink.hidden = !owner;
+    if(bannerEditButton)bannerEditButton.hidden=!owner;
     if (main) {
       main.hidden = !owner;
       if (accessNotice) accessNotice.hidden = owner;
