@@ -1493,3 +1493,19 @@ html body header.site-header .header-banner-edit:hover{
 @media(max-width:760px){
   html body header.site-header .header-banner-edit{right:3px!important}
 }
+
+
+/* Keep the admin pencil flush against the header's upper-right corner. */
+.site-header .header-banner-edit{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  margin:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-radius:0 0 0 2px!important;
+  z-index:20!important;
+}
