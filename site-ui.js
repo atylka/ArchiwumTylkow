@@ -239,17 +239,22 @@
   async function updateOwnerUI(session) {
     const user=session?.user||null;
     const signedIn=!!user;
-    // Show a compact identity indicator beside the header controls while signed in.
-    let identity=document.querySelector(".header-user-identity");
+    // The person/account button becomes the signed-in user's public profile shortcut.
     if(signedIn){
-      if(!identity){identity=document.createElement("a");identity.className="header-user-identity";identity.title="View your public profile";identity.setAttribute("aria-label","View your public profile");nav.insertBefore(identity,accountLink);}
-      identity.href="profile.html?id="+encodeURIComponent(user.id);
+      accountLink.href="profile.html?id="+encodeURIComponent(user.id);
+      accountLink.title="Your profile";
+      accountLink.setAttribute("aria-label","Your profile");
       const metadata=user.user_metadata||{};
-      const username=metadata.username||metadata.display_name||metadata.name||user.email?.split("@")[0]||"Account";
       const avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
-      identity.innerHTML=avatar?'<img class="header-user-avatar" alt="" src="'+String(avatar).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="header-user-name"></span>':'<span class="header-user-avatar-placeholder" aria-hidden="true">👤</span><span class="header-user-name"></span>';
-      identity.querySelector(".header-user-name").textContent=username;
-    }else if(identity){identity.remove();}
+      accountLink.innerHTML=avatar
+        ? '<img class="account-profile-avatar" alt="" src="'+String(avatar).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+    }else{
+      accountLink.href="account.html";
+      accountLink.title="Account";
+      accountLink.setAttribute("aria-label","Account");
+      accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+    }
     let admin=!!user&&user.id===ownerId;
     if(user&&!admin&&client){
       try{const {data,error}=await client.rpc("is_site_admin");if(!error)admin=!!data;}catch(_){}
