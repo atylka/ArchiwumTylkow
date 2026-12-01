@@ -10796,3 +10796,11 @@ body.account-page .account-card[hidden],body.account-page .account-form[hidden]{
 .about-section h2{font-size:clamp(1.45rem,2.5vw,2rem);margin:0 0 .55rem;}
 .about-section p{max-width:760px;margin:0;color:var(--muted);}
 .about-home-link{margin-top:1.8rem;}
+
+
+/* Private About editor */
+.about-editor{max-width:980px;margin:1.5rem 0 3rem;padding:1.25rem;border:1px solid #bba88c;background:#f7f0e3;}
+.about-editor>label{display:block;margin-bottom:.55rem;font-weight:600;color:#54202a;}
+.about-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:440px;padding:1rem;border:1px solid #aa987d;border-radius:2px;background:#fffdf8;color:#2d241d;font:15px/1.65 Georgia,serif;resize:vertical;}
+.about-editor-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;}
+.about-editor-actions p{margin:0;color:#5c4a37;font-size:.9rem;}
