@@ -10727,3 +10727,12 @@ body.coverage-home>.site-toolbar .primary-nav>a,
 body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button{ text-indent:0!important;font-size:0!important;line-height:1!important; }
 body.coverage-home>.site-toolbar .primary-nav .nav-icon{display:block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;stroke:none!important;}
+
+
+/* Final toolbar icon correction: keep all five controls equal and show the SVG artwork. */
+body.coverage-home>.site-toolbar .primary-nav .header-add-record-button .nav-icon,
+body.coverage-home>.site-toolbar .primary-nav a .nav-icon{display:block!important;visibility:visible!important;opacity:1!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;max-width:17px!important;max-height:17px!important;flex:0 0 17px!important;overflow:visible!important;fill:none!important;stroke:#683a32!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+body.coverage-home>.site-toolbar .primary-nav .header-add-record-button .nav-icon{display:block!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-control{width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;flex:0 0 27px!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button{width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;padding:4px!important;border-radius:1px!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{width:16px!important;height:16px!important;}
