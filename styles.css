@@ -10694,3 +10694,10 @@ body.coverage-home>.site-toolbar .primary-nav>a:hover,
 body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button:hover,
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button:hover{background:#c2c9a8!important;border-color:#727b5d!important;}
 body.coverage-home>.site-toolbar .primary-nav .account-control{position:relative!important;}
+
+
+/* 2026-12-01: keep map artwork fully inside its canvas and shift it into the available vertical space. */
+body.coverage-home #coverage-map-canvas{overflow:visible!important;min-height:0!important;height:auto!important;display:block!important;padding:18px 0 12px!important;}
+body.coverage-home #coverage-map-canvas .coverage-vector-map[aria-label^="Clickable map of Małopolskie"]{transform:none!important;position:static!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0 auto!important;}
+body.coverage-home .coverage-map-column{overflow:visible!important;}
+body.coverage-home .coverage-legend{margin-top:24px!important;}
