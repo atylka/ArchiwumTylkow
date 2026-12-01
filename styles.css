@@ -10736,3 +10736,7 @@ body.coverage-home>.site-toolbar .primary-nav .header-add-record-button .nav-ico
 body.coverage-home>.site-toolbar .primary-nav .account-control{width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;flex:0 0 27px!important;}
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button{width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;padding:4px!important;border-radius:1px!important;}
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{width:16px!important;height:16px!important;}
+
+
+/* Toolbar palette: warm antique parchment to complement the sepia header and burgundy accents. */
+body.coverage-home>.site-toolbar{background:#d8c3a1!important;border-top:1px solid #c4aa83!important;border-bottom:1px solid #a88b68!important;}
