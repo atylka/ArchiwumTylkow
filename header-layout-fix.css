@@ -389,3 +389,27 @@ html body header.site-header .header-banner-edit{
       rgba(231,227,217,0) 100%)!important;
   }
 }
+
+
+/* 2026-12-01: subtle Geneteka-inspired ruled page background. */
+html body{
+  background-color:#f4f3e2!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(128,139,105,.16) 28px,
+    transparent 29px
+  )!important;
+  background-attachment:fixed!important;
+}
+html body.coverage-home{
+  background-color:#f4f3e2!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(128,139,105,.16) 28px,
+    transparent 29px
+  )!important;
+}
