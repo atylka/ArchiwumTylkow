@@ -10,7 +10,8 @@ create table if not exists public.user_profiles (
 );
 alter table public.user_profiles enable row level security;
 drop policy if exists "Signed-in members can view profiles" on public.user_profiles;
-create policy "Signed-in members can view profiles" on public.user_profiles for select to authenticated using (true);
+drop policy if exists "Public can view profiles" on public.user_profiles;
+create policy "Public can view profiles" on public.user_profiles for select to anon, authenticated using (true);
 drop policy if exists "Members can insert their own profile" on public.user_profiles;
 create policy "Members can insert their own profile" on public.user_profiles for insert to authenticated with check (auth.uid() = id);
 drop policy if exists "Members can update their own profile" on public.user_profiles;
@@ -28,4 +29,5 @@ create trigger sync_user_profile_after_auth_change after insert or update of raw
 insert into public.user_profiles(id,username,display_name,bio,avatar_data,created_at,updated_at)
 select id,coalesce(raw_user_meta_data->>'username',''),coalesce(raw_user_meta_data->>'display_name',''),coalesce(raw_user_meta_data->>'bio',''),coalesce(raw_user_meta_data->>'avatar_data',''),coalesce(created_at,now()),now() from auth.users
 on conflict(id) do update set username=excluded.username,display_name=excluded.display_name,bio=excluded.bio,avatar_data=excluded.avatar_data,updated_at=now();
-grant select,insert,update on public.user_profiles to authenticated;
+grant select on public.user_profiles to anon, authenticated;
+grant insert,update on public.user_profiles to authenticated;
