@@ -10653,3 +10653,16 @@ body.coverage-home #coverage-map-canvas .coverage-vector-map[aria-label^="Clicka
   margin:0!important;transform:scale(1.22)!important;
   transform-origin:50% 50%!important;
 }
+
+/* 2026-12-01: simplify map presentation; remove decorative framing */
+body.coverage-home .coverage-panel{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 0!important}
+body.coverage-home .coverage-heading{margin:0 0 8px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.coverage-home .coverage-heading .eyebrow{display:none!important}
+body.coverage-home .coverage-heading h1{font-size:1.25rem!important;margin:0!important}
+body.coverage-home .coverage-heading p{margin:3px 0 0!important;font-size:.8rem!important}
+body.coverage-home .coverage-map-frame{gap:8px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+body.coverage-home .coverage-map-column{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+body.coverage-home #coverage-map-canvas{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.coverage-home .coverage-stats{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px!important}
+body.coverage-home .coverage-legend{padding:5px 0 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.coverage-home .coverage-note{color:var(--muted)!important;font-size:.65rem!important}
