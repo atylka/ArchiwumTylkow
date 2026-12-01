@@ -10718,3 +10718,12 @@ body.coverage-home>.site-toolbar .primary-nav .account-control{box-sizing:border
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:27px!important;min-width:27px!important;height:27px!important;margin:0!important;padding:4px!important;border:1px solid #b5b99e!important;border-radius:1px!important;background:#f4f3e2!important;color:#5b342d!important;}
 body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;}
 body.coverage-home>.site-toolbar .primary-nav>a:hover,body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button:hover,body.coverage-home>.site-toolbar .primary-nav .account-icon-button:hover{background:#e2e6c9!important;border-color:#81886c!important;}
+
+
+/* Use the original inline SVG navigation symbols in the toolbar: search, parish church, add, archive, account. */
+body.coverage-home>.site-toolbar .primary-nav>a::before,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button::before{content:none!important;display:none!important;}
+body.coverage-home>.site-toolbar .primary-nav>a,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button{ text-indent:0!important;font-size:0!important;line-height:1!important; }
+body.coverage-home>.site-toolbar .primary-nav .nav-icon{display:block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;stroke:none!important;}
