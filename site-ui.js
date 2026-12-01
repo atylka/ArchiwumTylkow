@@ -78,7 +78,7 @@
   }
   async function loadHeaderBanner(){
     if(!client)return;
-    try{const {data,error}=await client.from("site_settings").select("banner_image_url,banner_art_x,banner_art_y,banner_art_size,banner_art_fade").eq("id","home").maybeSingle();if(!error&&data)applyBannerSettings(data);}catch(_){}
+    try{let result=await client.from("site_settings").select("banner_image_url,banner_art_x,banner_art_y,banner_art_size,banner_art_fade").eq("id","home").maybeSingle();if(result.error)result=await client.from("site_settings").select("banner_image_url").eq("id","home").maybeSingle();if(!result.error&&result.data)applyBannerSettings(result.data);}catch(_){}
   }
 
   const config = window.TYLKA_SUPABASE_CONFIG || {};
