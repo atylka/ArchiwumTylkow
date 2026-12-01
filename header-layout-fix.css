@@ -1436,3 +1436,39 @@ html body header.site-header.has-header-banner::after{
 .site-admin-current-list{display:grid;gap:6px;margin-top:10px}
 .site-admin-current-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;background:#eee3d1;border:1px solid #d2c3a9;font:13px Georgia,serif}
 .site-admin-manager-status{min-height:1em;color:#5b4a3b;font:12px Arial,sans-serif}
+
+
+/* Banner edit control: smaller true square, anchored at the header's top-right. */
+html body header.site-header .header-banner-edit{
+  top:10px!important;
+  right:12px!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  width:26px!important;
+  height:26px!important;
+  min-width:26px!important;
+  min-height:26px!important;
+  max-width:26px!important;
+  max-height:26px!important;
+  aspect-ratio:1 / 1!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  border-radius:2px!important;
+}
+html body header.site-header .header-banner-edit svg{
+  width:14px!important;
+  height:14px!important;
+}
+@media(max-width:760px){
+  html body header.site-header .header-banner-edit{
+    top:8px!important;
+    right:8px!important;
+    width:24px!important;
+    height:24px!important;
+    min-width:24px!important;
+    min-height:24px!important;
+    max-width:24px!important;
+    max-height:24px!important;
+  }
+}
