@@ -10701,3 +10701,20 @@ body.coverage-home #coverage-map-canvas{overflow:visible!important;min-height:0!
 body.coverage-home #coverage-map-canvas .coverage-vector-map[aria-label^="Clickable map of Małopolskie"]{transform:none!important;position:static!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0 auto!important;}
 body.coverage-home .coverage-map-column{overflow:visible!important;}
 body.coverage-home .coverage-legend{margin-top:24px!important;}
+
+
+/* Restore the original compact square toolbar controls after moving navigation out of the header. */
+body.coverage-home>.site-toolbar .primary-nav{box-sizing:border-box!important;position:static!important;display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;height:auto!important;gap:3px!important;overflow:visible!important;}
+body.coverage-home>.site-toolbar .primary-nav>a,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button{box-sizing:border-box!important;position:relative!important;display:inline-flex!important;flex:0 0 27px!important;align-items:center!important;justify-content:center!important;width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid #b5b99e!important;border-radius:1px!important;background:#f4f3e2!important;color:#5b342d!important;font-size:0!important;line-height:0!important;text-indent:-9999px!important;text-decoration:none!important;box-shadow:none!important;}
+body.coverage-home>.site-toolbar .primary-nav>a::before,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button::before{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;color:#683a32!important;font:16px/1 Arial,sans-serif!important;text-indent:0!important;}
+body.coverage-home>.site-toolbar .primary-nav>a[href="search.html"]::before{content:"⌕"!important}
+body.coverage-home>.site-toolbar .primary-nav>a[href="parish-directory.html"]::before{content:"▤"!important;font-size:14px!important}
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button[href="add-record.html"]::before{content:"＋"!important}
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button[href="archive.html"]::before{content:"☷"!important;font-size:14px!important}
+body.coverage-home>.site-toolbar .primary-nav .header-add-record-button .nav-icon{display:none!important}
+body.coverage-home>.site-toolbar .primary-nav .account-control{box-sizing:border-box!important;position:relative!important;display:inline-flex!important;flex:0 0 27px!important;align-items:center!important;justify-content:center!important;width:27px!important;min-width:27px!important;height:27px!important;margin:0!important;padding:0!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:27px!important;min-width:27px!important;height:27px!important;margin:0!important;padding:4px!important;border:1px solid #b5b99e!important;border-radius:1px!important;background:#f4f3e2!important;color:#5b342d!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;}
+body.coverage-home>.site-toolbar .primary-nav>a:hover,body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button:hover,body.coverage-home>.site-toolbar .primary-nav .account-icon-button:hover{background:#e2e6c9!important;border-color:#81886c!important;}
