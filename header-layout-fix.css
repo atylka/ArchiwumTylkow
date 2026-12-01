@@ -1575,3 +1575,9 @@ html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avata
  html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important;max-height:28px!important;padding:0!important;}
  html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avatar{width:27px!important;height:27px!important;max-width:27px!important;max-height:27px!important;}
 }
+
+/* Geneteka-inspired breathing room above the archive frame. */
+html body{
+  margin:10px 0 0!important;
+  min-height:calc(100vh - 10px)!important;
+}
