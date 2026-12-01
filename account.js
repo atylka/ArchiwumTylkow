@@ -13,6 +13,7 @@
   const signInTab = document.querySelector("#show-sign-in");
   const signUpTab = document.querySelector("#show-sign-up");
   const ownerNote = document.querySelector("#account-owner-note");
+  let currentAccountEmail = "";
 
   function message(node, text, isError = false) {
     node.textContent = text;
@@ -41,6 +42,7 @@
   }));
 
   function showSignedIn(user) {
+    currentAccountEmail = user.email || "";
     authPanel.hidden = true;
     profilePanel.hidden = false;
     document.querySelector("#profile-name").value = user.user_metadata?.display_name || "";
@@ -108,7 +110,7 @@
     const button = profileForm.querySelector('button[type="submit"]');
     const name = document.querySelector("#profile-name").value.trim();
     const email = document.querySelector("#profile-email").value.trim();
-    const currentEmail = (await client.auth.getUser()).data.user?.email || "";
+    const previousEmail = currentAccountEmail;
     const password = document.querySelector("#profile-password").value;
     button.disabled = true;
     message(profileMessage, "Saving account details…");
@@ -119,7 +121,7 @@
       const { data, error } = await client.auth.updateUser(updates);
       if (error) throw error;
       showSignedIn(data.user);
-      message(profileMessage, email !== currentEmail
+      message(profileMessage, email !== previousEmail
         ? "Details saved. Confirm the email change using the message sent to your inbox."
         : "Your account details have been saved.");
     } catch (error) {
