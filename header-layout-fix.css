@@ -1192,3 +1192,29 @@ html body>.site-toolbar .primary-nav>a,
 html body>.site-toolbar .primary-nav>button{
   box-shadow:none!important;border-radius:2px!important;
 }
+
+
+/* Reduce motion in page content only. The shared header and toolbar are intentionally untouched. */
+html body main,
+html body main *,
+html body main *::before,
+html body main *::after{
+  animation-duration:.12s!important;
+  animation-iteration-count:1!important;
+  transition-duration:.08s!important;
+  scroll-behavior:auto!important;
+}
+html body main [class*="animate"],
+html body main [class*="motion"],
+html body main [class*="shimmer"],
+html body main [class*="pulse"]{
+  animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body main *,
+  html body main *::before,
+  html body main *::after{
+    animation:none!important;transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
