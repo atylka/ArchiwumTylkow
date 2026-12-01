@@ -80,10 +80,19 @@
       };
       if(bannerSettings.pendingFile){
         const f=bannerSettings.pendingFile;
-        const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";
-        const path=ownerId+"/banner-"+Date.now()+"."+ext;
-        const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type});
-        if(up.error)throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name].filter(Boolean).join(" · "));
+        const mimeByType={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+        const ext=mimeByType[f.type];
+        if(!ext)throw new Error("Unsupported banner image type: "+(f.type||"unknown file type"));
+        if(!f.size||f.size>10*1024*1024)throw new Error("Banner image must be under 10 MB.");
+        const sessionResult=await client.auth.getSession();
+        if(sessionResult.error)throw new Error("Could not verify sign-in: "+sessionResult.error.message);
+        if(!sessionResult.data.session)throw new Error("Please sign in again before uploading the banner.");
+        const adminResult=await client.rpc("is_site_admin");
+        if(adminResult.error)throw new Error("Could not verify site administrator access: "+adminResult.error.message);
+        if(adminResult.data!==true)throw new Error("Your current account is not recognized as a site administrator.");
+        const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
+        const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type,cacheControl:"3600"});
+        if(up.error)throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name,up.error.status].filter(Boolean).join(" · "));
         values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
