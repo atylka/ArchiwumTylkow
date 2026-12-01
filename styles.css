@@ -10666,3 +10666,6 @@ body.coverage-home #coverage-map-canvas{background:transparent!important;border:
 body.coverage-home .coverage-stats{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px!important}
 body.coverage-home .coverage-legend{padding:5px 0 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 body.coverage-home .coverage-note{color:var(--muted)!important;font-size:.65rem!important}
+
+/* Lower the map legend into the open space beneath the map artwork. */
+body.coverage-home .coverage-legend{margin-top:26px!important;}
