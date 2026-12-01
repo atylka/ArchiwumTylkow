@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Tylka Genealogical Log",
-  "short_name": "Tylka Log",
+  "name": "Archiwum Tylków",
+  "short_name": "Archiwum Tylków",
   "description": "A family genealogy archive preserving the Tylka family story.",
   "start_url": "./index.html",
   "scope": "./",
