@@ -13,7 +13,7 @@
   if(!shown.length){const empty=document.createElement("p");empty.className="directory-empty";empty.textContent=profiles.length?"No members match that search.":"No member profiles are available yet.";list.append(empty);return;}
   shown.forEach(p=>{
    const card=document.createElement("article");card.className="directory-card";
-   const title=p.display_name||p.username||"Archive member", joined=p.created_at?new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long"}).format(new Date(p.created_at)):"";
+   const title=p.display_name||p.username||"Archive member", joined=p.created_at?new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit",timeZoneName:"short"}).format(new Date(p.created_at)):"";
    card.innerHTML='<img class="directory-avatar" alt="" loading="lazy"><div class="directory-details"><h2>'+safe(title)+'</h2>'+(p.username?'<p class="directory-username">@'+safe(p.username)+'</p>':'')+(p.bio?'<p class="directory-bio">'+safe(p.bio)+'</p>':'')+(joined?'<p class="directory-joined">Member since '+safe(joined)+'</p>':'')+'</div>';
    card.querySelector("img").src=p.avatar_data||fallback;list.append(card);
   });
