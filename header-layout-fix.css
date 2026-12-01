@@ -1245,3 +1245,49 @@ html body main .record-form-section-heading{
 html body main .record-form-section-heading .form-step{
   display:none!important;
 }
+
+
+/* 2026-12-01: gently warm and deepen the page canvas.
+   Header and toolbar are intentionally excluded from these color changes. */
+html,body{
+  background:#e9e1d3!important;
+  color:#30271f!important;
+}
+html body main{
+  background:transparent!important;
+  color:#30271f!important;
+}
+html body main .card,
+html body main .panel,
+html body main .search-panel,
+html body main .record-card,
+html body main .profile-card,
+html body main .directory-card,
+html body main .folio-card,
+html body main .paper-card,
+html body main .account-card,
+html body main .genealogy-directory-panel,
+html body main .genealogy-search-panel,
+html body main .genealogy-search-results{
+  background-color:#f2eadb!important;
+  border-color:#cdbda5!important;
+}
+html body main table{
+  background-color:#f2eadb!important;
+}
+html body main th{
+  background-color:#e4d8c4!important;
+}
+html body main tbody tr:nth-child(even){
+  background-color:#eee5d6!important;
+}
+html body main input,
+html body main select,
+html body main textarea{
+  background-color:#faf5eb!important;
+  border-color:#c3b297!important;
+}
+html body main hr,
+html body main .divider{
+  border-color:#cbb99f!important;
+}
