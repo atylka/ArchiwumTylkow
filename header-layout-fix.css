@@ -515,3 +515,27 @@ html body header.site-header .header-banner-edit{
       var(--header-banner-image, none)!important;
   }
 }
+
+
+/* 2026-12-01: soft linen-like lines belong to the site backdrop, not the content panels. */
+html body,
+html body.coverage-home{
+  background-color:#f4f3e8!important;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(105,116,86,.025) 0,
+      rgba(105,116,86,.025) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(105,116,86,.012) 0,
+      rgba(105,116,86,.012) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.34),transparent 72%)!important;
+  background-attachment:fixed!important;
+}
