@@ -10772,3 +10772,10 @@ body.account-page .account-card[hidden],body.account-page .account-form[hidden]{
 .site-header{position:relative!important;}
 .site-header .header-banner-edit{top:0!important;right:0!important;margin:0!important;transform:translate(0,0)!important;}
 .site-header .header-banner-edit{z-index:20!important;}
+
+/* Signed-in header identity */
+.header-user-identity{display:inline-flex;align-items:center;gap:7px;max-width:180px;padding:3px 8px;border:1px solid var(--line);background:rgba(238,229,210,.72);text-decoration:none;color:var(--ink);font-size:.78rem;white-space:nowrap;}
+.header-user-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:0 0 26px;}
+.header-user-avatar-placeholder{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--paper-dark);font-size:14px;flex:0 0 26px;}
+.header-user-name{overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:800px){.header-user-identity{order:0;max-width:140px;}}
