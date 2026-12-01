@@ -1752,3 +1752,98 @@ html[data-theme="dark"] body :is(input,select,textarea){
 html[data-theme="dark"] body :is(.eyebrow,.search-label,.record-category,.folder-number,.arrow){
   color:#d0a978;
 }
+
+
+/* 2026-12-01: make the homepage toolbar the shared toolbar on every page.
+   These rules intentionally mirror the homepage's compact parchment controls. */
+html body>.site-toolbar{
+  box-sizing:border-box!important;position:relative!important;display:flex!important;
+  clear:both!important;z-index:10!important;width:100%!important;max-width:100%!important;
+  height:36px!important;min-height:36px!important;margin:0!important;padding:3px 8px!important;
+  overflow:visible!important;background:#d8c3a1!important;
+  border-top:1px solid #c4aa83!important;border-bottom:1px solid #a88b68!important;
+  animation:surface-arrive .65s cubic-bezier(.16,1,.3,1) both;
+}
+html body>.site-toolbar .primary-nav{
+  box-sizing:border-box!important;position:static!important;display:flex!important;
+  flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:flex-end!important;width:100%!important;height:auto!important;
+  min-width:0!important;margin:0!important;padding:0!important;gap:3px!important;
+  overflow:visible!important;background:transparent!important;
+}
+html body>.site-toolbar .primary-nav>a,
+html body>.site-toolbar .primary-nav>.header-add-record-button{
+  box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
+  flex:0 0 27px!important;align-items:center!important;justify-content:center!important;
+  width:27px!important;min-width:27px!important;max-width:27px!important;
+  height:27px!important;min-height:27px!important;max-height:27px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #b5a98b!important;border-radius:1px!important;
+  background:#f4f3e2!important;color:#5b342d!important;
+  font-size:0!important;line-height:1!important;text-indent:0!important;
+  text-decoration:none!important;box-shadow:none!important;
+  transition:background-color .22s ease,border-color .22s ease,transform .22s ease!important;
+}
+html body>.site-toolbar .primary-nav .nav-icon{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;
+  max-width:17px!important;max-height:17px!important;flex:0 0 17px!important;
+  overflow:visible!important;fill:none!important;stroke:#683a32!important;
+  stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body>.site-toolbar .primary-nav>a::before,
+html body>.site-toolbar .primary-nav>.header-add-record-button::before{
+  content:none!important;display:none!important;
+}
+html body>.site-toolbar .primary-nav>a:hover,
+html body>.site-toolbar .primary-nav>.header-add-record-button:hover{
+  background:#e2e6c9!important;border-color:#81886c!important;transform:translateY(-1px)!important;
+}
+html body>.site-toolbar .primary-nav .account-control{
+  box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
+  flex:0 0 32px!important;align-items:center!important;justify-content:center!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  margin:0!important;padding:0!important;
+}
+html body>.site-toolbar .primary-nav>.account-icon-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 32px!important;
+  align-items:center!important;justify-content:center!important;width:32px!important;
+  min-width:32px!important;max-width:32px!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;margin:0!important;padding:1px!important;
+  overflow:visible!important;background:transparent!important;border:0!important;
+  border-radius:50%!important;box-shadow:none!important;
+  transition:transform .22s ease!important;
+}
+html body>.site-toolbar .primary-nav>.account-icon-button:hover{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  transform:scale(1.06)!important;
+}
+html body>.site-toolbar .primary-nav .account-icon-button svg{
+  display:block!important;width:16px!important;height:16px!important;fill:#683a32!important;
+}
+html body>.site-toolbar .primary-nav .account-icon-button .account-profile-avatar{
+  display:block!important;width:30px!important;height:30px!important;
+  max-width:30px!important;max-height:30px!important;object-fit:cover!important;
+  border:1px solid #9b805c!important;border-radius:50%!important;background:transparent!important;
+}
+html body>.site-toolbar .primary-nav a:focus-visible,
+html body>.site-toolbar .primary-nav button:focus-visible{
+  outline:2px solid #762033!important;outline-offset:2px!important;
+}
+html body>.site-toolbar .language-switcher{
+  display:flex!important;align-items:center!important;gap:3px!important;margin-left:5px!important;
+}
+@media(max-width:760px){
+  html body>.site-toolbar{height:34px!important;min-height:34px!important;padding:2px 6px!important;}
+  html body>.site-toolbar .primary-nav{justify-content:flex-end!important;gap:3px!important;}
+  html body>.site-toolbar .primary-nav>a,
+  html body>.site-toolbar .primary-nav>.header-add-record-button{
+    flex-basis:26px!important;width:26px!important;min-width:26px!important;
+    max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body>.site-toolbar,
+  html body>.site-toolbar *{animation:none!important;transition:none!important;}
+}
