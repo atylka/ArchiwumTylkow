@@ -1370,3 +1370,29 @@ html body.coverage-home{
   background-color:#e5dac8!important;
   background-image:none!important;
 }
+
+
+/* Fine, compact horizontal paper lines on the outer canvas only.
+   The centered page content, header and toolbar retain their own surfaces. */
+html{
+  background-color:#cdbb9f!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    rgba(104,78,49,.105) 0,
+    rgba(104,78,49,.105) 1px,
+    rgba(255,250,239,.12) 1px,
+    rgba(255,250,239,.12) 4px
+  )!important;
+}
+html body,
+html body:not(.no-site-frame),
+html body.coverage-home{
+  background-color:#e5dac8!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    rgba(104,78,49,.10) 0,
+    rgba(104,78,49,.10) 1px,
+    rgba(255,250,239,.10) 1px,
+    rgba(255,250,239,.10) 4px
+  )!important;
+}
