@@ -92,7 +92,7 @@
         if(adminResult.data!==true)throw new Error("Your current account is not recognized as a site administrator.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
         const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type,cacheControl:"3600"});
-        if(up.error)throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name,up.error.status].filter(Boolean).join(" · "));
+        if(up.error){console.error("Banner storage upload error",up.error,Object.keys(up.error||{}),JSON.stringify(up.error));throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name,up.error.status,up.error.originalError?.message,JSON.stringify(up.error)].filter(Boolean).join(" · "));}
         values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
