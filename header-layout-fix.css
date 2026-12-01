@@ -1218,3 +1218,30 @@ html body main [class*="pulse"]{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* Trim repeated page labels and explanatory headings for a cleaner archive interface.
+   Keep field labels, accessible labels, and the main page/section titles. */
+html body main .eyebrow,
+html body main .section-intro,
+html body main .cabinet-hint,
+html body main .record-form-section-heading p,
+html body main .coverage-heading>div>p:not(.eyebrow),
+html body main .parish-page-heading p:not(.eyebrow),
+html body main .user-directory-heading>p:not(.eyebrow),
+html body main .account-heading>p:not(.eyebrow),
+html body main #area-summary{
+  display:none!important;
+}
+html body main .archive-page-header,
+html body main .account-heading,
+html body main .user-directory-heading,
+html body main .parish-page-heading{
+  margin-bottom:10px!important;padding-bottom:0!important;border-bottom:0!important;
+}
+html body main .record-form-section-heading{
+  margin-bottom:8px!important;
+}
+html body main .record-form-section-heading .form-step{
+  display:none!important;
+}
