@@ -190,3 +190,10 @@ html body header.site-header{box-sizing:border-box!important;display:block!impor
 html body header.site-header .wordmark.archive-wordmark{box-sizing:border-box!important;display:block!important;flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;gap:0!important;line-height:0!important;}
 html body header.site-header .archive-wordmark .site-header-banner{box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;object-fit:contain!important;object-position:center!important;}
 html body header.site-header .menu-toggle{display:none!important;}
+
+
+/* 2026-12-01 repair: let the uploaded logo keep its complete intrinsic height; never crop it inside the masthead. */
+html body header.site-header{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:8px 16px!important;}
+html body header.site-header .wordmark.archive-wordmark{display:block!important;position:relative!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;line-height:normal!important;}
+html body header.site-header .archive-wordmark .site-header-banner{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;overflow:visible!important;}
+html body header.site-header .menu-toggle{display:none!important;}
