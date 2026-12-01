@@ -792,3 +792,33 @@ html body .site-toolbar>.primary-nav>[hidden]{display:none!important;}
   html body header.site-header .archive-wordmark .wordmark-title strong{font-size:16px!important;}
   html body header.site-header .archive-wordmark .wordmark-title small{font-size:18px!important;}
 }
+
+
+/* Account profile editor: compact identity header and clearly grouped editable fields. */
+body.account-page .account-main{max-width:780px!important;}
+body.account-page .account-profile-card{padding:20px 22px!important;}
+body.account-page .account-profile-form{display:block!important;max-width:none!important;}
+body.account-page .profile-identity{display:flex;align-items:center;gap:22px;padding:4px 0 20px;margin-bottom:18px;border-bottom:1px solid #d4c7b1;}
+body.account-page .profile-avatar-wrap{display:flex;flex:0 0 112px;flex-direction:column;align-items:center;gap:5px;}
+body.account-page .profile-avatar{display:block;width:104px;height:104px;object-fit:cover;border:1px solid #b9a88c;border-radius:50%;background:#e9e1ce;}
+body.account-page .profile-avatar-caption{color:#786a59;font-size:11px;}
+body.account-page .profile-photo-controls{display:grid;justify-items:start;gap:7px;}
+body.account-page .profile-photo-controls label{margin:0!important;color:#54232d!important;font-weight:600!important;}
+body.account-page .profile-photo-controls input{max-width:100%;font:12px Arial,sans-serif;}
+body.account-page .profile-fields{display:grid;grid-template-columns:1fr;gap:7px;max-width:560px;}
+body.account-page .profile-fields label{margin-top:8px!important;color:#4f382e!important;font:13px Georgia,serif!important;}
+body.account-page .profile-fields label span{color:#88796b;font-size:11px;}
+body.account-page .profile-fields input,
+body.account-page .profile-fields textarea{box-sizing:border-box;width:100%;min-height:38px;padding:8px 10px;border:1px solid #c6b99f;border-radius:1px;background:#fffdf6;color:#35251d;font:14px Georgia,serif;resize:vertical;}
+body.account-page .profile-fields textarea{min-height:92px;}
+body.account-page .profile-fields input:focus,
+body.account-page .profile-fields textarea:focus{outline:2px solid #a77a68;outline-offset:1px;}
+body.account-page .profile-fields .account-hint{margin:0 0 3px;}
+body.account-page .profile-fields button[type="submit"]{justify-self:start;margin-top:13px;}
+@media(max-width:560px){
+ body.account-page .account-profile-card{padding:16px 14px!important;}
+ body.account-page .profile-identity{align-items:flex-start;gap:14px;}
+ body.account-page .profile-avatar-wrap{flex-basis:88px;}
+ body.account-page .profile-avatar{width:82px;height:82px;}
+ body.account-page .profile-photo-controls input{width:100%;font-size:11px;}
+}
