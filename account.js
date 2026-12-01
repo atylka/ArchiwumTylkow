@@ -46,6 +46,51 @@
     auth: { persistSession: true, autoRefreshToken: true }
   }));
 
+  let adminManager=null;
+  async function loadAdminManager(){
+    if(!ownerNote||adminManager)return;
+    adminManager=document.createElement("section");
+    adminManager.className="site-admin-manager";
+    adminManager.innerHTML='<h3>Administrator access</h3><p>Grant or remove site-editing access for registered members. Regular members can still submit records without this role.</p><div class="site-admin-grant-row"><label for="site-admin-member-select">Member account</label><select id="site-admin-member-select"><option value="">Loading members…</option></select><button type="button" class="small-button" id="site-admin-grant">Grant admin</button></div><p class="site-admin-manager-status" id="site-admin-manager-status" role="status"></p><div class="site-admin-current-list" id="site-admin-current-list"></div>';
+    ownerNote.append(adminManager);
+    const status=adminManager.querySelector("#site-admin-manager-status");
+    const select=adminManager.querySelector("#site-admin-member-select");
+    const grant=adminManager.querySelector("#site-admin-grant");
+    async function refresh(){
+      status.textContent="Loading member accounts…";
+      const [{data:profiles,error:profileError},{data:admins,error:adminError}]=await Promise.all([
+        client.from("user_profiles").select("id,username,display_name").order("username",{ascending:true}),
+        client.from("site_admins").select("user_id,granted_at")
+      ]);
+      if(profileError||adminError){status.textContent="Administrator management is not ready. Check that the site roles migration has been run.";return;}
+      const adminIds=new Set((admins||[]).map(x=>x.user_id));
+      select.replaceChildren(new Option("Choose a member account",""));
+      (profiles||[]).filter(p=>p.id!==ownerId&&!adminIds.has(p.id)).forEach(p=>{
+        const label=(p.display_name||p.username||"Member")+(p.username?" (@"+p.username+")":"");
+        select.add(new Option(label,p.id));
+      });
+      const list=adminManager.querySelector("#site-admin-current-list");list.replaceChildren();
+      if(!admins?.length){const empty=document.createElement("p");empty.textContent="No additional site administrators have been appointed.";list.append(empty);}
+      (admins||[]).forEach(admin=>{
+        const profile=(profiles||[]).find(p=>p.id===admin.user_id);
+        const row=document.createElement("div");row.className="site-admin-current-row";
+        const name=document.createElement("span");name.textContent=(profile?.display_name||profile?.username||"Member")+(profile?.username?" (@"+profile.username+")":"");
+        const revoke=document.createElement("button");revoke.type="button";revoke.className="small-button";revoke.textContent="Remove admin";
+        revoke.addEventListener("click",async()=>{revoke.disabled=true;status.textContent="Removing administrator access…";const {error}=await client.rpc("revoke_site_admin",{target_user_id:admin.user_id});if(error){status.textContent=error.message;revoke.disabled=false;return;}status.textContent="Administrator access removed.";await refresh();});
+        row.append(name,revoke);list.append(row);
+      });
+      status.textContent="";
+    }
+    grant.addEventListener("click",async()=>{
+      if(!select.value){status.textContent="Choose a member account first.";return;}
+      grant.disabled=true;status.textContent="Granting administrator access…";
+      const {error}=await client.rpc("grant_site_admin",{target_user_id:select.value});
+      if(error)status.textContent=error.message;else status.textContent="Site administrator access granted.";
+      grant.disabled=false;await refresh();
+    });
+    await refresh();
+  }
+
   function showSignedIn(user) {
     const metadata = user.user_metadata || {};
     currentAccountEmail = user.email || "";
@@ -59,6 +104,7 @@
     avatarData = metadata.avatar_data || "";
     avatarPreview.src = avatarData || defaultAvatar;
     ownerNote.hidden = user.id !== ownerId;
+    if(user.id===ownerId)loadAdminManager();
     const adminBadge=document.querySelector("#account-site-admin-badge");
     if(adminBadge)adminBadge.hidden=user.id!==ownerId;
   }
