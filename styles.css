@@ -10804,3 +10804,16 @@ body.account-page .account-card[hidden],body.account-page .account-form[hidden]{
 .about-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:440px;padding:1rem;border:1px solid #aa987d;border-radius:2px;background:#fffdf8;color:#2d241d;font:15px/1.65 Georgia,serif;resize:vertical;}
 .about-editor-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;}
 .about-editor-actions p{margin:0;color:#5c4a37;font-size:.9rem;}
+
+/* Manage Records mirrors the compact Geneteka search layout without query fields. */
+.manage-records-main{max-width:1180px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.manage-records-panel{padding:1rem 1.1rem;min-height:60vh}
+.manage-records-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .8rem}
+.manage-records-heading .eyebrow{margin:0 0 .15rem;font-size:.65rem}
+.manage-records-heading h1{font:1.55rem var(--serif);letter-spacing:0;margin:0}
+.manage-records-tabs{margin:.4rem 0 .8rem}
+.manage-records-tabs .archive-folder{font:inherit}
+.manage-records-toolbar{min-height:34px;margin:.35rem 0 .5rem}
+.manage-records-panel .records-list{width:100%;min-width:0}
+.manage-records-panel .geneteka-results-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:700px){.manage-records-panel{padding:.7rem}.manage-records-tabs{flex-wrap:wrap}.manage-records-heading{align-items:flex-start}}
