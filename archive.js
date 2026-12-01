@@ -496,7 +496,7 @@
       else Object.assign(values,{file_path:null,file_name:null,mime_type:null,file_size:null});
       let result;
       if(editingRecordId)result=await client.from("archive_records").update(values).eq("id",editingRecordId);
-      else result=await client.from("archive_records").insert({owner_id:currentUser.id,created_by:(currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email||"Archive owner"),...values,file_path:values.file_path||null,file_name:values.file_name||null,mime_type:values.mime_type||null,file_size:values.file_size||null});
+      else result=await client.from("archive_records").insert({owner_id:currentUser.id,created_by:(currentUser.user_metadata?.display_name||currentUser.user_metadata?.username||"Archive member"),...values,file_path:values.file_path||null,file_name:values.file_name||null,mime_type:values.mime_type||null,file_size:values.file_size||null});
       if(result.error)throw result.error;
       editingRecordId=null;uploadForm.reset();$("record-person-rows")?.replaceChildren();$("record-witness-rows")?.replaceChildren();$("record-source-entries")?.replaceChildren();updateMarriageFields();$("add-record-title").textContent="Add a record";button.textContent="✓ Saved";button.classList.add("upload-form-success");setMessage($("upload-message"),"Record saved.");await loadRecords();
       setTimeout(()=>{closeModals();setMessage($("upload-message"),"");button.textContent="Save record";button.classList.remove("upload-form-success");},900);
