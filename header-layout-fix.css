@@ -539,3 +539,25 @@ html body.coverage-home{
     radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.34),transparent 72%)!important;
   background-attachment:fixed!important;
 }
+
+
+/* Match the banner fade to the site's original warm parchment header color. */
+html body header.site-header::before{
+  background-color:#f8f2df!important;
+  background-image:
+    linear-gradient(90deg,
+      #f8f2df 0%,
+      rgba(248,242,223,.98) 30%,
+      rgba(248,242,223,.82) 48%,
+      rgba(248,242,223,.42) 68%,
+      rgba(248,242,223,.08) 86%,
+      rgba(248,242,223,0) 100%),
+    var(--header-banner-image, none)!important;
+}
+@media(max-width:560px){
+  html body header.site-header::before{
+    background-image:
+      linear-gradient(90deg,#f8f2df 0%,rgba(248,242,223,.98) 35%,rgba(248,242,223,.72) 58%,rgba(248,242,223,.18) 82%,rgba(248,242,223,0) 100%),
+      var(--header-banner-image, none)!important;
+  }
+}
