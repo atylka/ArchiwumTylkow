@@ -51,3 +51,34 @@ create policy "Site admins can manage shared site settings"
 on public.site_settings for all to authenticated
 using (public.is_site_admin())
 with check (public.is_site_admin());
+
+
+-- Ensure the banner storage bucket exists and accepts the image types used by the editor.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('banner-images', 'banner-images', true, 10485760, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+set public = true,
+    file_size_limit = 10485760,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+-- Public visitors can display the banner; only approved admins can upload/manage it.
+drop policy if exists "Anyone can view banner images" on storage.objects;
+create policy "Anyone can view banner images"
+on storage.objects for select to anon, authenticated
+using (bucket_id = 'banner-images');
+
+drop policy if exists "Site admins can upload banner images" on storage.objects;
+create policy "Site admins can upload banner images"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'banner-images' and public.is_site_admin());
+
+drop policy if exists "Site admins can update banner images" on storage.objects;
+create policy "Site admins can update banner images"
+on storage.objects for update to authenticated
+using (bucket_id = 'banner-images' and public.is_site_admin())
+with check (bucket_id = 'banner-images' and public.is_site_admin());
+
+drop policy if exists "Site admins can delete banner images" on storage.objects;
+create policy "Site admins can delete banner images"
+on storage.objects for delete to authenticated
+using (bucket_id = 'banner-images' and public.is_site_admin());
