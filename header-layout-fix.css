@@ -1576,8 +1576,8 @@ html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avata
  html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avatar{width:27px!important;height:27px!important;max-width:27px!important;max-height:27px!important;}
 }
 
-/* Geneteka-inspired breathing room above the archive frame. */
+/* Geneteka-inspired breathing room above and below the archive frame. */
 html body{
-  margin:10px 0 0!important;
-  min-height:calc(100vh - 10px)!important;
+  margin:10px 0!important;
+  min-height:calc(100vh - 20px)!important;
 }
