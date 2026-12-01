@@ -822,3 +822,23 @@ body.account-page .profile-fields button[type="submit"]{justify-self:start;margi
  body.account-page .profile-avatar{width:82px;height:82px;}
  body.account-page .profile-photo-controls input{width:100%;font-size:11px;}
 }
+
+
+/* Signed-in member directory. */
+body.user-directory-page .user-directory-main{max-width:900px!important;margin:24px auto 48px!important;padding:0 18px!important;}
+body.user-directory-page .user-directory-heading{margin:0 0 18px!important;}
+body.user-directory-page .user-directory-heading h1{margin:2px 0 4px!important;color:#541522;font:600 30px/1.15 "EB Garamond",Georgia,serif;}
+body.user-directory-page .user-directory-heading p:last-child{margin:0;color:#786a59;font:14px Georgia,serif;}
+body.user-directory-page .directory-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 12px;border:1px solid #d4c7b1;background:#fffdf6;}
+body.user-directory-page .directory-controls label{font:600 13px Georgia,serif;color:#54232d;}
+body.user-directory-page .directory-controls input{flex:1 1 220px;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #c6b99f;background:#fff;color:#35251d;font:14px Georgia,serif;}
+body.user-directory-page .directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+body.user-directory-page .directory-card{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:14px;border:1px solid #d4c7b1;background:#fffdf6;}
+body.user-directory-page .directory-avatar{display:block;flex:0 0 66px;width:66px;height:66px;object-fit:cover;border:1px solid #b9a88c;border-radius:50%;background:#e9e1ce;}
+body.user-directory-page .directory-details{min-width:0;}
+body.user-directory-page .directory-details h2{margin:0 0 2px;color:#541522;font:600 19px/1.15 "EB Garamond",Georgia,serif;overflow-wrap:anywhere;}
+body.user-directory-page .directory-username{margin:0 0 6px;color:#806d5b;font:12px Georgia,serif;}
+body.user-directory-page .directory-bio{margin:0 0 7px;color:#43372e;font:13px/1.4 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;}
+body.user-directory-page .directory-joined{margin:0;color:#8b7d6d;font:11px Georgia,serif;}
+body.user-directory-page .directory-empty{grid-column:1/-1;padding:18px;border:1px solid #d4c7b1;background:#fffdf6;color:#786a59;font:14px Georgia,serif;}
+@media(max-width:640px){body.user-directory-page .directory-grid{grid-template-columns:1fr;}body.user-directory-page .user-directory-main{padding:0 12px!important;}}
