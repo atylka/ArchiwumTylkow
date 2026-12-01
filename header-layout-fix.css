@@ -1472,3 +1472,24 @@ html body header.site-header .header-banner-edit svg{
     max-height:24px!important;
   }
 }
+
+
+/* Refine the banner pencil: tuck it against the right edge and deepen its colors. */
+html body header.site-header .header-banner-edit{
+  right:4px!important;
+  background:#4a2028!important;
+  border:1px solid #32131a!important;
+  color:#ead9c1!important;
+  box-shadow:0 1px 3px rgba(25,10,12,.28)!important;
+}
+html body header.site-header .header-banner-edit svg{
+  color:#ead9c1!important;
+  stroke:#ead9c1!important;
+}
+html body header.site-header .header-banner-edit:hover{
+  background:#35151c!important;
+  color:#f2e5d1!important;
+}
+@media(max-width:760px){
+  html body header.site-header .header-banner-edit{right:3px!important}
+}
