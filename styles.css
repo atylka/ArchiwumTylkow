@@ -10817,3 +10817,6 @@ body.account-page .account-card[hidden],body.account-page .account-form[hidden]{
 .manage-records-panel .records-list{width:100%;min-width:0}
 .manage-records-panel .geneteka-results-wrap{max-width:100%;overflow-x:auto}
 @media(max-width:700px){.manage-records-panel{padding:.7rem}.manage-records-tabs{flex-wrap:wrap}.manage-records-heading{align-items:flex-start}}
+
+/* Vintage quill cursor for editable text fields. The hotspot sits at the pen nib. */
+input:is([type="text"],[type="search"],[type="email"],[type="url"],[type="tel"],[type="password"],[type="number"]),textarea,[contenteditable="true"],[contenteditable=""]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2028C7%2019%2014%207%2025%202c2%208-3%2017-14%2023-2%201-5%202-7%203Z%22%20fill%3D%22%23ead8b4%22%20stroke%3D%22%234a2a1b%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M7%2026%2023%205M12%2023l-1-7m5%203%200-7m5%201%203-5%22%20fill%3D%22none%22%20stroke%3D%22%238b4a35%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m4%2028%203-8%203%205Z%22%20fill%3D%22%235d351f%22%20stroke%3D%22%232e1d13%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 4 28,text}
