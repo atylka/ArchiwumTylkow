@@ -1180,3 +1180,15 @@ main td,main th{border-color:#ded3c1!important;}
 main tbody tr:nth-child(even){background:#f5f0e5!important;}
 main .badge,main .pill,main .tag{border-radius:2px!important;box-shadow:none!important;}
 main *{text-shadow:none!important;}
+
+
+/* Preserve the existing shared toolbar appearance exactly; no new toolbar styling. */
+html body>.site-toolbar{
+  background:#d8c6a6!important;border-bottom:1px solid #b6a183!important;
+  box-shadow:none!important;
+}
+html body>.site-toolbar .primary-nav{gap:5px!important;}
+html body>.site-toolbar .primary-nav>a,
+html body>.site-toolbar .primary-nav>button{
+  box-shadow:none!important;border-radius:2px!important;
+}
