@@ -1725,3 +1725,30 @@ html body .site-footer:before{
     filter:none!important;
   }
 }
+
+
+/* Preserve the site's existing optional dark theme consistently on every page. */
+html[data-theme="dark"]{
+  --paper:#211e1a;--paper-light:#302a23;--paper-dark:#191613;
+  --ink:#eee5d7;--muted:#b8aa96;--line:#655744;
+  --accent:#d0a978;--accent-dark:#4b3827;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.coverage-home{
+  background-color:#211e1a!important;color:#eee5d7!important;
+}
+html[data-theme="dark"] body :is(h1,h2){
+  color:#e4c49a;
+}
+html[data-theme="dark"] body :is(.auth-card,.upload-card,.home-search-box,.genealogy-search-panel,
+  .archive-folders,.archive-folder-content,.location-sidebar,.map-panel,
+  .account-profile-card,.directory-controls,.directory-card,.folio-card,
+  .paper-card,.generation,.record-card,.record-detail-card){
+  background-color:#302a23!important;color:#eee5d7!important;border-color:#655744!important;
+}
+html[data-theme="dark"] body :is(input,select,textarea){
+  background-color:#211e1a!important;color:#eee5d7!important;border-color:#655744!important;
+}
+html[data-theme="dark"] body :is(.eyebrow,.search-label,.record-category,.folder-number,.arrow){
+  color:#d0a978;
+}
