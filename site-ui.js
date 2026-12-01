@@ -242,7 +242,8 @@
     // Show a compact identity indicator beside the header controls while signed in.
     let identity=document.querySelector(".header-user-identity");
     if(signedIn){
-      if(!identity){identity=document.createElement("a");identity.className="header-user-identity";identity.href="account.html";identity.title="View your account";identity.setAttribute("aria-label","Signed in account");nav.insertBefore(identity,accountLink);}
+      if(!identity){identity=document.createElement("a");identity.className="header-user-identity";identity.title="View your public profile";identity.setAttribute("aria-label","View your public profile");nav.insertBefore(identity,accountLink);}
+      identity.href="profile.html?id="+encodeURIComponent(user.id);
       const metadata=user.user_metadata||{};
       const username=metadata.username||metadata.display_name||metadata.name||user.email?.split("@")[0]||"Account";
       const avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
