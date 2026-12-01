@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="site-ui.js?v=20261201-no-banner-editor" defer></script>
-<script src="account.js?v=20261201-account-page-2" defer></script>
+<script src="account.js?v=20261201-profile-redesign-1" defer></script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#541522">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
 <button class="button button-dark" type="submit">Sign In</button>
 </form>
 <form id="account-sign-up-form" class="account-form" hidden>
-<label for="sign-up-name">Display name <span>(optional)</span></label><input id="sign-up-name" type="text" autocomplete="name" maxlength="80">
+<label for="sign-up-name">Username <span>(optional)</span></label><input id="sign-up-name" type="text" autocomplete="nickname" maxlength="40">
 <label for="sign-up-email">Email address</label><input id="sign-up-email" type="email" autocomplete="email" required>
 <label for="sign-up-password">Password</label><input id="sign-up-password" type="password" autocomplete="new-password" minlength="8" required>
 <p class="account-hint">Use at least 8 characters.</p>
@@ -42,14 +42,23 @@
 </form>
 <p id="account-auth-message" class="account-message" role="status" aria-live="polite"></p>
 </section>
-<section id="account-profile-panel" class="account-card" hidden aria-labelledby="account-profile-title">
-<div class="account-profile-top"><div><p class="eyebrow">Signed in</p><h2 id="account-profile-title">Account details</h2></div><button id="account-sign-out" class="small-button" type="button">Sign Out</button></div>
-<form id="account-profile-form" class="account-form">
-<label for="profile-name">Display name</label><input id="profile-name" type="text" autocomplete="name" maxlength="80">
-<label for="profile-email">Email address</label><input id="profile-email" type="email" autocomplete="email" required>
+<section id="account-profile-panel" class="account-card account-profile-card" hidden aria-labelledby="account-profile-title">
+<div class="account-profile-top"><div><p class="eyebrow">Personal profile</p><h2 id="account-profile-title">Your Profile</h2></div><button id="account-sign-out" class="small-button" type="button">Sign Out</button></div>
+<form id="account-profile-form" class="account-form account-profile-form">
+<div class="profile-identity">
+<div class="profile-avatar-wrap"><img id="profile-avatar-preview" class="profile-avatar" alt="Your profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23e9e1ce'/%3E%3Ccircle cx='60' cy='43' r='22' fill='%238a7965'/%3E%3Cpath d='M18 112c3-27 20-40 42-40s39 13 42 40' fill='%238a7965'/%3E%3C/svg%3E"><span class="profile-avatar-caption">Profile picture</span></div>
+<div class="profile-photo-controls"><label for="profile-avatar-file">Change profile picture</label><input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><button id="profile-avatar-remove" class="small-button" type="button">Remove picture</button><p class="account-hint">PNG, JPG or WebP. The image is resized before saving.</p></div>
+</div>
+<div class="profile-fields">
+<label for="profile-username">Username</label><input id="profile-username" type="text" autocomplete="nickname" maxlength="40" placeholder="Choose a username">
+<label for="profile-name">Display name <span>(optional)</span></label><input id="profile-name" type="text" autocomplete="name" maxlength="80" placeholder="Name shown on your profile">
+<label for="profile-email">Email address <span>(private sign-in email)</span></label><input id="profile-email" type="email" autocomplete="email" required>
 <p class="account-hint">Changing your email may require confirmation from your new email address.</p>
-<label for="profile-password">New password <span>(leave blank to keep current password)</span></label><input id="profile-password" type="password" autocomplete="new-password" minlength="8">
-<button class="button button-dark" type="submit">Save Account Details</button>
+<label for="profile-password">New password <span>(leave blank to keep your current password)</span></label><input id="profile-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter a new password">
+<label for="profile-bio">Bio / account description</label><textarea id="profile-bio" rows="4" maxlength="500" placeholder="A little about your family-history interests..."></textarea>
+<p class="account-hint">Up to 500 characters. Avoid including private information.</p>
+<button class="button button-dark" type="submit">Save Profile</button>
+</div>
 </form>
 <p id="account-profile-message" class="account-message" role="status" aria-live="polite"></p>
 <div id="account-owner-note" class="account-owner-note" hidden><strong>Archive owner access</strong><p>Your account also has the separate archive-owner permissions.</p><a href="add-record.html">Add a family record</a> · <a href="archive.html">Manage records</a></div>
