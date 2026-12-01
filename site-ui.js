@@ -132,7 +132,7 @@
     accessNotice = document.createElement("section");
     accessNotice.className = "owner-access-notice";
     accessNotice.hidden = true;
-    accessNotice.innerHTML = '<p class="eyebrow">Private owner workspace</p><h1>Owner sign-in required</h1><p>Sign in with the archive owner account to add and manage family records.</p><button type="button" class="button button-dark" data-open-owner-login>Sign In</button><a href="index.html">Return to the coverage map</a>';
+    accessNotice.innerHTML = '<p class="eyebrow">Member workspace</p><h1>Sign in required</h1><p>Sign in to add family records. Site editing tools are reserved for approved administrators.</p><button type="button" class="button button-dark" data-open-owner-login>Sign In</button><a href="index.html">Return to the coverage map</a>';
     document.querySelector(".site-header")?.insertAdjacentElement("afterend", accessNotice);
     accessNotice.querySelector("[data-open-owner-login]").addEventListener("click", openOwnerSignIn);
   }
@@ -145,7 +145,7 @@
     ownerModal.hidden = true;
     ownerModal.setAttribute("role", "dialog");
     ownerModal.setAttribute("aria-modal", "true");
-    ownerModal.innerHTML = '<div class="modal-card owner-sign-in-card"><button class="modal-close" type="button" aria-label="Close sign in">×</button><p class="eyebrow">Private owner workspace</p><h2>Owner Sign In</h2><p class="connection-status" id="owner-auth-status">Sign in to add records and access owner tools. Browsing is open to everyone.</p><form id="owner-sign-in-form"><label for="owner-sign-in-email">Email address</label><input id="owner-sign-in-email" type="email" autocomplete="username" required><label for="owner-sign-in-password">Password</label><input id="owner-sign-in-password" type="password" autocomplete="current-password" required><button class="button button-dark" type="submit">Sign In</button><p id="owner-sign-in-message" class="form-message" role="status"></p></form><button id="owner-sign-out" class="small-button" type="button" hidden>Sign Out</button></div>';
+    ownerModal.innerHTML = '<div class="modal-card owner-sign-in-card"><button class="modal-close" type="button" aria-label="Close sign in">×</button><p class="eyebrow">Member sign-in</p><h2>Sign In</h2><p class="connection-status" id="owner-auth-status">Sign in to add family records. Browsing is open to everyone.</p><form id="owner-sign-in-form"><label for="owner-sign-in-email">Email address</label><input id="owner-sign-in-email" type="email" autocomplete="username" required><label for="owner-sign-in-password">Password</label><input id="owner-sign-in-password" type="password" autocomplete="current-password" required><button class="button button-dark" type="submit">Sign In</button><p id="owner-sign-in-message" class="form-message" role="status"></p></form><button id="owner-sign-out" class="small-button" type="button" hidden>Sign Out</button></div>';
     document.body.append(ownerModal);
     const close = () => { ownerModal.hidden = true; };
     ownerModal.querySelector(".modal-close").addEventListener("click", close);
@@ -201,23 +201,28 @@
     modal.hidden = false;
   }
 
-  function updateOwnerUI(session) {
-    const owner = session?.user?.id === ownerId;
-    addLink.hidden = !owner;
-    manageLink.hidden = !owner;
-    if(bannerEditButton)bannerEditButton.hidden=!owner;
-    if (main) {
-      main.hidden = !owner;
-      if (accessNotice) accessNotice.hidden = owner;
+  async function updateOwnerUI(session) {
+    const user=session?.user||null;
+    const signedIn=!!user;
+    let admin=!!user&&user.id===ownerId;
+    if(user&&!admin&&client){
+      try{const {data,error}=await client.rpc("is_site_admin");if(!error)admin=!!data;}catch(_){}
     }
-    if (ownerModal) {
-      ownerModal.querySelector("#owner-auth-status").textContent = owner
-        ? "You are signed in. Owner tools are available."
-        : "Sign in to add records and access owner tools. Browsing is open to everyone.";
-      ownerModal.querySelector("#owner-sign-in-form").hidden = owner;
-      ownerModal.querySelector("#owner-sign-out").hidden = !owner;
-      if (!owner) ownerModal.hidden = true;
+    addLink.hidden=!signedIn;
+    manageLink.hidden=!admin;
+    if(bannerEditButton)bannerEditButton.hidden=!admin;
+    if(main)main.hidden=!signedIn;
+    if(accessNotice)accessNotice.hidden=signedIn;
+    if(ownerModal){
+      ownerModal.querySelector("#owner-auth-status").textContent=signedIn
+        ?(admin?"You have site administrator access.":"You are signed in and can add family records.")
+        :"Sign in to add family records. Browsing is open to everyone.";
+      ownerModal.querySelector("#owner-sign-in-form").hidden=signedIn;
+      ownerModal.querySelector("#owner-sign-out").hidden=!signedIn;
+      if(!signedIn)ownerModal.hidden=true;
     }
+    document.documentElement.classList.toggle("is-site-admin",admin);
+    document.documentElement.classList.toggle("is-member",signedIn&&!admin);
   }
 
   if (!config.url || !config.anonKey || !window.supabase) {
