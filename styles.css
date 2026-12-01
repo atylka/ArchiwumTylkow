@@ -10676,3 +10676,9 @@ body.coverage-home .coverage-legend{margin-top:26px!important;}
 /* Prevent the new toolbar from intruding into the homepage map area. */
 body.coverage-home>.site-toolbar{position:relative!important;display:flex!important;clear:both!important;z-index:1!important;height:34px!important;min-height:34px!important;margin:0!important;overflow:visible!important;}
 body.coverage-home>main.coverage-home-main{position:relative!important;display:block!important;clear:both!important;margin-top:0!important;padding-top:12px!important;}
+
+/* 2026-12-01: place the indexed-record key well below map artwork, with no overlap. */
+body.coverage-home .coverage-map-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;}
+body.coverage-home #coverage-map-canvas{position:relative!important;z-index:0!important;overflow:hidden!important;}
+body.coverage-home .coverage-vector-map{position:relative!important;z-index:0!important;}
+body.coverage-home .coverage-legend{position:relative!important;z-index:1!important;margin-top:72px!important;clear:both!important;}
