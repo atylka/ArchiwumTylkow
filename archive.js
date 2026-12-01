@@ -502,7 +502,7 @@
       setTimeout(()=>{closeModals();setMessage($("upload-message"),"");button.textContent="Save record";button.classList.remove("upload-form-success");},900);
     }catch(error){if(uploadedPaths.length)await client.storage.from("family-archive").remove(uploadedPaths);setMessage($("upload-message"),error.message||"Save failed.",true);}finally{button.disabled=false;}
   });
-    const folderContainer=document.querySelector(".archive-folders");
+    const folderContainer=document.querySelector(".manage-records-tabs");
   if(folderContainer){
     const requestedFolder=canonical(new URLSearchParams(window.location.search).get("folder")||"all");
     if(["all","births","deaths","marriages","immigration","photos","notes"].includes(requestedFolder)){
