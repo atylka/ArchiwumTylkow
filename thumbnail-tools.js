@@ -250,5 +250,5 @@
   });
   document.addEventListener("tylka:auth-changed",refreshOwner);
   refreshOwner();
-  window.TylkaThumbnailTools={attachRecord,attachPerson,isImageRecord,recordMentionsPerson,publicUrl};
+  window.TylkaThumbnailTools={attachRecord,attachPerson,isImageRecord,recordMentionsPerson:recordMentions,publicUrl};
 })();
