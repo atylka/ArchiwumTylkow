@@ -1419,3 +1419,8 @@ html body header.site-header.has-header-banner::after{
 .account-icon-button{display:inline-flex!important;align-items:center;gap:6px}
 .account-icon-button .site-admin-label{font:600 11px/1.2 Arial,sans-serif;letter-spacing:.02em;color:#f0e5d1;white-space:nowrap}
 .account-icon-button .site-admin-label[hidden]{display:none!important}
+
+/* Public role marker shown on the site administrator's profile only. */
+.site-admin-badge{display:inline-flex;align-items:center;vertical-align:middle;margin-left:7px;padding:3px 7px;border:1px solid #9a6a45;border-radius:2px;background:#eee1c9;color:#541522;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase;white-space:nowrap}
+#account-site-admin-badge{margin:0 0 0 8px}
+.site-admin-badge[hidden]{display:none!important}
