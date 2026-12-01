@@ -842,3 +842,96 @@ body.user-directory-page .directory-bio{margin:0 0 7px;color:#43372e;font:13px/1
 body.user-directory-page .directory-joined{margin:0;color:#8b7d6d;font:11px Georgia,serif;}
 body.user-directory-page .directory-empty{grid-column:1/-1;padding:18px;border:1px solid #d4c7b1;background:#fffdf6;color:#786a59;font:14px Georgia,serif;}
 @media(max-width:640px){body.user-directory-page .directory-grid{grid-template-columns:1fr;}body.user-directory-page .user-directory-main{padding:0 12px!important;}}
+
+
+/* 2026-12-01: enforce one masthead and toolbar design on every page, including
+   the homepage's older, more-specific coverage-home rules. */
+html body.coverage-home>header.site-header{
+  box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;width:100%!important;
+  max-width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;
+  margin:0!important;padding:6px 18px!important;gap:0!important;overflow:hidden!important;
+}
+html body.coverage-home>header.site-header .wordmark.archive-wordmark{
+  display:flex!important;flex:0 1 auto!important;align-items:center!important;
+  width:auto!important;height:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+}
+html body.coverage-home>header.site-header .wordmark-title strong{
+  font:600 20px/1.08 "EB Garamond",Georgia,serif!important;letter-spacing:.01em!important;
+}
+html body.coverage-home>header.site-header .wordmark-title small{
+  font:400 22px/1.05 "Great Vibes",cursive!important;
+}
+html body.coverage-home>.site-toolbar{
+  box-sizing:border-box!important;position:relative!important;z-index:15!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:space-between!important;width:100%!important;max-width:100%!important;
+  height:46px!important;min-height:46px!important;margin:0!important;
+  padding:3px 12px!important;gap:10px!important;overflow:visible!important;
+  border:0!important;border-bottom:1px solid #c8c0aa!important;
+  border-top:0!important;background:#f4f3e2!important;box-shadow:none!important;
+}
+html body.coverage-home>.site-toolbar>.language-switcher{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-start!important;gap:9px!important;margin:0 auto 0 0!important;padding:0!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav{
+  box-sizing:border-box!important;position:static!important;display:flex!important;
+  flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:flex-end!important;width:auto!important;min-width:0!important;
+  max-width:none!important;height:auto!important;margin:0 0 0 auto!important;
+  padding:0!important;gap:7px!important;overflow:visible!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav>a,
+html body.coverage-home>.site-toolbar>.primary-nav>.header-add-record-button,
+html body.coverage-home>.site-toolbar>.primary-nav>.owner-sign-in-button,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 40px!important;
+  align-items:center!important;justify-content:center!important;width:40px!important;
+  min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #aeb69a!important;border-radius:2px!important;
+  background:#fffdf7!important;color:#241016!important;font-size:0!important;
+  line-height:0!important;text-indent:-9999px!important;text-decoration:none!important;
+  white-space:nowrap!important;box-shadow:none!important;transform:none!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav .nav-icon{
+  display:block!important;width:22px!important;height:22px!important;max-width:22px!important;
+  flex:0 0 22px!important;margin:0!important;padding:0!important;overflow:visible!important;
+  fill:none!important;stroke:#241016!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;visibility:visible!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav .account-icon-button svg{
+  display:block!important;width:19px!important;height:19px!important;flex:0 0 auto!important;fill:#241016!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav>a:hover,
+html body.coverage-home>.site-toolbar>.primary-nav>.header-add-record-button:hover,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button:hover{
+  background:#e6ead7!important;border-color:#788568!important;
+}
+html body.coverage-home>.site-toolbar>.primary-nav>[hidden]{display:none!important;}
+@media(max-width:760px){
+  html body.coverage-home>header.site-header{
+    height:70px!important;min-height:70px!important;max-height:70px!important;
+    flex-wrap:nowrap!important;padding:5px 10px!important;
+  }
+  html body.coverage-home>header.site-header .wordmark-title strong{font-size:18px!important;}
+  html body.coverage-home>header.site-header .wordmark-title small{font-size:20px!important;}
+  html body.coverage-home>.site-toolbar{
+    height:44px!important;min-height:44px!important;padding:3px 8px!important;gap:6px!important;
+  }
+  html body.coverage-home>.site-toolbar>.primary-nav{gap:4px!important;}
+  html body.coverage-home>.site-toolbar>.primary-nav>a,
+  html body.coverage-home>.site-toolbar>.primary-nav>.header-add-record-button,
+  html body.coverage-home>.site-toolbar>.primary-nav>.owner-sign-in-button,
+  html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{
+    flex-basis:34px!important;width:34px!important;min-width:34px!important;
+    max-width:34px!important;height:34px!important;min-height:34px!important;
+  }
+}
+@media(max-width:390px){
+  html body.coverage-home>header.site-header .wordmark-title strong{font-size:16px!important;}
+  html body.coverage-home>header.site-header .wordmark-title small{font-size:18px!important;}
+}
