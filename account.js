@@ -183,7 +183,6 @@
     try {
       const updates = {
         data: {
-          ...(client.auth.getUser ? {} : {}),
           username,
           display_name: name,
           bio,
