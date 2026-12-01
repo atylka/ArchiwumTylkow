@@ -319,7 +319,7 @@
   if($("sign-out"))$("sign-out").addEventListener("click",async()=>{await client.auth.signOut();});
   let editingRecordId=null;
   function beginEditRecord(record){
-    if(!currentUser)return;
+    if(!isAdmin)return;
     editingRecordId=record.id;
     const raw=String(record.description||"");
     const dateMatch=raw.match(/^Date on record:\s*([^\r\n]+)$/im),languageMatch=raw.match(/^Document language:\s*([^\r\n]+)$/im),transcriptionStatusMatch=raw.match(/^Transcription status:\s*([^\r\n]+)$/im),translationStatusMatch=raw.match(/^Translation status:\s*([^\r\n]+)$/im),registrationDateMatch=raw.match(/^Registration date:\s*([^\r\n]+)$/im),recordNumberMatch=raw.match(/^Record number:\s*([^\r\n]+)$/im),ageMatch=raw.match(/^Age at event:\s*([^\r\n]+)$/im),alternateSpellingsMatch=raw.match(/^Alternate spellings:\s*([^\r\n]+)$/im),causeMatch=raw.match(/^Cause of death:\s*([^\r\n]+)$/im),parishMatch=raw.match(/^Parish:\s*([^\r\n]*)$/im),houseMatch=raw.match(/^House number:\s*([^\r\n]*)$/im),pageNumberMatch=raw.match(/^Page number:\s*([^\r\n]*)$/im),pageEntryMatch=raw.match(/^Page entry:\s*([^\r\n]*)$/im),sourceMatch=raw.match(/^Source:\s*([^\r\n]*)$/im);
