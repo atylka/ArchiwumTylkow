@@ -21,6 +21,7 @@ For a new project, run `supabase/schema.sql` in the Supabase SQL Editor first. T
 6. `supabase/public-record-attachments-migration.sql`
 7. `supabase/migrations/20261113_editable_thumbnails.sql`
 8. `supabase/migrations/20261116_multiple_record_sources.sql`
+9. `supabase/banner-settings-migration.sql`
 
 The catalog migration adds archival metadata columns and assigns stable accession numbers to existing records. It does not overwrite existing titles, descriptions, dates, locations, people, or attachments.
 
