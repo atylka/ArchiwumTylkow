@@ -1867,3 +1867,24 @@ html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button i
     width:31px!important;height:31px!important;max-width:31px!important;max-height:31px!important;
   }
 }
+
+
+/* 2026-12-01 correction: keep the About Archive button at its original size;
+   enlarge only the emblem inside the existing 32px / 28px control. */
+html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button{
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;padding:1px!important;
+}
+html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button img{
+  display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;
+  object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:760px){
+  html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button{
+    flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;
+    height:28px!important;min-height:28px!important;max-height:28px!important;
+  }
+  html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button img{
+    width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;
+  }
+}
