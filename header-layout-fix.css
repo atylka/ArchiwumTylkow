@@ -651,3 +651,29 @@ html body header.site-header.has-header-banner::before{
   .site-toolbar .language-button{width:28px!important;height:21px!important;min-width:28px!important;}
   .site-toolbar .flat-flag{width:25px!important;height:16px!important;}
 }
+
+
+/* Refined flag artwork: clean, crisp proportions with no surrounding button box. */
+.site-toolbar .language-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:30px!important;height:22px!important;min-width:30px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;outline:0!important;
+}
+.site-toolbar .language-button:hover,
+.site-toolbar .language-button:focus,
+.site-toolbar .language-button:focus-visible,
+.site-toolbar .language-button[aria-pressed="true"]{
+  border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;
+}
+.site-toolbar .language-flag{
+  display:block!important;width:28px!important;height:15px!important;
+  flex:0 0 auto!important;overflow:hidden!important;
+  shape-rendering:geometricPrecision!important;
+}
+.site-toolbar .language-flag.flag-us{aspect-ratio:1.9!important;}
+.site-toolbar .language-flag.flag-pl{aspect-ratio:1.9!important;}
+@media(max-width:760px){
+  .site-toolbar .language-button{width:29px!important;height:21px!important;min-width:29px!important;}
+  .site-toolbar .language-flag{width:27px!important;height:14px!important;}
+}
