@@ -10740,3 +10740,30 @@ body.coverage-home>.site-toolbar .primary-nav .account-icon-button svg{width:16p
 
 /* Toolbar palette: warm antique parchment to complement the sepia header and burgundy accents. */
 body.coverage-home>.site-toolbar{background:#d8c3a1!important;border-top:1px solid #c4aa83!important;border-bottom:1px solid #a88b68!important;}
+
+
+/* Dedicated account page */
+body.account-page .account-main{box-sizing:border-box;width:min(100% - 32px,720px);margin:28px auto 42px;color:#35251d;}
+body.account-page .account-heading{margin:0 0 18px;}
+body.account-page .account-heading h1{margin:2px 0 5px;color:#541522;font:500 30px/1.1 "EB Garamond",Georgia,serif;}
+body.account-page .account-heading>p:last-child{margin:0;color:#74675a;font-size:13px;}
+body.account-page .account-card{box-sizing:border-box;margin:0 0 18px;padding:20px 22px;border:1px solid #c9b99e;background:#f8f5e9;box-shadow:0 2px 8px rgba(62,43,25,.07);}
+body.account-page .account-card h2{margin:0;color:#541522;font:500 22px/1.15 "EB Garamond",Georgia,serif;}
+body.account-page .account-tabs{display:flex;gap:4px;margin:15px 0 17px;border-bottom:1px solid #c9b99e;}
+body.account-page .account-tab{padding:8px 14px;border:1px solid #c9b99e;border-bottom:0;background:#e9e1ce;color:#5c4638;font:13px Georgia,serif;cursor:pointer;}
+body.account-page .account-tab.is-active{background:#762b3d;color:#fffaf0;border-color:#762b3d;}
+body.account-page .account-form{display:grid;grid-template-columns:1fr;gap:7px;max-width:460px;}
+body.account-page .account-form label{margin-top:5px;color:#4f382e;font:13px Georgia,serif;}
+body.account-page .account-form label span{color:#88796b;font-size:11px;}
+body.account-page .account-form input{box-sizing:border-box;width:100%;min-height:37px;padding:8px 10px;border:1px solid #c6b99f;border-radius:1px;background:#fffdf6;color:#35251d;font:14px Georgia,serif;}
+body.account-page .account-form input:focus{outline:2px solid #a77a68;outline-offset:1px;}
+body.account-page .account-form button{justify-self:start;margin-top:10px;}
+body.account-page .account-hint{margin:0;color:#85796b;font-size:11px;}
+body.account-page .account-message{min-height:18px;margin:12px 0 0;color:#526044;font-size:12px;}
+body.account-page .account-message.message-error{color:#8b2638;}
+body.account-page .account-profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+body.account-page .account-owner-note{margin-top:18px;padding:12px 14px;border-left:3px solid #762b3d;background:#eee7d7;font-size:12px;}
+body.account-page .account-owner-note p{margin:5px 0;}
+body.account-page .account-owner-note a{color:#762b3d;}
+body.account-page .account-card[hidden],body.account-page .account-form[hidden]{display:none!important;}
+@media(max-width:560px){body.account-page .account-main{width:calc(100% - 20px);margin:18px auto 30px;}body.account-page .account-card{padding:16px 14px;}body.account-page .account-profile-top{align-items:flex-start;}}
