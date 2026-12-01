@@ -268,7 +268,7 @@ html body header.site-header .menu-toggle{display:none!important;}
 /* Shared header image: fade the parchment panel into transparency over the image. */
 html body header.site-header.has-header-banner{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:#e7e3d9!important;
+  background:linear-gradient(90deg,#e7e3d9 0%,rgba(231,227,217,.96) 42%,rgba(231,227,217,.55) 72%,rgba(231,227,217,0) 100%)!important;
 }
 html body header.site-header.has-header-banner::before{
   content:""!important;display:block!important;position:absolute!important;z-index:0!important;
