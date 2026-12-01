@@ -87,9 +87,14 @@
         const sessionResult=await client.auth.getSession();
         if(sessionResult.error)throw new Error("Could not verify sign-in: "+sessionResult.error.message);
         if(!sessionResult.data.session)throw new Error("Please sign in again before uploading the banner.");
-        const adminResult=await client.rpc("is_site_admin");
-        if(adminResult.error)throw new Error("Could not verify site administrator access: "+adminResult.error.message);
-        if(adminResult.data!==true)throw new Error("Your current account is not recognized as a site administrator.");
+        const signedInUser=sessionResult.data.session.user;
+        let verifiedAdmin=signedInUser.id===ownerId;
+        if(!verifiedAdmin){
+          const adminResult=await client.from("site_admins").select("user_id").eq("user_id",signedInUser.id).maybeSingle();
+          if(adminResult.error)throw new Error("Could not verify site administrator access from the admin list: "+adminResult.error.message+" (code: "+(adminResult.error.code||"unknown")+")");
+          verifiedAdmin=!!adminResult.data;
+        }
+        if(!verifiedAdmin)throw new Error("Your current account is not recognized as a site administrator.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
         const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type,cacheControl:"3600"});
         if(up.error){console.error("Banner storage upload error",up.error,Object.keys(up.error||{}),JSON.stringify(up.error));throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name,up.error.status,up.error.originalError?.message,JSON.stringify(up.error)].filter(Boolean).join(" · "));}
