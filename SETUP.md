@@ -1,6 +1,6 @@
-# Activate the Tylka Genealogical Log
+# Activate Archiwum Tylków
 
-The site uses Supabase for owner sign-in, public archive metadata, and public viewing of uploaded record scans and photographs. Only the designated archive owner can add, edit, or delete records and upload or delete files.
+Archiwum Tylków uses Supabase for owner sign-in, public archive metadata, and public viewing of uploaded record scans and photographs. Only the designated archive owner can add, edit, or delete records and upload or delete files.
 
 ## 1. Supabase project and owner account
 1. Open the [Supabase dashboard](https://supabase.com/dashboard).
