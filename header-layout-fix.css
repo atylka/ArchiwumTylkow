@@ -561,3 +561,12 @@ html body header.site-header::before{
       var(--header-banner-image, none)!important;
   }
 }
+
+
+/* Remove the decorative line texture entirely; retain the original plain site background. */
+html body,
+html body.coverage-home{
+  background-color:#f4f3e2!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+}
