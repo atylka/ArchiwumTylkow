@@ -24,6 +24,26 @@ alter table public.site_settings
 insert into public.site_settings (id) values ('home')
 on conflict (id) do nothing;
 
+-- Ensure the role lookup exists even if the role migration has not yet been applied.
+create table if not exists public.site_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  granted_by uuid not null references auth.users(id),
+  granted_at timestamptz not null default now()
+);
+alter table public.site_admins enable row level security;
+create or replace function public.is_site_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid
+    or exists (select 1 from public.site_admins a where a.user_id = auth.uid());
+$;
+revoke all on function public.is_site_admin() from public;
+grant execute on function public.is_site_admin() to authenticated;
+
 alter table public.site_settings enable row level security;
 drop policy if exists "Only the site owner can manage shared site settings" on public.site_settings;
 drop policy if exists "Site admins can manage shared site settings" on public.site_settings;
