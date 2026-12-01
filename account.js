@@ -59,6 +59,8 @@
     avatarData = metadata.avatar_data || "";
     avatarPreview.src = avatarData || defaultAvatar;
     ownerNote.hidden = user.id !== ownerId;
+    const adminBadge=document.querySelector("#account-site-admin-badge");
+    if(adminBadge)adminBadge.hidden=user.id!==ownerId;
   }
   function showSignedOut() {
     authPanel.hidden = false;
