@@ -31,43 +31,15 @@
   manageLink.hidden = true;
   nav.insertBefore(manageLink, original);
 
-  const accountWrap = document.createElement("div");
-  accountWrap.className = "account-control";
-  const accountButton = document.createElement("button");
-  accountButton.type = "button";
-  accountButton.className = "account-icon-button";
-  accountButton.dataset.ownerSignIn = "";
-  accountButton.setAttribute("aria-label", "Account");
-  accountButton.title = "Account";
-  accountButton.setAttribute("aria-expanded", "false");
-  accountButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
-  const menu = document.createElement("div");
-  menu.className = "account-menu";
-  menu.hidden = true;
-  menu.innerHTML = '<button type="button" class="account-menu-action" data-account-sign-in>Sign In</button><button type="button" class="account-menu-action" data-account-sign-out hidden>Sign Out</button>';
-  accountWrap.append(accountButton, menu);
-  original.replaceWith(accountWrap);
+  const accountLink = document.createElement("a");
+  accountLink.href = "account.html";
+  accountLink.className = "account-icon-button";
+  accountLink.setAttribute("aria-label", "Account");
+  accountLink.title = "Account";
+  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+  original.replaceWith(accountLink);
+  const closeMenu = () => {};
 
-  const signInAction = menu.querySelector("[data-account-sign-in]");
-  const signOutAction = menu.querySelector("[data-account-sign-out]");
-  let client = null;
-  let ownerModal = null;
-
-  function closeMenu() {
-    menu.hidden = true;
-    accountButton.setAttribute("aria-expanded", "false");
-  }
-  accountButton.addEventListener("click", event => {
-    event.stopPropagation();
-    menu.hidden = !menu.hidden;
-    accountButton.setAttribute("aria-expanded", String(!menu.hidden));
-  });
-  document.addEventListener("click", event => {
-    if (!accountWrap.contains(event.target)) closeMenu();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
-  });
 
   let accessNotice = null;
   if (isUploadPage) {
@@ -162,15 +134,6 @@
       if (!owner) ownerModal.hidden = true;
     }
   }
-
-  signInAction.addEventListener("click", openOwnerSignIn);
-  signOutAction.addEventListener("click", async () => {
-    closeMenu();
-    if (client) {
-      const { error } = await client.auth.signOut();
-      if (error) alert(error.message || "Sign out failed.");
-    }
-  });
 
   if (!config.url || !config.anonKey || !window.supabase) {
     updateOwnerUI(null);
