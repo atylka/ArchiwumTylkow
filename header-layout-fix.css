@@ -1291,3 +1291,65 @@ html body main hr,
 html body main .divider{
   border-color:#cbb99f!important;
 }
+
+
+/* Stronger warm-paper pass: target the actual page surfaces that had their own pale backgrounds.
+   The masthead and navigation toolbar are deliberately excluded. */
+html body:not(.no-site-frame){background:#e5dac8!important;}
+html body:not(.no-site-frame)>main,
+html body.coverage-home>main.coverage-home-main{
+  background:#e5dac8!important;
+}
+html body main.coverage-home-main .coverage-panel{
+  background:#eee3d1!important;
+  border-color:#c6b397!important;
+}
+html body main.coverage-home-main .coverage-map-frame{
+  background:#ddceb7!important;
+  border-color:#c1ad8e!important;
+}
+html body main.coverage-home-main #coverage-map-canvas{
+  background:#e2d5c0!important;
+}
+html body main.coverage-home-main .coverage-stats{
+  background:#f0e6d6!important;
+  border-color:#c6b397!important;
+}
+html body main.coverage-home-main .coverage-legend{
+  background:transparent!important;
+}
+html body main.coverage-home-main .coverage-stats-table,
+html body main.coverage-home-main .coverage-stats-table tbody{
+  background:#f0e6d6!important;
+}
+html body main.coverage-home-main .coverage-stats-table thead th{
+  background:#dfd0b9!important;
+}
+html body main.coverage-home-main .coverage-stats-table tfoot th{
+  background:#d9c7aa!important;
+}
+html body main .archive-folders,
+html body main .archive-folder-content,
+html body main .record-card,
+html body main .empty-state,
+html body main .account-card,
+html body main .coverage-detail,
+html body main .genealogy-search-panel,
+html body main .genealogy-search-results,
+html body main .directory-card,
+html body main .profile-card,
+html body main .paper-card,
+html body main .panel{
+  background-color:#eee3d1!important;
+  border-color:#c6b397!important;
+}
+html body main table{background-color:#eee3d1!important;}
+html body main th{background-color:#dfd0b9!important;}
+html body main tbody tr:nth-child(even){background-color:#e8dcc9!important;}
+html body main input,
+html body main select,
+html body main textarea{background-color:#f5ecdf!important;}
+html body:not(.no-site-frame)>.site-footer{
+  background:#e2d5c1!important;
+  border-top-color:#c6b397!important;
+}
