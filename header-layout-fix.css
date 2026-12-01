@@ -1552,3 +1552,26 @@ html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avata
   border:1px solid #9b805c!important;
   border-radius:50%!important;
 }
+
+
+/* 2026-12-01: profile control is only a circular avatar, with no square tile behind it. */
+html body .site-toolbar>.primary-nav>.account-icon-button,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  padding:1px!important;background:transparent!important;border:0!important;border-radius:50%!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+html body .site-toolbar>.primary-nav>.account-icon-button:hover,
+html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button:hover{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avatar{
+  display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;
+  object-fit:cover!important;border:1px solid #9b805c!important;border-radius:50%!important;background:transparent!important;
+}
+@media(max-width:760px){
+ html body .site-toolbar>.primary-nav>.account-icon-button,
+ html body.coverage-home>.site-toolbar>.primary-nav>.account-icon-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important;max-height:28px!important;padding:0!important;}
+ html body .site-toolbar>.primary-nav .account-icon-button .account-profile-avatar{width:27px!important;height:27px!important;max-width:27px!important;max-height:27px!important;}
+}
