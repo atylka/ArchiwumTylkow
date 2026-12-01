@@ -10672,3 +10672,7 @@ body.coverage-home .coverage-legend{margin-top:26px!important;}
 
 /* Small navigation toolbar slot directly beneath the site header. */
 .site-toolbar{box-sizing:border-box;width:100%;max-width:100%;min-height:34px;margin:0;padding:3px 8px;display:flex;align-items:center;justify-content:flex-end;gap:4px;background:#e7e3d9;border-bottom:1px solid #aab19a;}
+
+/* Prevent the new toolbar from intruding into the homepage map area. */
+body.coverage-home>.site-toolbar{position:relative!important;display:flex!important;clear:both!important;z-index:1!important;height:34px!important;min-height:34px!important;margin:0!important;overflow:visible!important;}
+body.coverage-home>main.coverage-home-main{position:relative!important;display:block!important;clear:both!important;margin-top:0!important;padding-top:12px!important;}
