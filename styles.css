@@ -10669,3 +10669,6 @@ body.coverage-home .coverage-note{color:var(--muted)!important;font-size:.65rem!
 
 /* Lower the map legend into the open space beneath the map artwork. */
 body.coverage-home .coverage-legend{margin-top:26px!important;}
+
+/* Small navigation toolbar slot directly beneath the site header. */
+.site-toolbar{box-sizing:border-box;width:100%;max-width:100%;min-height:34px;margin:0;padding:3px 8px;display:flex;align-items:center;justify-content:flex-end;gap:4px;background:#e7e3d9;border-bottom:1px solid #aab19a;}
