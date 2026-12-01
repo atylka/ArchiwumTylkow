@@ -83,7 +83,7 @@
         const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";
         const path=ownerId+"/banner-"+Date.now()+"."+ext;
         const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type});
-        if(up.error)throw new Error("Banner image upload failed: "+(up.error.message||"HTTP "+up.error.statusCode));
+        if(up.error)throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name].filter(Boolean).join(" · "));
         values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
@@ -97,7 +97,7 @@
   }
   async function restoreDefaultBanner(){
     const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),values={banner_image_url:"",banner_art_x:50,banner_art_y:50,banner_art_size:100,banner_art_fade:48,updated_by:ownerId,updated_at:new Date().toISOString()};
-    try{const result=await client.from("site_settings").update(values).eq("id","home");if(result.error)throw result.error;bannerSettings={...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);e.hidden=true;}catch(err){msg.textContent=err.message||"Could not restore the default.";}
+    try{const result=await client.from("site_settings").upsert({id:"home",...values},{onConflict:"id"});if(result.error)throw new Error([result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));bannerSettings={...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);e.hidden=true;}catch(err){msg.textContent=err.message||"Could not restore the default.";}
   }
   async function loadHeaderBanner(){
     if(!client)return;
