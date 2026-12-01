@@ -1603,3 +1603,9 @@ html body .site-toolbar .language-switcher .about-toolbar-button img{
     width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;
   }
 }
+
+
+/* About page emblem: use the archive's current PNG emblem at the same measured scale. */
+body.about-page .site-header .about-header-emblem{display:block!important;width:42px!important;height:42px!important;flex:0 0 42px!important;object-fit:contain!important;margin-right:2px!important;}
+body.about-page .site-footer .about-footer-emblem{display:block!important;width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:contain!important;}
+@media(max-width:560px){body.about-page .site-header .about-header-emblem{width:34px!important;height:34px!important;flex-basis:34px!important;}}
