@@ -112,6 +112,7 @@
   accountLink.setAttribute("aria-label", "Account");
   accountLink.title = "Account";
   accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+  accountLink.insertAdjacentHTML("beforeend", '<span class="site-admin-label" hidden>Site Admin</span>');
   const directoryLink = document.createElement("a");
   directoryLink.href = "user-directory.html";
   directoryLink.className = "header-add-record-button";
@@ -206,6 +207,10 @@
     addLink.hidden = !owner;
     manageLink.hidden = !owner;
     if(bannerEditButton)bannerEditButton.hidden=!owner;
+    const adminLabel=accountLink.querySelector(".site-admin-label");
+    if(adminLabel)adminLabel.hidden=!owner;
+    accountLink.setAttribute("aria-label",owner?"Account — Site Admin":"Account");
+    accountLink.title=owner?"Account — Site Admin":"Account";
     if (main) {
       main.hidden = !owner;
       if (accessNotice) accessNotice.hidden = owner;
