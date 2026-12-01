@@ -354,7 +354,7 @@ body{
  background-image:
   radial-gradient(ellipse at 4% 8%,rgba(94,65,35,.075),transparent 32%),
   radial-gradient(ellipse at 96% 92%,rgba(94,65,35,.07),transparent 34%),
-  repeating-linear-gradient(0deg,rgba(88,66,39,.018) 0,rgba(88,66,39,.018) 1px,transparent 1px,transparent 5px);
+  repeating-linear-gradient(0deg,rgba(88,66,39,.03) 0,rgba(88,66,39,.03) 1px,transparent 1px,transparent 5px);
  background-attachment:fixed;
 }
 h1,h2,h3,blockquote,.wordmark strong,.monogram,.generation strong,.archive-folder strong,.record-card h3,.location-item strong{
