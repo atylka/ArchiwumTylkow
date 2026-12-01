@@ -10682,3 +10682,15 @@ body.coverage-home .coverage-map-column{display:flex!important;flex-direction:co
 body.coverage-home #coverage-map-canvas{position:relative!important;z-index:0!important;overflow:hidden!important;}
 body.coverage-home .coverage-vector-map{position:relative!important;z-index:0!important;}
 body.coverage-home .coverage-legend{position:relative!important;z-index:1!important;margin-top:72px!important;clear:both!important;}
+
+
+/* Toolbar navigation: move the compact icon buttons below the masthead on a muted sage strip. */
+body.coverage-home>.site-toolbar{background:#d3d8bd!important;border-bottom:1px solid #92977b!important;border-top:1px solid #c0c6a9!important;min-height:36px!important;height:36px!important;padding:3px 8px!important;}
+body.coverage-home>.site-toolbar .primary-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;padding:0!important;}
+body.coverage-home>.site-toolbar .primary-nav>a,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button,
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button{background:#e8e9d6!important;border-color:#92977b!important;color:#5b342d!important;}
+body.coverage-home>.site-toolbar .primary-nav>a:hover,
+body.coverage-home>.site-toolbar .primary-nav>.header-add-record-button:hover,
+body.coverage-home>.site-toolbar .primary-nav .account-icon-button:hover{background:#c2c9a8!important;border-color:#727b5d!important;}
+body.coverage-home>.site-toolbar .primary-nav .account-control{position:relative!important;}
