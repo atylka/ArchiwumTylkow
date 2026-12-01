@@ -1353,3 +1353,20 @@ html body:not(.no-site-frame)>.site-footer{
   background:#e2d5c1!important;
   border-top-color:#c6b397!important;
 }
+
+
+/* Correct the outermost canvas behind the centered site frame.
+   This targets html/body only; the header and toolbar are not affected. */
+html{
+  min-height:100%!important;
+  background:#cdbb9f!important;
+  background-color:#cdbb9f!important;
+}
+html body,
+html body:not(.no-site-frame),
+html body.coverage-home{
+  min-height:100vh!important;
+  background:#e5dac8!important;
+  background-color:#e5dac8!important;
+  background-image:none!important;
+}
