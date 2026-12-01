@@ -164,10 +164,6 @@
           password: ownerModal.querySelector("#owner-sign-in-password").value
         });
         if (error) throw error;
-        if (data.user?.id !== ownerId) {
-          await client.auth.signOut();
-          throw new Error("This account does not have archive owner access.");
-        }
         message.textContent = "Signed in successfully.";
         ownerModal.hidden = true;
       } catch (error) {
@@ -184,6 +180,8 @@
     return ownerModal;
   }
 
+  document.addEventListener("tylka:open-owner-sign-in",openOwnerSignIn);
+
   async function openOwnerSignIn() {
     closeMenu();
     if (!client) {
@@ -192,12 +190,12 @@
     }
     const modal = ensureModal();
     const { data: { session } } = await client.auth.getSession();
-    const owner = session?.user?.id === ownerId;
-    modal.querySelector("#owner-auth-status").textContent = owner
-      ? "You are signed in. Owner tools are available."
-      : "Sign in to add records and access owner tools. Browsing is open to everyone.";
-    modal.querySelector("#owner-sign-in-form").hidden = owner;
-    modal.querySelector("#owner-sign-out").hidden = !owner;
+    const signedIn = !!session?.user;
+    modal.querySelector("#owner-auth-status").textContent = signedIn
+      ? "You are signed in and can add family records."
+      : "Sign in to add family records. Browsing is open to everyone.";
+    modal.querySelector("#owner-sign-in-form").hidden = signedIn;
+    modal.querySelector("#owner-sign-out").hidden = !signedIn;
     modal.hidden = false;
   }
 
