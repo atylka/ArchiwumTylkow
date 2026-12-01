@@ -1413,3 +1413,9 @@ html body header.site-header.has-header-banner::after{
 #header-banner-editor .header-banner-preview span{position:relative;z-index:1}
 #header-banner-editor .small-button{padding:8px 11px}
 #header-banner-editor input[type="file"]{width:100%;padding:7px;background:#fffdf7;border:1px solid #b8bea2;color:#241016;font:13px Arial,sans-serif}
+
+
+/* Small owner marker beside the account icon, visible only to the site administrator. */
+.account-icon-button{display:inline-flex!important;align-items:center;gap:6px}
+.account-icon-button .site-admin-label{font:600 11px/1.2 Arial,sans-serif;letter-spacing:.02em;color:#f0e5d1;white-space:nowrap}
+.account-icon-button .site-admin-label[hidden]{display:none!important}
