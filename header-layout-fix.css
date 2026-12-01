@@ -1424,3 +1424,15 @@ html body header.site-header.has-header-banner::after{
 .site-admin-badge{display:inline-flex;align-items:center;vertical-align:middle;margin-left:7px;padding:3px 7px;border:1px solid #9a6a45;border-radius:2px;background:#eee1c9;color:#541522;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase;white-space:nowrap}
 #account-site-admin-badge{margin:0 0 0 8px}
 .site-admin-badge[hidden]{display:none!important}
+
+
+/* Owner-only account controls for appointing additional site administrators. */
+.site-admin-manager{margin-top:18px;padding-top:14px;border-top:1px solid #cdbb9f}
+.site-admin-manager h3{margin:0 0 5px;color:#541522;font:600 18px Georgia,serif}
+.site-admin-manager>p{margin:5px 0 10px;color:#5b4a3b;font:13px/1.45 Georgia,serif}
+.site-admin-grant-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.site-admin-grant-row label{width:100%;margin:0 0 2px;font:13px Georgia,serif}
+.site-admin-grant-row select{min-width:220px;max-width:100%;padding:8px;background:#fbf7ed;border:1px solid #bba98d;color:#38291f;font:13px Arial,sans-serif}
+.site-admin-current-list{display:grid;gap:6px;margin-top:10px}
+.site-admin-current-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;background:#eee3d1;border:1px solid #d2c3a9;font:13px Georgia,serif}
+.site-admin-manager-status{min-height:1em;color:#5b4a3b;font:12px Arial,sans-serif}
