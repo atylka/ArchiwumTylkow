@@ -13,7 +13,12 @@
   const signInTab = document.querySelector("#show-sign-in");
   const signUpTab = document.querySelector("#show-sign-up");
   const ownerNote = document.querySelector("#account-owner-note");
+  const avatarPreview = document.querySelector("#profile-avatar-preview");
+  const avatarFile = document.querySelector("#profile-avatar-file");
+  const avatarRemove = document.querySelector("#profile-avatar-remove");
+  const defaultAvatar = avatarPreview?.src || "";
   let currentAccountEmail = "";
+  let avatarData = "";
 
   function message(node, text, isError = false) {
     node.textContent = text;
@@ -42,12 +47,17 @@
   }));
 
   function showSignedIn(user) {
+    const metadata = user.user_metadata || {};
     currentAccountEmail = user.email || "";
     authPanel.hidden = true;
     profilePanel.hidden = false;
-    document.querySelector("#profile-name").value = user.user_metadata?.display_name || "";
+    document.querySelector("#profile-username").value = metadata.username || "";
+    document.querySelector("#profile-name").value = metadata.display_name || "";
     document.querySelector("#profile-email").value = user.email || "";
     document.querySelector("#profile-password").value = "";
+    document.querySelector("#profile-bio").value = metadata.bio || "";
+    avatarData = metadata.avatar_data || "";
+    avatarPreview.src = avatarData || defaultAvatar;
     ownerNote.hidden = user.id !== ownerId;
   }
   function showSignedOut() {
@@ -55,6 +65,9 @@
     profilePanel.hidden = true;
     signInForm.reset();
     signUpForm.reset();
+    avatarData = "";
+    avatarFile.value = "";
+    avatarPreview.src = defaultAvatar;
     setTab("signin");
   }
 
@@ -84,11 +97,11 @@
     button.disabled = true;
     message(authMessage, "Creating your account…");
     try {
-      const name = document.querySelector("#sign-up-name").value.trim();
+      const username = document.querySelector("#sign-up-name").value.trim();
       const { data, error } = await client.auth.signUp({
         email: document.querySelector("#sign-up-email").value.trim(),
         password: document.querySelector("#sign-up-password").value,
-        options: { data: { display_name: name } }
+        options: { data: { username, display_name: username } }
       });
       if (error) throw error;
       if (data.session && data.user) {
@@ -105,27 +118,88 @@
     }
   });
 
+  async function prepareAvatar(file) {
+    if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) {
+      throw new Error("Choose a PNG, JPG or WebP image.");
+    }
+    if (file.size > 8 * 1024 * 1024) throw new Error("Please choose an image smaller than 8 MB.");
+    const source = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Could not read that image."));
+      reader.readAsDataURL(file);
+    });
+    const image = new Image();
+    image.src = source;
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("That image could not be opened."));
+    });
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 320 / Math.max(image.naturalWidth, image.naturalHeight));
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+    const result = canvas.toDataURL("image/jpeg", 0.78);
+    if (result.length > 260000) throw new Error("That image is still too large after resizing. Try a simpler image.");
+    return result;
+  }
+
+  avatarFile.addEventListener("change", async () => {
+    const file = avatarFile.files?.[0];
+    if (!file) return;
+    message(profileMessage, "Preparing profile picture…");
+    try {
+      avatarData = await prepareAvatar(file);
+      avatarPreview.src = avatarData;
+      message(profileMessage, "Profile picture ready. Save your profile to keep it.");
+    } catch (error) {
+      avatarFile.value = "";
+      message(profileMessage, error.message || "Could not use that image.", true);
+    }
+  });
+  avatarRemove.addEventListener("click", () => {
+    avatarData = "";
+    avatarFile.value = "";
+    avatarPreview.src = defaultAvatar;
+    message(profileMessage, "Picture removed. Save your profile to confirm the change.");
+  });
+
   profileForm.addEventListener("submit", async event => {
     event.preventDefault();
     const button = profileForm.querySelector('button[type="submit"]');
+    const username = document.querySelector("#profile-username").value.trim();
     const name = document.querySelector("#profile-name").value.trim();
     const email = document.querySelector("#profile-email").value.trim();
+    const bio = document.querySelector("#profile-bio").value.trim();
     const previousEmail = currentAccountEmail;
     const password = document.querySelector("#profile-password").value;
+    if (username && !/^[A-Za-z0-9._-]{3,40}$/.test(username)) {
+      message(profileMessage, "Username must be 3–40 characters and use only letters, numbers, periods, underscores or hyphens.", true);
+      return;
+    }
     button.disabled = true;
-    message(profileMessage, "Saving account details…");
+    message(profileMessage, "Saving your profile…");
     try {
-      const updates = { data: { display_name: name } };
+      const updates = {
+        data: {
+          ...(client.auth.getUser ? {} : {}),
+          username,
+          display_name: name,
+          bio,
+          avatar_data: avatarData
+        }
+      };
       if (email) updates.email = email;
       if (password) updates.password = password;
       const { data, error } = await client.auth.updateUser(updates);
       if (error) throw error;
       showSignedIn(data.user);
       message(profileMessage, email !== previousEmail
-        ? "Details saved. Confirm the email change using the message sent to your inbox."
-        : "Your account details have been saved.");
+        ? "Profile saved. Confirm the email change using the message sent to your inbox."
+        : "Your profile has been saved.");
     } catch (error) {
-      message(profileMessage, error.message || "Could not save account details.", true);
+      message(profileMessage, error.message || "Could not save your profile.", true);
     } finally {
       button.disabled = false;
     }
