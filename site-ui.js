@@ -64,13 +64,36 @@
     e.querySelector("#banner-file").value="";e.querySelector("#banner-message").textContent="";e.hidden=false;refreshBannerPreview();
   }
   async function saveBannerSettings(){
-    const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),btn=e.querySelector("#banner-save");btn.disabled=true;msg.textContent="Saving…";
+    const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),btn=e.querySelector("#banner-save");
+    btn.disabled=true;msg.textContent="Saving…";
     try{
-      const values={banner_image_url:bannerSettings.banner_image_url||"",banner_art_x:bannerSettings.banner_art_x,banner_art_y:bannerSettings.banner_art_y,banner_art_size:bannerSettings.banner_art_size,banner_art_fade:bannerSettings.banner_art_fade,updated_by:ownerId,updated_at:new Date().toISOString()};
-      if(bannerSettings.pendingFile){const f=bannerSettings.pendingFile,ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg",path=ownerId+"/banner-"+Date.now()+"."+ext,up=await client.storage.from("banner-images").upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;}
-      const result=await client.from("site_settings").update(values).eq("id","home");if(result.error)throw result.error;
-      bannerSettings={...bannerSettings,...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);msg.textContent="Banner saved.";setTimeout(()=>e.hidden=true,400);
-    }catch(err){msg.textContent=err.message||"Could not save the banner.";}finally{btn.disabled=false;}
+      const clamp=(value,min,max)=>Math.max(min,Math.min(max,Math.round(Number(value)||min)));
+      const values={
+        id:"home",
+        banner_image_url:bannerSettings.banner_image_url||"",
+        banner_art_x:clamp(bannerSettings.banner_art_x,0,100),
+        banner_art_y:clamp(bannerSettings.banner_art_y,0,100),
+        banner_art_size:clamp(bannerSettings.banner_art_size,70,180),
+        banner_art_fade:clamp(bannerSettings.banner_art_fade,10,90),
+        updated_by:ownerId,
+        updated_at:new Date().toISOString()
+      };
+      if(bannerSettings.pendingFile){
+        const f=bannerSettings.pendingFile;
+        const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";
+        const path=ownerId+"/banner-"+Date.now()+"."+ext;
+        const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type});
+        if(up.error)throw new Error("Banner image upload failed: "+(up.error.message||"HTTP "+up.error.statusCode));
+        values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
+      }
+      const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
+      if(result.error)throw new Error("Banner settings could not be saved: "+[result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));
+      bannerSettings={...bannerSettings,...values,pendingFile:null,previewUrl:null};
+      applyBannerSettings(bannerSettings);msg.textContent="Banner saved.";
+      setTimeout(()=>e.hidden=true,400);
+    }catch(err){
+      msg.textContent=err.message||"Could not save the banner.";
+    }finally{btn.disabled=false;}
   }
   async function restoreDefaultBanner(){
     const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),values={banner_image_url:"",banner_art_x:50,banner_art_y:50,banner_art_size:100,banner_art_fade:48,updated_by:ownerId,updated_at:new Date().toISOString()};
