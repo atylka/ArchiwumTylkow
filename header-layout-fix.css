@@ -302,3 +302,9 @@ html body header.site-header .header-banner-edit:hover{background:#e6ead7!import
     background-image:linear-gradient(90deg,#e7e3d9 0%,rgba(231,227,217,.96) 46%,rgba(231,227,217,.48) 72%,rgba(231,227,217,0) 100%),var(--header-banner-image)!important;
   }
 }
+
+
+/* The masthead itself now fades out instead of ending in a solid dark block. */
+html body header.site-header{
+  background:linear-gradient(90deg,#e7e3d9 0%,rgba(231,227,217,.96) 42%,rgba(231,227,217,.55) 72%,rgba(231,227,217,0) 100%)!important;
+}
