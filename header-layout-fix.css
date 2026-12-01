@@ -1847,3 +1847,23 @@ html body>.site-toolbar .language-switcher{
   html body>.site-toolbar,
   html body>.site-toolbar *{animation:none!important;transition:none!important;}
 }
+
+
+/* 2026-12-01: enlarge the homepage About Archive emblem so it fills its control. */
+html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;padding:1px!important;
+}
+html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button img{
+  width:35px!important;height:35px!important;max-width:35px!important;max-height:35px!important;
+  object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:760px){
+  html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button{
+    flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+  html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button img{
+    width:31px!important;height:31px!important;max-width:31px!important;max-height:31px!important;
+  }
+}
