@@ -97,7 +97,27 @@
         if(!verifiedAdmin)throw new Error("Your current account is not recognized as a site administrator.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
         const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type,cacheControl:"3600"});
-        if(up.error){console.error("Banner storage upload error",up.error,Object.keys(up.error||{}),JSON.stringify(up.error));throw new Error("Banner image upload failed: "+[up.error.message,up.error.statusCode,up.error.error,up.error.name,up.error.status,up.error.originalError?.message,JSON.stringify(up.error)].filter(Boolean).join(" · "));}
+        if(up.error){
+          const storageError=up.error;
+          let responseBody="";
+          const responseContext=storageError.context||storageError.originalError?.context;
+          try{
+            if(responseContext&&typeof responseContext.clone==="function")responseBody=await responseContext.clone().text();
+            else if(typeof responseContext==="string")responseBody=responseContext;
+          }catch(readError){console.warn("Could not read banner Storage error response",readError);}
+          const errorFields={};
+          for(const key of Object.getOwnPropertyNames(storageError)){
+            try{const value=storageError[key];if(value!==undefined&&key!=="context")errorFields[key]=value;}catch(_){}
+          }
+          console.error("Banner Storage upload failed",{
+            message:storageError.message||"",
+            status:storageError.status||storageError.statusCode||"",
+            responseBody,
+            errorFields
+          });
+          const diagnostic=[storageError.message,storageError.statusCode,storageError.status,storageError.error,responseBody].filter(Boolean).join(" · ");
+          throw new Error("Banner image upload failed: "+(diagnostic||"Supabase Storage rejected the upload. Check the browser console for diagnostic details."));
+        }
         values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
