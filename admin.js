@@ -17,8 +17,8 @@
       const {data:{session},error:sessionError}=await client.auth.getSession();
       if(sessionError)throw sessionError;
       if(!session?.user){denied.hidden=false;status.textContent="Sign in with an approved administrator account to continue.";return;}
-      const {data,isError}=await client.rpc("is_site_admin");
-      if(isError)throw isError;
+      const {data,error}=await client.rpc("is_site_admin");
+      if(error)throw error;
       if(data!==true){denied.hidden=false;status.textContent="This account does not have site administrator permission.";return;}
       main.hidden=false;
       status.textContent="Administrator access verified.";
