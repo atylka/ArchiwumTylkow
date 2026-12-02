@@ -187,26 +187,6 @@
   manageLink.hidden = true;
   nav.insertBefore(manageLink, original);
 
-  const adminLink = document.createElement("a");
-  adminLink.href = "admin.html";
-  adminLink.className = "header-add-record-button admin-toolbar-button";
-  adminLink.dataset.adminLink = "";
-  adminLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.5-2.9 7.7-7 10-4.1-2.3-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
-  adminLink.setAttribute("aria-label", "Admin");
-  adminLink.title = "Admin";
-  adminLink.hidden = true;
-  nav.insertBefore(adminLink, original);
-
-  // Keep Account in the HTML as a permanent fallback; enhance it here after scripts load.
-  const accountLink = nav.querySelector("[data-account-link]") || document.createElement("a");
-  accountLink.href = "account.html";
-  accountLink.className = "account-icon-button";
-  accountLink.dataset.accountLink = "";
-  accountLink.setAttribute("aria-label", "Account");
-  accountLink.title = "Account";
-  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.4-3.7 3.3-5.8 7.2-5.8s6.8 2.1 7.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  if (!accountLink.isConnected) nav.insertBefore(accountLink, original);
-  original.remove();
   const directoryLink = document.createElement("a");
   directoryLink.href = "user-directory.html";
   directoryLink.className = "header-add-record-button";
@@ -216,7 +196,16 @@
   directoryLink.title = "User Directory";
   directoryLink.hidden = false;
   nav.insertBefore(directoryLink, original);
-  original.replaceWith(accountLink);
+
+  const accountLink = document.createElement("a");
+  accountLink.href = "account.html";
+  accountLink.className = "account-icon-button";
+  accountLink.dataset.accountLink = "";
+  accountLink.setAttribute("aria-label", "Account");
+  accountLink.title = "Account";
+  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+  nav.insertBefore(accountLink, original);
+  original.remove();
   const closeMenu = () => {};
   let client = null;
   let ownerModal = null;
