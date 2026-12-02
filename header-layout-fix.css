@@ -2241,3 +2241,43 @@ html body>.site-toolbar>.primary-nav>a.account-icon-button>img.account-profile-a
   max-width:27px!important;max-height:27px!important;object-fit:cover!important;
   border:1px solid #8f7659!important;border-radius:50%!important;
 }
+
+
+/* Signed-in account control: circular photo with the username beside it. */
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 1 auto!important;
+  align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+  width:auto!important;min-width:0!important;max-width:170px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  padding:0 7px 0 0!important;overflow:hidden!important;border:0!important;
+  border-radius:16px!important;background:transparent!important;text-indent:0!important;
+  font-size:12px!important;line-height:1.1!important;color:#4d3027!important;
+  text-decoration:none!important;white-space:nowrap!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>img.account-profile-avatar,
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-avatar-fallback{
+  display:inline-flex!important;flex:0 0 30px!important;align-items:center!important;
+  justify-content:center!important;width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;max-width:30px!important;
+  max-height:30px!important;box-sizing:border-box!important;object-fit:cover!important;
+  border:1px solid #9b805c!important;border-radius:50%!important;margin:0!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-avatar-fallback{
+  background:#eee4d0!important;color:#5b342d!important;font-size:13px!important;font-weight:700!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-username{
+  display:block!important;min-width:0!important;max-width:125px!important;overflow:hidden!important;
+  color:#4d3027!important;font-size:12px!important;font-weight:600!important;
+  line-height:1.1!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account:hover{
+  background:#e2e6c9!important;
+}
+@media(max-width:760px){
+  html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{
+    max-width:112px!important;gap:4px!important;padding-right:4px!important;
+  }
+  html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-username{
+    max-width:72px!important;font-size:11px!important;
+  }
+}
