@@ -299,9 +299,20 @@
     if(user&&!admin&&client){
       try{
         const {data,error}=await client.rpc("is_site_admin");
-        if(error)console.warn("Archiwum Tylków: administrator check failed.",error);
-        else admin=data===true;
-      }catch(error){console.warn("Archiwum Tylków: administrator check failed.",error);}
+        if(!error)admin=data===true;
+        else {
+          console.warn("Archiwum Tylków: administrator RPC failed; checking the admin list.",error);
+          const fallback=await client.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+          if(!fallback.error)admin=!!fallback.data;
+          else console.warn("Archiwum Tylków: administrator list fallback failed.",fallback.error);
+        }
+      }catch(error){
+        console.warn("Archiwum Tylków: administrator check failed; checking the admin list.",error);
+        try{
+          const fallback=await client.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+          if(!fallback.error)admin=!!fallback.data;
+        }catch(fallbackError){console.warn("Archiwum Tylków: administrator list fallback failed.",fallbackError);}
+      }
     }
     // Ignore an older asynchronous permission result after a newer auth event.
     if(revision!==ownerUiRevision)return;
