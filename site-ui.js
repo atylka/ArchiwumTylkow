@@ -308,7 +308,7 @@
     }
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
-    adminLink.hidden=!admin;
+
     if(bannerEditButton)bannerEditButton.hidden=!admin;
     if(main)main.hidden=!signedIn;
     if(accessNotice)accessNotice.hidden=signedIn;
