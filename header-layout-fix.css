@@ -1900,3 +1900,105 @@ html body .site-toolbar .language-switcher .about-toolbar-button img{
     width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;
   }
 }
+
+
+/* 2026-12-02: definitive header/toolbar separation across every page.
+   The masthead contains only the wordmark and owner banner-edit pencil.
+   All navigation controls live in the toolbar below it. */
+html body>.site-header>.primary-nav,
+html body>.site-header>.menu-toggle{display:none!important;}
+html body>.site-toolbar{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;flex-flow:row nowrap!important;
+  width:100%!important;min-height:36px!important;height:36px!important;
+  margin:0!important;padding:2px 8px!important;overflow:visible!important;
+  background:#d8c3a1!important;border-top:1px solid #c4aa83!important;
+  border-bottom:1px solid #a88b68!important;position:relative!important;z-index:10!important;
+}
+html body>.site-toolbar>.language-switcher{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;gap:4px!important;margin:0!important;padding:0!important;
+}
+html body>.site-toolbar>.language-switcher .language-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 28px!important;width:28px!important;height:28px!important;
+  min-width:28px!important;min-height:28px!important;margin:0!important;padding:3px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+html body>.site-toolbar>.language-switcher .language-flag{
+  display:block!important;width:19px!important;height:10px!important;object-fit:fill!important;
+}
+html body>.site-toolbar>.language-switcher .about-toolbar-button{
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 32px!important;width:32px!important;
+  min-width:32px!important;max-width:32px!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;margin:0 0 0 2px!important;
+  padding:0!important;overflow:hidden!important;border:1px solid #9b805c!important;
+  border-radius:2px!important;background:#fffdf7!important;text-decoration:none!important;
+}
+html body>.site-toolbar>.language-switcher .about-toolbar-button img{
+  display:block!important;flex:0 0 30px!important;width:30px!important;
+  min-width:30px!important;max-width:30px!important;height:30px!important;
+  min-height:30px!important;max-height:30px!important;margin:0!important;padding:0!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;
+}
+html body>.site-toolbar>.primary-nav{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:flex-end!important;flex:1 1 auto!important;flex-flow:row nowrap!important;
+  width:auto!important;min-width:0!important;height:auto!important;margin:0 0 0 auto!important;
+  padding:0!important;gap:4px!important;overflow:visible!important;background:transparent!important;
+}
+html body>.site-toolbar>.primary-nav>a,
+html body>.site-toolbar>.primary-nav>.header-add-record-button{
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 28px!important;width:28px!important;
+  min-width:28px!important;max-width:28px!important;height:28px!important;
+  min-height:28px!important;max-height:28px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;border:1px solid #b5a98b!important;border-radius:1px!important;
+  background:#f4f3e2!important;color:#5b342d!important;font-size:0!important;
+  line-height:1!important;text-indent:0!important;text-decoration:none!important;
+  box-shadow:none!important;
+}
+html body>.site-toolbar>.primary-nav .nav-icon{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;
+  max-width:17px!important;max-height:17px!important;flex:0 0 17px!important;
+  fill:none!important;stroke:#683a32!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body>.site-toolbar>.primary-nav .account-control{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;
+}
+html body>.site-toolbar>.primary-nav .account-icon-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  height:32px!important;min-height:32px!important;margin:0!important;padding:1px!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+}
+html body>.site-toolbar>.primary-nav .account-icon-button svg{width:17px!important;height:17px!important;fill:#683a32!important;}
+html body>.site-toolbar>.primary-nav .account-profile-avatar{
+  display:block!important;width:30px!important;height:30px!important;object-fit:cover!important;
+  border-radius:50%!important;border:1px solid #9b805c!important;
+}
+html body>.site-toolbar>.primary-nav a:hover,
+html body>.site-toolbar>.primary-nav button:hover{background:#e2e6c9!important;border-color:#81886c!important;}
+@media(max-width:760px){
+  html body>.site-toolbar{height:34px!important;min-height:34px!important;padding:2px 5px!important;}
+  html body>.site-toolbar>.language-switcher .about-toolbar-button{
+    flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;
+    height:28px!important;min-height:28px!important;max-height:28px!important;
+  }
+  html body>.site-toolbar>.language-switcher .about-toolbar-button img{
+    width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;
+    max-width:26px!important;max-height:26px!important;flex-basis:26px!important;
+  }
+  html body>.site-toolbar>.primary-nav{gap:3px!important;}
+  html body>.site-toolbar>.primary-nav>a,
+  html body>.site-toolbar>.primary-nav>.header-add-record-button{
+    flex-basis:26px!important;width:26px!important;min-width:26px!important;
+    max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;
+  }
+}
