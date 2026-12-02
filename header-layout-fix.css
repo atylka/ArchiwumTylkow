@@ -2241,35 +2241,3 @@ html body>.site-toolbar>.primary-nav>a.account-icon-button>img.account-profile-a
   max-width:27px!important;max-height:27px!important;object-fit:cover!important;
   border:1px solid #8f7659!important;border-radius:50%!important;
 }
-
-
-/* Subtle toolbar scale adjustment: slightly tighter, preserving the same layout. */
-html body>.site-toolbar{
-  height:34px!important;min-height:34px!important;
-  padding:2px 7px!important;gap:6px!important;
-}
-html body>.site-toolbar>.language-switcher .language-button{
-  width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
-  flex-basis:22px!important;padding:1px!important;
-}
-html body>.site-toolbar>.language-switcher .language-flag{
-  width:18px!important;height:10px!important;
-}
-html body>.site-toolbar>.primary-nav{gap:2px!important;}
-html body>.site-toolbar>.primary-nav>a:not(.account-icon-button),
-html body>.site-toolbar>.primary-nav>.header-add-record-button,
-html body>.site-toolbar>.primary-nav>.admin-toolbar-button{
-  flex-basis:25px!important;width:25px!important;min-width:25px!important;max-width:25px!important;
-  height:25px!important;min-height:25px!important;max-height:25px!important;
-}
-html body>.site-toolbar>.primary-nav .nav-icon{
-  width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
-  max-width:16px!important;max-height:16px!important;flex-basis:16px!important;
-}
-html body>.site-toolbar>.primary-nav>a.account-icon-button{
-  flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important;
-  height:29px!important;min-height:29px!important;max-height:29px!important;
-}
-html body>.site-toolbar>.primary-nav>a.account-icon-button>img.account-profile-avatar{
-  width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important;
-}
