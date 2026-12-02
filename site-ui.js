@@ -9,6 +9,7 @@
   const header = document.querySelector(".site-header");
   let bannerEditButton=null;
   if(header){bannerEditButton=document.createElement("button");bannerEditButton.type="button";bannerEditButton.className="header-banner-edit";bannerEditButton.hidden=true;bannerEditButton.setAttribute("aria-label","Edit banner artwork");bannerEditButton.title="Edit banner artwork";bannerEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m14.9 6.6 2.9 2.9"/></svg>';bannerEditButton.addEventListener("click",openBannerEditor);header.append(bannerEditButton);}
+  document.addEventListener("tylka:open-banner-editor",openBannerEditor);
 
   function applyHeaderBanner(url) {
     if (!header) return;
@@ -172,6 +173,16 @@
   manageLink.hidden = true;
   nav.insertBefore(manageLink, original);
 
+  const adminLink = document.createElement("a");
+  adminLink.href = "admin.html";
+  adminLink.className = "header-add-record-button admin-toolbar-button";
+  adminLink.dataset.adminLink = "";
+  adminLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.5-2.9 7.7-7 10-4.1-2.3-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  adminLink.setAttribute("aria-label", "Admin");
+  adminLink.title = "Admin";
+  adminLink.hidden = true;
+  nav.insertBefore(adminLink, original);
+
   const accountLink = document.createElement("a");
   accountLink.href = "account.html";
   accountLink.className = "account-icon-button";
@@ -290,6 +301,7 @@
     }
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
+    adminLink.hidden=!admin;
     if(bannerEditButton)bannerEditButton.hidden=!admin;
     if(main)main.hidden=!signedIn;
     if(accessNotice)accessNotice.hidden=signedIn;
