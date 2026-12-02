@@ -2287,3 +2287,33 @@ html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account:
 html body>.site-toolbar>.language-switcher .language-flag{
   width:22px!important;height:12px!important;max-width:22px!important;max-height:12px!important;
 }
+
+
+/* About Archiwum shortcut: compact emblem button beside the language flags. */
+html body>.site-toolbar>.about-toolbar-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 27px!important;
+  align-items:center!important;justify-content:center!important;width:27px!important;
+  min-width:27px!important;max-width:27px!important;height:27px!important;
+  min-height:27px!important;margin:0 0 0 2px!important;padding:2px!important;
+  overflow:hidden!important;border:1px solid #b5a98b!important;border-radius:1px!important;
+  background:#f4f3e2!important;text-decoration:none!important;box-shadow:none!important;
+}
+html body>.site-toolbar>.about-toolbar-button img{
+  display:block!important;width:21px!important;height:21px!important;max-width:21px!important;
+  max-height:21px!important;object-fit:contain!important;border-radius:50%!important;
+}
+html body>.site-toolbar>.about-toolbar-button:hover{
+  background:#e2e6c9!important;border-color:#81886c!important;
+}
+html body>.site-toolbar>.about-toolbar-button:focus-visible{
+  outline:2px solid #762033!important;outline-offset:2px!important;
+}
+@media(max-width:760px){
+  html body>.site-toolbar>.about-toolbar-button{
+    flex-basis:26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;
+    height:26px!important;min-height:26px!important;
+  }
+  html body>.site-toolbar>.about-toolbar-button img{
+    width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;
+  }
+}
