@@ -6,6 +6,18 @@
   // Always relocate the one shared navigation element into the toolbar first.
   // Do not abort the entire site UI when a page omits the legacy sign-in button.
   toolbar.appendChild(nav);
+  // Public About shortcut sits immediately after the language flags.
+  let aboutLink=toolbar.querySelector("[data-about-toolbar-link]");
+  if(!aboutLink){
+    aboutLink=document.createElement("a");
+    aboutLink.href="about.html";
+    aboutLink.className="about-toolbar-button";
+    aboutLink.dataset.aboutToolbarLink="";
+    aboutLink.title="About Archiwum";
+    aboutLink.setAttribute("aria-label","About Archiwum Tylków");
+    aboutLink.innerHTML='<img src="emblem-logo.png?v=20261202-about-toolbar-1" alt="" aria-hidden="true">';
+  }
+  toolbar.insertBefore(aboutLink,nav);
 
   // The legacy standalone sign-in control is intentionally removed.
   // Account is the single profile/sign-in destination in the toolbar.
@@ -177,7 +189,7 @@
     adminLink.hidden=true;
     adminLink.title="Admin";
     adminLink.setAttribute("aria-label","Admin");
-    adminLink.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 9.6-2M5 10h14v11H5zM12 14v3"/></svg>';
+    adminLink.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 9.8-1.4M5 10h14v11H5zM12 14v3"/></svg>';
   }
   nav.insertBefore(adminLink,accountLink);
   nav.appendChild(accountLink);
