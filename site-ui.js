@@ -246,7 +246,9 @@
     modal.hidden = false;
   }
 
+  let ownerUiRevision=0;
   async function updateOwnerUI(session) {
+    const revision=++ownerUiRevision;
     const user=session?.user||null;
     const signedIn=!!user;
     // The person/account button becomes the signed-in user's public profile shortcut.
@@ -267,8 +269,14 @@
     }
     let admin=!!user&&user.id===ownerId;
     if(user&&!admin&&client){
-      try{const {data,error}=await client.rpc("is_site_admin");if(!error)admin=!!data;}catch(_){}
+      try{
+        const {data,error}=await client.rpc("is_site_admin");
+        if(error)console.warn("Archiwum Tylków: administrator check failed.",error);
+        else admin=data===true;
+      }catch(error){console.warn("Archiwum Tylków: administrator check failed.",error);}
     }
+    // Ignore an older asynchronous permission result after a newer auth event.
+    if(revision!==ownerUiRevision)return;
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
 
@@ -295,9 +303,18 @@
     auth: { persistSession: true, autoRefreshToken: true }
   }));
   loadHeaderBanner();
-  client.auth.getSession().then(({ data: { session } }) => updateOwnerUI(session)).catch(() => updateOwnerUI(null));
+  // Subscribe first. Supabase emits INITIAL_SESSION; the getSession fallback
+  // must not overwrite a newer auth event with an older session snapshot.
+  let authEventReceived=false;
   client.auth.onAuthStateChange((_event, session) => {
+    authEventReceived=true;
     updateOwnerUI(session);
     document.dispatchEvent(new CustomEvent("tylka:auth-changed"));
+  });
+  client.auth.getSession().then(({ data: { session } }) => {
+    if(!authEventReceived)updateOwnerUI(session);
+  }).catch(error => {
+    console.warn("Archiwum Tylków: could not restore the signed-in session.",error);
+    if(!authEventReceived)updateOwnerUI(null);
   });
 })();
