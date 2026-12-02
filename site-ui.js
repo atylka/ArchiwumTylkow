@@ -276,7 +276,7 @@
     modal.hidden = false;
   }
 
-  async function updateOwnerUI(session) {
+  async async function updateOwnerUI(session) {
     const user=session?.user||null;
     const signedIn=!!user;
     // The person/account button becomes the signed-in user's public profile shortcut.
