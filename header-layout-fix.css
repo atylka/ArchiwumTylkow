@@ -2070,3 +2070,9 @@ html body .site-toolbar>.primary-nav>a.account-icon-button>svg{
   display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
   margin:0!important;padding:0!important;fill:#3b251b!important;
 }
+
+
+/* Ensure the sole Account control visibly renders its person icon/avatar. */
+html body .site-toolbar>.primary-nav>a.account-icon-button>svg{display:block!important;visibility:visible!important;opacity:1!important;width:19px!important;height:19px!important;fill:#302018!important;stroke:none!important;}
+html body .site-toolbar>.primary-nav>a.account-icon-button>svg path{fill:#302018!important;stroke:none!important;}
+html body .site-toolbar>.primary-nav>a.account-icon-button{border-radius:50%!important;background:#f8f1e2!important;}
