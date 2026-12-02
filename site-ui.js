@@ -167,45 +167,16 @@
   const main = isUploadPage ? document.querySelector("#main-content") : null;
   if (main) main.hidden = true;
 
-  const addLink = document.createElement("a");
-  addLink.href = "add-record.html";
-  addLink.className = "header-add-record-button";
-  addLink.dataset.addRecordLink = "";
-  addLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
-  addLink.setAttribute("aria-label", "Add Record");
-  addLink.title = "Add Record";
-  addLink.hidden = true;
-  nav.insertBefore(addLink, original);
-
-  const manageLink = document.createElement("a");
-  manageLink.href = "archive.html";
-  manageLink.className = "header-add-record-button";
-  manageLink.dataset.manageRecordsLink = "";
-  manageLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v13H4zM4 4h16v3H4zM8 11h8M8 15h8"/></svg>';
-  manageLink.setAttribute("aria-label", "Manage Records");
-  manageLink.title = "Manage Records";
-  manageLink.hidden = true;
-  nav.insertBefore(manageLink, original);
-
-  const directoryLink = document.createElement("a");
-  directoryLink.href = "user-directory.html";
-  directoryLink.className = "header-add-record-button";
-  directoryLink.dataset.userDirectoryLink = "";
-  directoryLink.innerHTML = '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 20v-1.5c0-2-1.8-3.5-4-3.5H6c-2.2 0-4 1.5-4 3.5V20M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 8v6M15 11h6"/></svg>';
-  directoryLink.setAttribute("aria-label", "User Directory");
-  directoryLink.title = "User Directory";
-  directoryLink.hidden = false;
-  nav.insertBefore(directoryLink, original);
-
-  const accountLink = document.createElement("a");
-  accountLink.href = "account.html";
-  accountLink.className = "account-icon-button";
-  accountLink.dataset.accountLink = "";
-  accountLink.setAttribute("aria-label", "Account");
-  accountLink.title = "Account";
-  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
-  nav.insertBefore(accountLink, original);
-  original.remove();
+  const addLink = nav.querySelector("[data-add-record-link]");
+  const manageLink = nav.querySelector("[data-manage-records-link]");
+  const directoryLink = nav.querySelector("[data-user-directory-link]");
+  const accountLink = nav.querySelector("[data-account-link]");
+  if (!addLink || !manageLink || !directoryLink || !accountLink) {
+    console.error("Archiwum Tylków: required toolbar controls are missing from page markup.");
+    return;
+  }
+  // The sign-in button remains the authentication trigger; Account is always visible.
+  original.hidden = true;
   const closeMenu = () => {};
   let client = null;
   let ownerModal = null;
