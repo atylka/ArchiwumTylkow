@@ -1,12 +1,22 @@
-const VERSION='tylka-app-20261202-dec1-toolbar-restore-1';
+const VERSION='tylka-app-20261202-resilient-shell-1';
 const SHELL=['./','./index.html','./admin.html','./admin.js?v=20261202-admin-studio-1','./site-editor.js?v=20261202-visual-editor-1','./account.html','./account.js?v=20261201-site-roles-2','./tylka-header-logo.png','./archive.html','./about.html','./add-record.html','./location-registry.html','./styles.css?v=20261202-admin-studio-1','./header-layout-fix.css?v=20261202-dec1-toolbar-restore-1','./supabase-config.js','./script.js?v=20261102-main-only-transition-1','./site-accessibility.js?v=20261102-a11y2','./site-ui.js?v=20261202-account-single-control-2','./user-directory.html','./user-directory.js?v=20261201-user-directory-1','./thumbnail-tools.js?v=20261116-site-audit-cache-1','./coverage-map.js?v=20261130-null-panel-fix-1','./archive.js?v=20261201-site-roles-3','./location-registry.js?v=20261116-site-audit-cache-1','./pwa-register.js?v=20261130-no-install-button-1','./icon.svg','./brand-seal.svg','./manifest.webmanifest','./area-records.html','./search.html','./parish-directory.html','./parish-directory.js?v=20261130-parish-geneteka-3','./search.js?v=20261201-geneteka-search-1','./area-records.js?v=20261130-owner-account-9'];
 const EXTERNAL_SHELL=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(VERSION);
-  await cache.addAll(SHELL.map(path=>new URL(path,self.registration.scope).href));
+  // Cache shell resources independently: one missing or temporarily unavailable
+  // file must not prevent the updated service worker from installing.
+  const shellResults=await Promise.allSettled(SHELL.map(async path=>{
+   const url=new URL(path,self.registration.scope).href;
+   const response=await fetch(url,{cache:'reload'});
+   if(!response.ok)throw new Error('HTTP '+response.status+' for '+url);
+   await cache.put(url,response);
+  }));
+  shellResults.forEach((result,index)=>{
+   if(result.status==='rejected')console.warn('Archiwum offline cache skipped:',SHELL[index],result.reason);
+  });
   await Promise.allSettled(EXTERNAL_SHELL.map(async url=>{
-   const response=await fetch(url,{mode:'cors'});
+   const response=await fetch(url,{mode:'cors',cache:'reload'});
    if(response.ok)await cache.put(url,response);
   }));
   await self.skipWaiting();
