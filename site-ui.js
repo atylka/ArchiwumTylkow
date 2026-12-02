@@ -17,7 +17,9 @@
     aboutLink.setAttribute("aria-label","About Archiwum Tylków");
     aboutLink.innerHTML='<img src="emblem-logo.png?v=20261202-about-toolbar-1" alt="" aria-hidden="true">';
   }
-  toolbar.insertBefore(aboutLink,nav);
+  const languageSwitcher=toolbar.querySelector('.language-switcher');
+  if(languageSwitcher) languageSwitcher.appendChild(aboutLink);
+  else toolbar.insertBefore(aboutLink,nav);
 
   // The legacy standalone sign-in control is intentionally removed.
   // Account is the single profile/sign-in destination in the toolbar.
