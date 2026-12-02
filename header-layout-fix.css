@@ -2209,3 +2209,35 @@ html body>header.site-header>.header-banner-edit svg{
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
+
+
+/* Toolbar account + administrator controls */
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 27px!important;
+  align-items:center!important;justify-content:center!important;width:27px!important;
+  min-width:27px!important;max-width:27px!important;height:27px!important;
+  min-height:27px!important;margin:0!important;padding:4px!important;overflow:hidden!important;
+  border:1px solid #b5b99e!important;border-radius:1px!important;
+  background:#f4f3e2!important;color:#683a32!important;text-decoration:none!important;
+}
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button .nav-icon{
+  display:block!important;width:18px!important;height:18px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button:hover{
+  background:#e2e6c9!important;border-color:#81886c!important;
+}
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button[hidden]{
+  display:none!important;visibility:hidden!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button{
+  flex:0 0 27px!important;width:27px!important;min-width:27px!important;
+  max-width:27px!important;height:27px!important;min-height:27px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;overflow:hidden!important;
+}
+html body>.site-toolbar>.primary-nav>a.account-icon-button>img.account-profile-avatar{
+  display:block!important;width:27px!important;height:27px!important;
+  max-width:27px!important;max-height:27px!important;object-fit:cover!important;
+  border:1px solid #8f7659!important;border-radius:50%!important;
+}
