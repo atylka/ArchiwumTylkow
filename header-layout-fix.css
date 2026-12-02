@@ -1888,3 +1888,15 @@ html body.coverage-home .site-toolbar .language-switcher .about-toolbar-button i
     width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;
   }
 }
+
+
+/* 2026-12-02: crop the wide emblem artwork to its seal so it fills the About toolbar button. */
+html body .site-toolbar .language-switcher .about-toolbar-button img{
+  display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;
+  object-fit:cover!important;object-position:left center!important;
+}
+@media(max-width:760px){
+  html body .site-toolbar .language-switcher .about-toolbar-button img{
+    width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;
+  }
+}
