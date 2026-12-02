@@ -2002,3 +2002,18 @@ html body>.site-toolbar>.primary-nav button:hover{background:#e2e6c9!important;b
     max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;
   }
 }
+
+
+/* Final emblem fit: fill the small About control with the seal portion of the artwork. */
+html body>.site-toolbar>.language-switcher .about-toolbar-button{overflow:hidden!important;}
+html body>.site-toolbar>.language-switcher .about-toolbar-button img{
+  width:38px!important;height:30px!important;min-width:38px!important;max-width:none!important;
+  min-height:30px!important;max-height:30px!important;flex:0 0 38px!important;
+  object-fit:cover!important;object-position:left center!important;transform:scale(1.04)!important;
+}
+@media(max-width:760px){
+ html body>.site-toolbar>.language-switcher .about-toolbar-button img{
+  width:32px!important;height:26px!important;min-width:32px!important;max-width:none!important;
+  min-height:26px!important;max-height:26px!important;flex-basis:32px!important;
+ }
+}
