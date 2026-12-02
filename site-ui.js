@@ -96,34 +96,38 @@
         }
         if(!verifiedAdmin)throw new Error("Your current account is not recognized as a site administrator.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
-        // Use Supabase Storage's supported SDK upload path so it builds the
-        // multipart request and headers expected by the Storage API.
-        const uploadResult=await client.storage.from("banner-images").upload(path,f,{
-          upsert:false,
-          contentType:f.type,
-          cacheControl:"3600"
+        // Send the image as its original binary body to Supabase Storage.
+        // This avoids SDK upload wrappers and preserves the exact server response
+        // when Storage rejects a request, which makes 400 errors diagnosable.
+        const storageBase=String(config.url).replace(/\\/+$/,"");
+        const storageUrl=storageBase+"/storage/v1/object/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
+        const uploadResponse=await fetch(storageUrl,{
+          method:"POST",
+          headers:{
+            apikey:config.anonKey,
+            Authorization:"Bearer "+sessionResult.data.session.access_token,
+            "Content-Type":f.type,
+            "Cache-Control":"max-age=3600",
+            "x-upsert":"false"
+          },
+          body:f
         });
-        if(uploadResult.error){
-          const storageError=uploadResult.error;
-          const details=[
-            storageError.message,
-            storageError.error,
-            storageError.statusCode,
-            storageError.status
-          ].filter(Boolean).join(" · ");
-          console.error("Banner Storage SDK upload failed",{
-            message:storageError.message||"",
-            error:storageError.error||"",
-            statusCode:storageError.statusCode||"",
-            status:storageError.status||"",
-            name:storageError.name||"",
+        if(!uploadResponse.ok){
+          const responseText=await uploadResponse.text();
+          let responseData=null;
+          try{responseData=responseText?JSON.parse(responseText):null;}catch(_){}
+          const serverMessage=responseData?.message||responseData?.error_description||responseData?.error||responseText||uploadResponse.statusText||"Unknown Storage error";
+          console.error("Banner Storage upload rejected",{
+            status:uploadResponse.status,
+            statusText:uploadResponse.statusText,
+            response:responseData||responseText,
             objectPath:path,
             fileType:f.type,
             fileSize:f.size
           });
-          throw new Error("Banner image upload failed: "+(details||"Supabase Storage rejected the upload. Check the browser console for details."));
+          throw new Error("Banner image upload failed: "+serverMessage+" (HTTP "+uploadResponse.status+")");
         }
-        values.banner_image_url=client.storage.from("banner-images").getPublicUrl(path).data.publicUrl;
+        values.banner_image_url=storageBase+"/storage/v1/object/public/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
       if(result.error)throw new Error("Banner settings could not be saved: "+[result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));
