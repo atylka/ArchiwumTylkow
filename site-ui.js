@@ -1,9 +1,23 @@
 (() => {
   const nav = document.querySelector(".primary-nav");
-  const original = nav?.querySelector("[data-owner-sign-in]");
-  if (!nav || !original) return;
   const toolbar = document.querySelector(".site-toolbar");
-  if (toolbar) toolbar.appendChild(nav);
+  if (!nav || !toolbar) return;
+
+  // Always relocate the one shared navigation element into the toolbar first.
+  // Do not abort the entire site UI when a page omits the legacy sign-in button.
+  toolbar.appendChild(nav);
+
+  let original = nav.querySelector("[data-owner-sign-in]");
+  if (!original) {
+    original = document.createElement("button");
+    original.type = "button";
+    original.className = "owner-sign-in-button";
+    original.dataset.ownerSignIn = "";
+    original.setAttribute("aria-label", "Owner sign in");
+    original.title = "Owner sign in";
+    original.textContent = "Owner Sign In";
+    nav.appendChild(original);
+  }
 
   const ownerId = "7a8cd586-c68f-4078-b61d-a87f3842b07e";
   const header = document.querySelector(".site-header");
