@@ -7,8 +7,8 @@ function parishName(record){const match=String(record.description||"").match(/^P
 function isPolishRecord(record){
  const location=String(record.location||"");
  const description=String(record.description||"");
- const polishPlace=/(?:\\bpoland\\b|\\bpolska\\b|rzeczpospolita|ma[lł]opolsk|krak[oó]w|nowy s[aą]cz|tarn[oó]w|bochnia|brzesko|chrzan[oó]w|d[aą]browa tarnowska|gorlice|limanowa|miech[oó]w|my[sś]lenice|nowy targ|olkusz|o[sś]wi[eę]cim|proszowice|sucha beskidzka|wadowice|wieliczka|tatrza[nń]ski)/i.test(location);
- const polishRegister=/^Page (?:number|entry):\\s*[^\\r\\n]+$/im.test(description);
+ const polishPlace=/(?:\bpoland\b|\bpolska\b|rzeczpospolita|ma[lł]opolsk|krak[oó]w|nowy s[aą]cz|tarn[oó]w|bochnia|brzesko|chrzan[oó]w|d[aą]browa tarnowska|gorlice|limanowa|miech[oó]w|my[sś]lenice|nowy targ|olkusz|o[sś]wi[eę]cim|proszowice|sucha beskidzka|wadowice|wieliczka|tatrza[nń]ski)/i.test(location);
+ const polishRegister=/^Page (?:number|entry):\s*[^\r\n]+$/im.test(description);
  return polishPlace||polishRegister;
 }
 function renderDirectory(records){
