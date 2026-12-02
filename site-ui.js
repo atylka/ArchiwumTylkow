@@ -167,7 +167,19 @@
     console.error("Archiwum Tylków: required toolbar controls are missing from page markup.");
     return;
   }
-  // Account is always the final toolbar control; no separate sign-in square.
+  // Admin sits immediately before the circular profile/account control.
+  let adminLink=nav.querySelector("[data-admin-toolbar-link]");
+  if(!adminLink){
+    adminLink=document.createElement("a");
+    adminLink.href="admin.html";
+    adminLink.className="admin-toolbar-button";
+    adminLink.dataset.adminToolbarLink="";
+    adminLink.hidden=true;
+    adminLink.title="Admin";
+    adminLink.setAttribute("aria-label","Admin");
+    adminLink.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 9.6-2M5 10h14v11H5zM12 14v3"/></svg>';
+  }
+  nav.insertBefore(adminLink,accountLink);
   nav.appendChild(accountLink);
   const closeMenu = () => {};
   let client = null;
@@ -257,10 +269,26 @@
       accountLink.title="Your profile";
       accountLink.setAttribute("aria-label","Your profile");
       const metadata=user.user_metadata||{};
-      const avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
-      accountLink.innerHTML=avatar
-        ? '<img class="account-profile-avatar" alt="" src="'+String(avatar).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+      let avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
+      // The profile editor stores its image in user_profiles.avatar_data,
+      // not necessarily in Supabase Auth metadata.
+      if(client){
+        try{
+          const {data:profile,error}=await client.from("user_profiles").select("avatar_data").eq("id",user.id).maybeSingle();
+          if(revision!==ownerUiRevision)return;
+          if(!error&&profile?.avatar_data)avatar=profile.avatar_data;
+        }catch(error){console.warn("Archiwum Tylków: profile photo could not be loaded.",error);}
+      }
+      if(revision!==ownerUiRevision)return;
+      if(avatar){
+        const img=document.createElement("img");
+        img.className="account-profile-avatar";
+        img.alt="";
+        img.src=avatar;
+        accountLink.replaceChildren(img);
+      }else{
+        accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16 12 14 12 14Z"/></svg>';
+      }
     }else{
       accountLink.href="account.html";
       accountLink.title="Account";
@@ -279,6 +307,7 @@
     if(revision!==ownerUiRevision)return;
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
+    adminLink.hidden=!admin;
 
     if(bannerEditButton)bannerEditButton.hidden=!admin;
     if(main)main.hidden=!signedIn;
