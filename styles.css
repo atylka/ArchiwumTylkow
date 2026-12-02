@@ -10859,3 +10859,17 @@ body.coverage-home #coverage-map-canvas .coverage-vector-map{
   body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important}
   body.coverage-home #coverage-map-canvas .coverage-vector-map{width:100%!important;max-width:100%!important;margin:0 auto!important}
 }
+
+
+/* Compact administrator landing page */
+.admin-dashboard{max-width:1080px;margin:0 auto;min-height:65vh;padding-top:38px;padding-bottom:48px}
+.admin-dashboard-heading{margin-bottom:22px}
+.admin-dashboard-heading h1{font-size:clamp(2.2rem,4vw,3.4rem)}
+.admin-access-status{margin:12px 0;padding:8px 11px;border-left:3px solid #788568;background:rgba(230,234,215,.55);font-size:13px}
+.admin-tool-list{display:grid;gap:10px;margin-top:18px}
+.admin-tool-card{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 18px;border:1px solid var(--line);background:var(--paper-light)}
+.admin-tool-card h2{margin:0 0 4px;font-size:1.45rem}
+.admin-tool-card p{margin:0;color:var(--muted);font-size:.88rem}
+.admin-tool-card .button{min-height:36px;padding:7px 12px;white-space:nowrap;font-size:13px}
+.admin-security-note{margin-top:20px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.admin-tool-card{align-items:flex-start;flex-direction:column;gap:12px}.admin-tool-card .button{align-self:flex-start}}
