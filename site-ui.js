@@ -197,12 +197,16 @@
   adminLink.hidden = true;
   nav.insertBefore(adminLink, original);
 
-  const accountLink = document.createElement("a");
+  // Keep Account in the HTML as a permanent fallback; enhance it here after scripts load.
+  const accountLink = nav.querySelector("[data-account-link]") || document.createElement("a");
   accountLink.href = "account.html";
   accountLink.className = "account-icon-button";
+  accountLink.dataset.accountLink = "";
   accountLink.setAttribute("aria-label", "Account");
   accountLink.title = "Account";
-  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.4-3.7 3.3-5.8 7.2-5.8s6.8 2.1 7.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  if (!accountLink.isConnected) nav.insertBefore(accountLink, original);
+  original.remove();
   const directoryLink = document.createElement("a");
   directoryLink.href = "user-directory.html";
   directoryLink.className = "header-add-record-button";
