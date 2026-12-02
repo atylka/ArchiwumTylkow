@@ -26,7 +26,7 @@
   const ownerId = "7a8cd586-c68f-4078-b61d-a87f3842b07e";
   const header = document.querySelector(".site-header");
   let bannerEditButton=null;
-  if(header){bannerEditButton=document.createElement("button");bannerEditButton.type="button";bannerEditButton.className="header-banner-edit";bannerEditButton.hidden=true;bannerEditButton.setAttribute("aria-label","Edit banner artwork");bannerEditButton.title="Edit banner artwork";bannerEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m14.9 6.6 2.9 2.9"/></svg>';bannerEditButton.addEventListener("click",openBannerEditor);header.append(bannerEditButton);}
+  if(header){bannerEditButton=header.querySelector(".header-banner-edit");if(!bannerEditButton){bannerEditButton=document.createElement("button");bannerEditButton.type="button";bannerEditButton.className="header-banner-edit";bannerEditButton.hidden=true;bannerEditButton.setAttribute("aria-label","Edit banner artwork");bannerEditButton.title="Edit banner artwork";bannerEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m14.9 6.6 2.9 2.9"/></svg>';header.append(bannerEditButton);}bannerEditButton.addEventListener("click",openBannerEditor);}
   document.addEventListener("tylka:open-banner-editor",openBannerEditor);
 
   function applyHeaderBanner(url) {
