@@ -2022,3 +2022,30 @@ html body>.site-toolbar>.language-switcher .about-toolbar-button img{
 /* Keep dynamically permission-gated toolbar links hidden even when button styles set display:flex. */
 html body>.site-toolbar>.primary-nav [hidden]{display:none!important;visibility:hidden!important;}
 html body>.site-toolbar>.primary-nav .admin-toolbar-button{border-color:#8f7659!important;background:#e9e0cc!important;color:#5b342d!important;}
+
+
+/* Account/profile is always the final, circular toolbar control. */
+.site-header .primary-nav>a.account-icon-button{
+  order:999!important;
+  flex:0 0 40px!important;
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;
+  border-radius:50%!important;overflow:hidden!important;
+  border:1px solid #aeb69a!important;background:#fffdf7!important;
+  text-indent:0!important;font-size:0!important;line-height:0!important;
+}
+.site-header .primary-nav>a.account-icon-button>img.account-profile-avatar{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;
+  border:0!important;border-radius:50%!important;margin:0!important;padding:0!important;
+}
+.site-header .primary-nav>a.account-icon-button>svg{
+  display:block!important;width:20px!important;height:20px!important;
+  flex:0 0 20px!important;margin:0!important;
+}
+@media(max-width:760px){
+  .site-header .primary-nav>a.account-icon-button{
+    flex-basis:36px!important;width:36px!important;min-width:36px!important;
+    max-width:36px!important;height:36px!important;min-height:36px!important;
+  }
+}
