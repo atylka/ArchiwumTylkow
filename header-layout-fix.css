@@ -2285,7 +2285,12 @@ html body>.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account:
 
 /* Slightly enlarge the USA and Poland flag images in the toolbar. */
 html body>.site-toolbar>.language-switcher .language-flag{
-  width:22px!important;height:12px!important;max-width:22px!important;max-height:12px!important;
+  width:28px!important;height:16px!important;max-width:28px!important;max-height:16px!important;
+}
+@media(max-width:760px){
+  html body>.site-toolbar>.language-switcher .language-flag{
+    width:27px!important;height:15px!important;max-width:27px!important;max-height:15px!important;
+  }
 }
 
 
