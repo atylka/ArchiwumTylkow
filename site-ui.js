@@ -96,7 +96,35 @@
         }
         if(!verifiedAdmin)throw new Error("Your current account is not recognized as a site administrator.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
-        const up=await client.storage.from("banner-images").upload(path,f,{upsert:false,contentType:f.type,cacheControl:"3600"});
+        // Upload the File directly as binary data (not multipart/form-data).
+        const storageBase=config.url.replace(/\/+$/,"");
+        const storageUrl=storageBase+"/storage/v1/object/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
+        const uploadResponse=await fetch(storageUrl,{
+          method:"POST",
+          headers:{
+            apikey:config.anonKey,
+            Authorization:"Bearer "+sessionResult.data.session.access_token,
+            "Content-Type":f.type,
+            "Cache-Control":"max-age=3600",
+            "x-upsert":"false"
+          },
+          body:f
+        });
+        const responseText=await uploadResponse.text();
+        let responseData=null;
+        try{responseData=responseText?JSON.parse(responseText):null;}catch(_){}
+        if(!uploadResponse.ok){
+          const serverMessage=responseData?.message||responseData?.error_description||responseData?.error||responseText||uploadResponse.statusText||"Unknown Storage error";
+          console.error("Banner Storage upload rejected",{
+            status:uploadResponse.status,
+            statusText:uploadResponse.statusText,
+            response:responseData||responseText,
+            contentType:f.type,
+            fileSize:f.size,
+            objectPath:path
+          });
+          throw new Error("Banner image upload failed: "+serverMessage+" (HTTP "+uploadResponse.status+")");
+        }
         if(up.error){
           const storageError=up.error;
           let responseBody="";
