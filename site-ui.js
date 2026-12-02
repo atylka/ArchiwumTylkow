@@ -177,6 +177,8 @@
   }
   // The sign-in button remains the authentication trigger; Account is always visible.
   original.hidden = true;
+  // Keep the account/profile control as the final visible toolbar item.
+  nav.appendChild(accountLink);
   const closeMenu = () => {};
   let client = null;
   let ownerModal = null;
