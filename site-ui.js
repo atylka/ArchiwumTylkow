@@ -287,7 +287,7 @@
         img.src=avatar;
         accountLink.replaceChildren(img);
       }else{
-        accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16 12 14 12 14Z"/></svg>';
+        accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
       }
     }else{
       accountLink.href="account.html";
