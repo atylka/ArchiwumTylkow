@@ -2017,3 +2017,8 @@ html body>.site-toolbar>.language-switcher .about-toolbar-button img{
   min-height:26px!important;max-height:26px!important;flex-basis:32px!important;
  }
 }
+
+
+/* Keep dynamically permission-gated toolbar links hidden even when button styles set display:flex. */
+html body>.site-toolbar>.primary-nav [hidden]{display:none!important;visibility:hidden!important;}
+html body>.site-toolbar>.primary-nav .admin-toolbar-button{border-color:#8f7659!important;background:#e9e0cc!important;color:#5b342d!important;}
