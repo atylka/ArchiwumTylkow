@@ -2049,3 +2049,24 @@ html body>.site-toolbar>.primary-nav .admin-toolbar-button{border-color:#8f7659!
     max-width:36px!important;height:36px!important;min-height:36px!important;
   }
 }
+
+
+/* Final toolbar correction: hide the legacy sign-in placeholder and keep one round profile button at the extreme right. */
+html body .site-toolbar>.primary-nav>[data-owner-sign-in][hidden]{display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;max-width:0!important;padding:0!important;margin:0!important;border:0!important;}
+html body .site-toolbar>.primary-nav>a.account-icon-button{
+  order:9999!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  box-sizing:border-box!important;padding:0!important;margin:0!important;
+  border:1px solid #a88e70!important;border-radius:50%!important;overflow:hidden!important;
+  background:#f8f1e2!important;text-indent:0!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button>img.account-profile-avatar{
+  display:block!important;flex:0 0 100%!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;border:0!important;
+  border-radius:50%!important;margin:0!important;padding:0!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button>svg{
+  display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+  margin:0!important;padding:0!important;fill:#3b251b!important;
+}
