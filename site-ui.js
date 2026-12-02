@@ -263,16 +263,17 @@
     const revision=++ownerUiRevision;
     const user=session?.user||null;
     const signedIn=!!user;
-    // The person/account button becomes the signed-in user's public profile shortcut.
     if(signedIn){
       accountLink.href="profile.html?id="+encodeURIComponent(user.id);
       accountLink.title="Your profile";
-      accountLink.setAttribute("aria-label","Your profile");
       const metadata=user.user_metadata||{};
+      const username=String(metadata.username||metadata.display_name||user.email?.split("@")[0]||"Member").trim()||"Member";
+      accountLink.setAttribute("aria-label","Your profile: "+username);
+
+      // The account editor saves avatar_data to Supabase Auth metadata.
+      // Prefer that current value; consult user_profiles only when it is absent.
       let avatar=metadata.avatar_data||metadata.avatar_url||metadata.picture||"";
-      // The profile editor stores its image in user_profiles.avatar_data,
-      // not necessarily in Supabase Auth metadata.
-      if(client){
+      if(!avatar&&client){
         try{
           const {data:profile,error}=await client.from("user_profiles").select("avatar_data").eq("id",user.id).maybeSingle();
           if(revision!==ownerUiRevision)return;
@@ -280,19 +281,31 @@
         }catch(error){console.warn("Archiwum Tylków: profile photo could not be loaded.",error);}
       }
       if(revision!==ownerUiRevision)return;
+      const contents=[];
       if(avatar){
         const img=document.createElement("img");
         img.className="account-profile-avatar";
         img.alt="";
         img.src=avatar;
-        accountLink.replaceChildren(img);
+        img.onerror=()=>{img.remove();if(!accountLink.querySelector(".account-avatar-fallback")){const fallback=document.createElement("span");fallback.className="account-avatar-fallback";fallback.textContent=username.slice(0,1).toUpperCase();accountLink.prepend(fallback);}};
+        contents.push(img);
       }else{
-        accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
+        const fallback=document.createElement("span");
+        fallback.className="account-avatar-fallback";
+        fallback.textContent=username.slice(0,1).toUpperCase();
+        contents.push(fallback);
       }
+      const name=document.createElement("span");
+      name.className="account-username";
+      name.textContent=username;
+      contents.push(name);
+      accountLink.replaceChildren(...contents);
+      accountLink.classList.add("is-signed-in-account");
     }else{
       accountLink.href="account.html";
       accountLink.title="Account";
       accountLink.setAttribute("aria-label","Account");
+      accountLink.classList.remove("is-signed-in-account");
       accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
     }
     let admin=!!user&&user.id===ownerId;
@@ -314,12 +327,10 @@
         }catch(fallbackError){console.warn("Archiwum Tylków: administrator list fallback failed.",fallbackError);}
       }
     }
-    // Ignore an older asynchronous permission result after a newer auth event.
     if(revision!==ownerUiRevision)return;
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
     adminLink.hidden=!admin;
-
     if(bannerEditButton)bannerEditButton.hidden=!admin;
     if(main)main.hidden=!signedIn;
     if(accessNotice)accessNotice.hidden=signedIn;
