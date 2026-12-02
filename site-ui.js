@@ -259,7 +259,7 @@
   }
 
   let ownerUiRevision=0;
-  async function updateOwnerUI(session) {
+  async async function updateOwnerUI(session) {
     const revision=++ownerUiRevision;
     const user=session?.user||null;
     const signedIn=!!user;
