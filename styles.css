@@ -11248,3 +11248,39 @@ body.coverage-home .coverage-stats-scroll{max-height:none!important;overflow:vis
   body.coverage-home #coverage-map-canvas .coverage-vector-map{width:100%!important}
   body.coverage-home .coverage-stats-scroll{max-height:300px!important;overflow:auto!important}
 }
+
+
+/* Country buttons above the map; area heading and counts lead the right column. */
+body.coverage-home .coverage-heading{
+ display:grid!important;grid-template-columns:minmax(0,2.5fr) minmax(215px,.95fr)!important;
+ gap:5px!important;margin:0 0 3px!important;padding:0!important;
+}
+body.coverage-home .coverage-selectors{
+ grid-column:1!important;display:flex!important;align-items:center!important;
+ justify-content:flex-start!important;gap:4px!important;margin:0!important;padding:0!important;
+}
+body.coverage-home .coverage-selectors label{display:none!important}
+body.coverage-home .coverage-country-button{
+ min-height:23px!important;height:23px!important;padding:2px 9px!important;
+ border:1px solid #a99576!important;border-radius:2px!important;
+ background:#e8ddc8!important;color:#513b2d!important;
+ font: .68rem Georgia,serif!important;line-height:1!important;cursor:pointer!important;
+}
+body.coverage-home .coverage-country-button.is-active{
+ background:#74513b!important;color:#fff8e9!important;border-color:#62432f!important;
+}
+body.coverage-home #coverage-country{
+ position:absolute!important;width:1px!important;height:1px!important;
+ opacity:0!important;pointer-events:none!important;
+}
+body.coverage-home .coverage-map-frame{margin-top:0!important;align-items:start!important}
+body.coverage-home .coverage-stats{margin-top:-29px!important;padding-top:0!important}
+body.coverage-home .coverage-stats h2{
+ margin:0 0 5px!important;padding:3px 2px 5px!important;
+ font:600 .86rem/1.2 Georgia,serif!important;
+ border-bottom:1px solid #c9b99e!important;
+}
+@media(max-width:760px){
+ body.coverage-home .coverage-heading{grid-template-columns:minmax(0,1fr)!important}
+ body.coverage-home .coverage-stats{margin-top:0!important}
+}
