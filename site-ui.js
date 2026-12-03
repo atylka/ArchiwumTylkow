@@ -79,7 +79,9 @@
     bannerEditor.querySelector("#banner-reset").addEventListener("click",restoreDefaultBanner);
     return bannerEditor;
   }
-  function openBannerEditor(){
+  async function openBannerEditor(){
+    const sessionResult=await client.auth.getSession();
+    if(sessionResult.error||sessionResult.data.session?.user?.id!==ownerId)return;
     const e=ensureBannerEditor(),keys={x:"banner_art_x",y:"banner_art_y",size:"banner_art_size",fade:"banner_art_fade"};
     Object.keys(keys).forEach(k=>e.querySelector("#banner-"+k).value=bannerSettings[keys[k]]);
     e.querySelector("#banner-file").value="";e.querySelector("#banner-message").textContent="";e.hidden=false;refreshBannerPreview();
@@ -88,6 +90,8 @@
     const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),btn=e.querySelector("#banner-save");
     btn.disabled=true;msg.textContent="Saving…";
     try{
+      const sessionCheck=await client.auth.getSession();
+      if(sessionCheck.error||sessionCheck.data.session?.user?.id!==ownerId)throw new Error("Only the site owner can edit the website banner.");
       const clamp=(value,min,max)=>Math.max(min,Math.min(max,Math.round(Number(value)||min)));
       const values={
         id:"home",
@@ -109,13 +113,7 @@
         if(sessionResult.error)throw new Error("Could not verify sign-in: "+sessionResult.error.message);
         if(!sessionResult.data.session)throw new Error("Please sign in again before uploading the banner.");
         const signedInUser=sessionResult.data.session.user;
-        let verifiedAdmin=signedInUser.id===ownerId;
-        if(!verifiedAdmin){
-          const adminResult=await client.from("site_admins").select("user_id").eq("user_id",signedInUser.id).maybeSingle();
-          if(adminResult.error)throw new Error("Could not verify site administrator access from the admin list: "+adminResult.error.message+" (code: "+(adminResult.error.code||"unknown")+")");
-          verifiedAdmin=!!adminResult.data;
-        }
-        if(!verifiedAdmin)throw new Error("Your current account is not recognized as a site administrator.");
+        if(signedInUser.id!==ownerId)throw new Error("Only the site owner can upload or change the website banner.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
         // Send the image as its original binary body to Supabase Storage.
         // This avoids SDK upload wrappers and preserves the exact server response
@@ -161,7 +159,7 @@
   }
   async function restoreDefaultBanner(){
     const e=ensureBannerEditor(),msg=e.querySelector("#banner-message"),values={banner_image_url:"",banner_art_x:50,banner_art_y:50,banner_art_size:100,banner_art_fade:48,updated_by:ownerId,updated_at:new Date().toISOString()};
-    try{const result=await client.from("site_settings").upsert({id:"home",...values},{onConflict:"id"});if(result.error)throw new Error([result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));bannerSettings={...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);e.hidden=true;}catch(err){msg.textContent=err.message||"Could not restore the default.";}
+    try{const sessionCheck=await client.auth.getSession();if(sessionCheck.error||sessionCheck.data.session?.user?.id!==ownerId)throw new Error("Only the site owner can restore the website banner.");const result=await client.from("site_settings").upsert({id:"home",...values},{onConflict:"id"});if(result.error)throw new Error([result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));bannerSettings={...values,pendingFile:null,previewUrl:null};applyBannerSettings(bannerSettings);e.hidden=true;}catch(err){msg.textContent=err.message||"Could not restore the default.";}
   }
   async function loadHeaderBanner(){
     if(!client)return;
@@ -322,25 +320,9 @@
       accountLink.classList.remove("is-signed-in-account");
       accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
     }
-    let admin=!!user&&user.id===ownerId;
-    if(user&&!admin&&client){
-      try{
-        const {data,error}=await client.rpc("is_site_admin");
-        if(!error)admin=data===true;
-        else {
-          console.warn("Archiwum Tylków: administrator RPC failed; checking the admin list.",error);
-          const fallback=await client.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
-          if(!fallback.error)admin=!!fallback.data;
-          else console.warn("Archiwum Tylków: administrator list fallback failed.",fallback.error);
-        }
-      }catch(error){
-        console.warn("Archiwum Tylków: administrator check failed; checking the admin list.",error);
-        try{
-          const fallback=await client.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
-          if(!fallback.error)admin=!!fallback.data;
-        }catch(fallbackError){console.warn("Archiwum Tylków: administrator list fallback failed.",fallbackError);}
-      }
-    }
+    // Website editing controls are reserved for the owner account only.
+    // Other granted administrators do not receive the banner/editor controls.
+    const admin=!!user&&user.id===ownerId;
     if(revision!==ownerUiRevision)return;
     addLink.hidden=!signedIn;
     manageLink.hidden=!admin;
