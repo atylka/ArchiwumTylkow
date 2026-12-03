@@ -2592,3 +2592,35 @@ html body .site-toolbar>.language-switcher>.about-toolbar-button img{
  html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:125px!important;gap:4px!important;padding-right:4px!important;}
  html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-username{max-width:82px!important;font-size:11px!important;}
 }
+
+
+/* Ensure every toolbar action has a distinct square backing behind its icon. */
+html body>header.site-header>.header-banner-edit,
+html body>.site-toolbar>.primary-nav>.header-add-record-button,
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button,
+html body>.site-toolbar>.primary-nav>a:not(.is-signed-in-account),
+html body>.site-toolbar>.language-switcher>.about-toolbar-button,
+html body.coverage-home .coverage-country-button{
+  box-sizing:border-box!important;
+  border:1px solid #ad9a79!important;
+  border-radius:2px!important;
+  background:#f5f2df!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;
+}
+html body>header.site-header>.header-banner-edit{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+  padding:3px!important;
+}
+html body>header.site-header>.header-banner-edit svg{
+  width:18px!important;height:18px!important;stroke:#683a32!important;
+}
+html body>.site-toolbar>.primary-nav>.header-add-record-button,
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+html body>.site-toolbar>.primary-nav>.header-add-record-button>.nav-icon,
+html body>.site-toolbar>.primary-nav>.admin-toolbar-button>.nav-icon{
+  width:19px!important;height:19px!important;stroke:#683a32!important;
+}
+html body.coverage-home .coverage-country-button{border-radius:2px!important}
