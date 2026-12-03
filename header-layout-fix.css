@@ -2536,3 +2536,59 @@ html body>header.site-header+.site-toolbar>.primary-nav>[hidden]{display:none!im
   html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:112px!important;gap:4px!important;padding-right:4px!important;}
   html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button .account-username{max-width:72px!important;font-size:11px!important;}
 }
+
+
+/* Final toolbar button treatment: every action gets a square; signed-in profile stays round. */
+html body .site-toolbar>.primary-nav>a:not(.is-signed-in-account){
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 29px!important;
+  width:29px!important;min-width:29px!important;max-width:29px!important;
+  height:29px!important;min-height:29px!important;max-height:29px!important;
+  align-items:center!important;justify-content:center!important;margin:0!important;
+  padding:3px!important;border:1px solid #ad9a79!important;border-radius:2px!important;
+  background:#f5f2df!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;
+  overflow:hidden!important;
+}
+html body .site-toolbar>.primary-nav>a:not(.is-signed-in-account)>.nav-icon,
+html body .site-toolbar>.primary-nav>a:not(.is-signed-in-account)>svg{
+  display:block!important;flex:0 0 19px!important;width:19px!important;height:19px!important;
+  min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important;
+  fill:none!important;stroke:#683a32!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button:not(.is-signed-in-account){
+  border:1px solid #ad9a79!important;border-radius:2px!important;
+  background:#f5f2df!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 1 auto!important;
+  width:auto!important;min-width:0!important;max-width:190px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  padding:0 7px 0 0!important;gap:7px!important;border:0!important;
+  border-radius:18px!important;background:transparent!important;box-shadow:none!important;
+  overflow:hidden!important;white-space:nowrap!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>img.account-profile-avatar,
+html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-avatar-fallback{
+  display:inline-flex!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;
+  align-items:center!important;justify-content:center!important;object-fit:cover!important;
+  border:1px solid #9b805c!important;border-radius:50%!important;
+}
+html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-username{
+  display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:145px!important;
+  margin-left:0!important;color:#4d3027!important;font:600 12px/1.1 Arial,sans-serif!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;overflow:hidden!important;
+}
+html body .site-toolbar>.language-switcher>.about-toolbar-button{
+  box-sizing:border-box!important;border:1px solid #ad9a79!important;border-radius:2px!important;
+  background:#f5f2df!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;
+}
+html body .site-toolbar>.language-switcher>.about-toolbar-button img{
+  width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;
+  object-fit:contain!important;
+}
+@media(max-width:760px){
+ html body .site-toolbar>.primary-nav>a:not(.is-signed-in-account){flex-basis:27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;}
+ html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:125px!important;gap:4px!important;padding-right:4px!important;}
+ html body .site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account>.account-username{max-width:82px!important;font-size:11px!important;}
+}
