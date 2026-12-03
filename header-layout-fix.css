@@ -2437,3 +2437,102 @@ html body>.site-toolbar>.language-switcher{display:flex!important;align-items:ce
 html body>.site-toolbar>.language-switcher>.about-toolbar-button{display:inline-flex!important;flex:0 0 27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;align-items:center!important;justify-content:center!important;margin:0 0 0 2px!important;padding:2px!important;}
 html body>.site-toolbar>.language-switcher>.about-toolbar-button img{display:block!important;width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;object-fit:contain!important;}
 @media(max-width:760px){html body>.site-toolbar>.language-switcher>.about-toolbar-button{flex-basis:26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;}html body>.site-toolbar>.language-switcher>.about-toolbar-button img{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;}}
+
+
+/* 2026-12-03: one shared Parish Directory toolbar layout on every active page. */
+html body>header.site-header+.site-toolbar{
+  box-sizing:border-box!important;position:relative!important;z-index:15!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:space-between!important;width:100%!important;height:38px!important;
+  min-height:38px!important;max-height:38px!important;margin:0!important;
+  padding:3px 10px!important;gap:8px!important;overflow:visible!important;
+  border-top:0!important;border-bottom:1px solid #b7a58b!important;
+  background:#d5c5a8!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher{
+  display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:5px!important;
+  margin:0 auto 0 0!important;padding:0!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.language-button{
+  display:inline-flex!important;flex:0 0 30px!important;align-items:center!important;
+  justify-content:center!important;width:30px!important;min-width:30px!important;
+  height:24px!important;min-height:24px!important;margin:0!important;padding:0!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.language-button .language-flag{
+  display:block!important;width:28px!important;height:16px!important;max-width:28px!important;
+  max-height:16px!important;object-fit:fill!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button{
+  display:inline-flex!important;flex:0 0 27px!important;align-items:center!important;
+  justify-content:center!important;width:27px!important;min-width:27px!important;
+  height:27px!important;min-height:27px!important;margin:0 0 0 2px!important;
+  padding:2px!important;overflow:hidden!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button img{
+  display:block!important;width:23px!important;height:23px!important;
+  max-width:23px!important;max-height:23px!important;object-fit:contain!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav{
+  display:flex!important;flex:0 1 auto!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-end!important;width:auto!important;
+  min-width:0!important;max-width:none!important;margin:0 0 0 auto!important;
+  padding:0!important;gap:4px!important;overflow:visible!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a:not(.account-icon-button),
+html body>header.site-header+.site-toolbar>.primary-nav>.header-add-record-button,
+html body>header.site-header+.site-toolbar>.primary-nav>.admin-toolbar-button{
+  display:inline-flex!important;flex:0 0 28px!important;align-items:center!important;
+  justify-content:center!important;width:28px!important;min-width:28px!important;
+  max-width:28px!important;height:28px!important;min-height:28px!important;
+  max-height:28px!important;margin:0!important;padding:3px!important;
+  overflow:hidden!important;border:1px solid #b5a98b!important;border-radius:1px!important;
+  background:#f4f3e2!important;text-indent:0!important;line-height:1!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav .nav-icon{
+  display:block!important;width:18px!important;height:18px!important;
+  min-width:18px!important;min-height:18px!important;flex:0 0 18px!important;
+  fill:none!important;stroke:#683a32!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button{
+  order:9999!important;display:inline-flex!important;flex:0 0 32px!important;
+  align-items:center!important;justify-content:center!important;width:32px!important;
+  min-width:32px!important;max-width:32px!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;border:0!important;border-radius:50%!important;background:transparent!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{
+  flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:170px!important;
+  height:32px!important;min-height:32px!important;padding:0 7px 0 0!important;gap:6px!important;
+  border:0!important;border-radius:17px!important;background:transparent!important;
+  color:#4d3027!important;font:600 12px/1.1 Arial,sans-serif!important;white-space:nowrap!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button .account-profile-avatar,
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button .account-avatar-fallback{
+  display:inline-flex!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;
+  align-items:center!important;justify-content:center!important;object-fit:cover!important;
+  border:1px solid #9b805c!important;border-radius:50%!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button .account-username{
+  display:block!important;max-width:125px!important;overflow:hidden!important;
+  color:#4d3027!important;font:600 12px/1.1 Arial,sans-serif!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>[hidden]{display:none!important;visibility:hidden!important;}
+@media(max-width:760px){
+  html body>header.site-header+.site-toolbar{height:36px!important;min-height:36px!important;max-height:36px!important;padding:2px 6px!important;gap:4px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher{gap:3px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.language-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.language-button .language-flag{width:27px!important;height:15px!important;min-width:27px!important;max-width:27px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button{flex-basis:26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button img{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav{gap:3px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a:not(.account-icon-button),
+  html body>header.site-header+.site-toolbar>.primary-nav>.header-add-record-button,
+  html body>header.site-header+.site-toolbar>.primary-nav>.admin-toolbar-button{flex-basis:26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button{flex-basis:30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:112px!important;gap:4px!important;padding-right:4px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button .account-username{max-width:72px!important;font-size:11px!important;}
+}
