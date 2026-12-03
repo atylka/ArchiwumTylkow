@@ -9,6 +9,10 @@ alter table public.site_content_items enable row level security;
 drop policy if exists "Public can read published site content" on public.site_content_items;
 create policy "Public can read published site content" on public.site_content_items for select to anon,authenticated using(true);
 drop policy if exists "Admins manage published site content" on public.site_content_items;
-create policy "Admins manage published site content" on public.site_content_items for all to authenticated using(public.is_site_admin()) with check(public.is_site_admin());
+drop policy if exists "Only the site owner can manage published site content" on public.site_content_items;
+create policy "Only the site owner can manage published site content"
+on public.site_content_items for all to authenticated
+using (auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid)
+with check (auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid);
 grant select on public.site_content_items to anon,authenticated;
 grant insert,update,delete on public.site_content_items to authenticated;
