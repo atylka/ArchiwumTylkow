@@ -10993,3 +10993,24 @@ body.coverage-home .coverage-stats-scroll{max-height:430px!important;overflow:au
   body.coverage-home #coverage-map-canvas{height:360px!important;}
   body.coverage-home #coverage-map-canvas .coverage-vector-map{width:104%!important;margin-left:-2%!important;}
 }
+
+
+/* Enlarge the actual Poland map graphic to fill its column beside the area statistics. */
+body.coverage-home .coverage-map-column{min-width:0!important;overflow:hidden!important;}
+body.coverage-home #coverage-map-canvas{
+  height:500px!important;min-height:500px!important;overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas .coverage-vector-map{
+  display:block!important;width:140%!important;max-width:none!important;
+  height:auto!important;margin:0 0 0 -20%!important;
+}
+@media(max-width:760px){
+  body.coverage-home #coverage-map-canvas{height:440px!important;min-height:440px!important;}
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{
+    width:122%!important;max-width:none!important;margin-left:-11%!important;
+  }
+}
+@media(max-width:420px){
+  body.coverage-home #coverage-map-canvas{height:390px!important;min-height:390px!important;}
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{width:116%!important;margin-left:-8%!important;}
+}
