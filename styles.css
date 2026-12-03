@@ -10946,3 +10946,50 @@ body.coverage-home .coverage-stats{
     width:104%!important;margin-left:-2%!important;
   }
 }
+
+
+/* Correction: keep the Geneteka-style area statistics beside the enlarged map. */
+body.coverage-home .coverage-map-frame{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.8fr) minmax(235px,.9fr)!important;
+  width:100%!important;max-width:100%!important;min-height:0!important;
+  gap:0!important;align-items:stretch!important;
+}
+body.coverage-home .coverage-map-column{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  padding:6px!important;margin:0!important;border-right:1px solid rgba(138,101,69,.42)!important;
+  overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;height:500px!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas .coverage-vector-map{
+  display:block!important;position:static!important;
+  width:116%!important;max-width:none!important;height:auto!important;
+  margin:0 0 0 -8%!important;transform:none!important;
+}
+body.coverage-home .coverage-legend{display:none!important;}
+body.coverage-home .coverage-stats{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  max-height:512px!important;overflow:hidden!important;margin:0!important;
+  border-top:0!important;border-left:0!important;
+}
+body.coverage-home .coverage-stats-scroll{max-height:430px!important;overflow:auto!important;}
+@media(max-width:760px){
+  body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important;}
+  body.coverage-home .coverage-map-column{border-right:0!important;border-bottom:1px solid rgba(138,101,69,.42)!important;}
+  body.coverage-home #coverage-map-canvas{height:420px!important;}
+  body.coverage-home .coverage-map-column #coverage-map-canvas .coverage-vector-map{
+    width:108%!important;max-width:none!important;margin-left:-4%!important;
+  }
+  body.coverage-home .coverage-stats{max-height:none!important;border-top:0!important;}
+  body.coverage-home .coverage-stats-scroll{max-height:360px!important;}
+}
+@media(max-width:420px){
+  body.coverage-home #coverage-map-canvas{height:360px!important;}
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{width:104%!important;margin-left:-2%!important;}
+}
