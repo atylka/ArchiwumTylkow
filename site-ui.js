@@ -352,16 +352,20 @@
   loadHeaderBanner();
   // Subscribe first. Supabase emits INITIAL_SESSION; the getSession fallback
   // must not overwrite a newer auth event with an older session snapshot.
-  let authEventReceived=false;
-  client.auth.onAuthStateChange((_event, session) => {
-    authEventReceived=true;
+  // Ignore the initial empty auth snapshot if getSession() restores a
+  // persisted login just after it. Real sign-in/sign-out events always win.
+  let authChangeRevision=0;
+  client.auth.onAuthStateChange((event, session) => {
+    if(event!=="INITIAL_SESSION")authChangeRevision++;
     updateOwnerUI(session);
     document.dispatchEvent(new CustomEvent("tylka:auth-changed"));
   });
-  client.auth.getSession().then(({ data: { session } }) => {
-    if(!authEventReceived)updateOwnerUI(session);
+  const revisionBeforeRestore=authChangeRevision;
+  client.auth.getSession().then(({ data, error }) => {
+    if(error)throw error;
+    if(authChangeRevision===revisionBeforeRestore)updateOwnerUI(data?.session||null);
   }).catch(error => {
     console.warn("Archiwum Tylków: could not restore the signed-in session.",error);
-    if(!authEventReceived)updateOwnerUI(null);
+    if(authChangeRevision===revisionBeforeRestore)updateOwnerUI(null);
   });
 })();
