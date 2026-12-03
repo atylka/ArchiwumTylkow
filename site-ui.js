@@ -120,7 +120,7 @@
         // Send the image as its original binary body to Supabase Storage.
         // This avoids SDK upload wrappers and preserves the exact server response
         // when Storage rejects a request, which makes 400 errors diagnosable.
-        const storageBase=String(config.url).replace(/\\/+$/,"");
+        const storageBase=String(config.url).replace(/\/+$/,"");
         const storageUrl=storageBase+"/storage/v1/object/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
         const uploadResponse=await fetch(storageUrl,{
           method:"POST",
