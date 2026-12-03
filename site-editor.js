@@ -3,6 +3,7 @@
   const cfg=window.TYLKA_SUPABASE_CONFIG||{};
   if(!cfg.url||!cfg.anonKey||!window.supabase)return;
   const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}));
+  const OWNER_ID="7a8cd586-c68f-4078-b61d-a87f3842b07e";
   let isAdmin=false,active=false,changes=[];
   const page=location.pathname.split("/").pop()||"index.html";
   const esc=s=>String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"');
@@ -49,6 +50,8 @@
     const p=reviewPanel(),status=p.querySelector("[data-review-status]"),btn=p.querySelector("[data-publish]");
     btn.disabled=true;status.textContent="Publishing…";
     try{
+      const {data:{session},error:sessionError}=await client.auth.getSession();
+      if(sessionError||session?.user?.id!==OWNER_ID)throw new Error("Only the site owner can publish website edits.");
       for(const c of changes){
         const {error}=await client.from("site_content_items").upsert({page_key:page,element_key:c.key,content_text:c.after,updated_at:new Date().toISOString()},{onConflict:"page_key,element_key"});
         if(error)throw error;
