@@ -2768,3 +2768,15 @@ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title{flex:0 1
 
 /* The replacement emblem-logo.png is emblem-only artwork: center the full image without cropping or letter-aware offsets. */
 html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{object-fit:contain!important;object-position:50% 50%!important;padding:2px!important;overflow:visible!important;background:#fff!important;}
+
+/* Slightly larger family emblem while keeping the existing masthead proportions. */
+html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{
+  flex-basis:68px!important;width:68px!important;height:68px!important;
+  min-width:68px!important;min-height:68px!important;max-width:68px!important;max-height:68px!important;
+}
+@media(max-width:760px){
+  html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{
+    flex-basis:56px!important;width:56px!important;height:56px!important;
+    min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important;
+  }
+}
