@@ -2624,3 +2624,115 @@ html body>.site-toolbar>.primary-nav>.admin-toolbar-button>.nav-icon{
   width:19px!important;height:19px!important;stroke:#683a32!important;
 }
 html body.coverage-home .coverage-country-button{border-radius:2px!important}
+
+
+/* 2026-12-03 shared frame: final, page-independent header and toolbar dimensions. */
+html body>header.site-header{
+  box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;max-width:none!important;height:82px!important;
+  min-height:82px!important;max-height:82px!important;margin:0!important;
+  padding:6px 18px!important;overflow:hidden!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark{
+  display:flex!important;flex:0 1 auto!important;align-items:center!important;
+  justify-content:flex-start!important;width:auto!important;max-width:100%!important;
+  min-width:0!important;height:100%!important;margin:0!important;padding:0!important;
+  overflow:visible!important;
+}
+html body>header.site-header .archive-wordmark .wordmark-title{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;width:auto!important;height:auto!important;
+  margin:0!important;padding:0!important;gap:0!important;line-height:1.05!important;
+}
+html body>header.site-header .archive-wordmark .wordmark-title strong{
+  display:block!important;margin:0!important;padding:0!important;
+  font:500 20px/1.08 "EB Garamond",Georgia,serif!important;
+  letter-spacing:.01em!important;color:#541522!important;white-space:nowrap!important;
+}
+html body>header.site-header .archive-wordmark .wordmark-title small{
+  display:block!important;margin:2px 0 0!important;padding:0!important;
+  font:400 22px/1.05 "Great Vibes",cursive!important;
+  color:#762b3d!important;white-space:nowrap!important;text-transform:none!important;
+}
+html body>header.site-header .archive-wordmark .wordmark-title small .wordmark-family-name{font:inherit!important;}
+html body>header.site-header+.site-toolbar{
+  box-sizing:border-box!important;position:relative!important;z-index:15!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:space-between!important;width:100%!important;height:38px!important;
+  min-height:38px!important;max-height:38px!important;margin:0!important;
+  padding:3px 10px!important;gap:8px!important;overflow:visible!important;
+  border:0!important;border-bottom:1px solid #b7a58b!important;background:#d5c5a8!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher{
+  display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
+  align-items:center!important;gap:5px!important;margin:0 auto 0 0!important;padding:0!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav{
+  display:flex!important;flex:0 1 auto!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-end!important;width:auto!important;
+  min-width:0!important;margin:0 0 0 auto!important;padding:0!important;gap:4px!important;
+  overflow:visible!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a:not(.is-signed-in-account){
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 29px!important;
+  align-items:center!important;justify-content:center!important;width:29px!important;
+  min-width:29px!important;max-width:29px!important;height:29px!important;
+  min-height:29px!important;max-height:29px!important;margin:0!important;padding:3px!important;
+  border:1px solid #ad9a79!important;border-radius:2px!important;background:#f5f2df!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;overflow:hidden!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a:not(.is-signed-in-account) svg{
+  display:block!important;flex:0 0 19px!important;width:19px!important;height:19px!important;
+  min-width:19px!important;min-height:19px!important;fill:none!important;
+  stroke:#683a32!important;stroke-width:2!important;stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.language-button{
+  display:inline-flex!important;flex:0 0 30px!important;align-items:center!important;
+  justify-content:center!important;width:30px!important;min-width:30px!important;
+  height:24px!important;min-height:24px!important;margin:0!important;padding:0!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.language-button .language-flag{
+  display:block!important;width:28px!important;height:16px!important;
+  max-width:28px!important;max-height:16px!important;object-fit:fill!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button{
+  display:inline-flex!important;flex:0 0 29px!important;align-items:center!important;
+  justify-content:center!important;width:29px!important;min-width:29px!important;
+  height:29px!important;min-height:29px!important;margin:0 0 0 2px!important;padding:2px!important;
+  border:1px solid #ad9a79!important;border-radius:2px!important;background:#f5f2df!important;
+}
+html body>header.site-header+.site-toolbar>.language-switcher>.about-toolbar-button img{
+  display:block!important;width:23px!important;height:23px!important;object-fit:contain!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{
+  display:inline-flex!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;
+  max-width:190px!important;height:32px!important;min-height:32px!important;
+  padding:0 7px 0 0!important;gap:7px!important;border:0!important;border-radius:18px!important;
+  background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account img,
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account .account-avatar-fallback{
+  flex:0 0 30px!important;width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;object-fit:cover!important;border-radius:50%!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account .account-username{
+  display:block!important;max-width:145px!important;overflow:hidden!important;
+  font:600 12px/1.1 Arial,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html body>header.site-header+.site-toolbar>.primary-nav>[hidden]{display:none!important;}
+html body>header.site-header>.header-banner-edit{width:28px!important;height:28px!important;}
+@media(max-width:760px){
+  html body>header.site-header{height:70px!important;min-height:70px!important;max-height:70px!important;padding:5px 10px!important;}
+  html body>header.site-header .archive-wordmark .wordmark-title strong{font-size:18px!important;}
+  html body>header.site-header .archive-wordmark .wordmark-title small{font-size:20px!important;}
+  html body>header.site-header+.site-toolbar{height:36px!important;min-height:36px!important;max-height:36px!important;padding:2px 6px!important;gap:4px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher{gap:3px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.language-button{flex-basis:28px!important;width:28px!important;min-width:28px!important;}
+  html body>header.site-header+.site-toolbar>.language-switcher>.language-button .language-flag{width:27px!important;height:15px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav{gap:3px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a:not(.is-signed-in-account){flex-basis:27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:125px!important;gap:4px!important;padding-right:4px!important;}
+  html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account .account-username{max-width:82px!important;font-size:11px!important;}
+}
