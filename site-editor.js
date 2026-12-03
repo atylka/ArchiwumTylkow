@@ -6,6 +6,7 @@
   const OWNER_ID="7a8cd586-c68f-4078-b61d-a87f3842b07e";
   let isAdmin=false,active=false,changes=[];
   const page=location.pathname.split("/").pop()||"index.html";
+  const autoEdit=new URLSearchParams(location.search).get("edit")==="1";
   const esc=s=>String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"');
   const keyFor=el=>{
     if(el.dataset.siteEditKey)return el.dataset.siteEditKey;
@@ -26,9 +27,16 @@
     if(error)return;
     (data||[]).forEach(row=>{try{const el=document.querySelector(selectorFor(row.element_key));if(el&&row.content_text!=null)el.textContent=row.content_text;}catch{}});
   }
+  function setActive(value){
+    active=!!value;
+    const b=document.querySelector(".visual-edit-toggle");
+    if(b){b.classList.toggle("is-active",active);b.textContent=active?"✓ Finish editing":"✎ Edit page";}
+    document.body.classList.toggle("visual-editing",active);
+    if(!active)showReview();
+  }
   function toolbar(){
     const b=document.createElement("button");b.type="button";b.className="visual-edit-toggle";b.textContent="✎ Edit page";b.hidden=!isAdmin;
-    b.addEventListener("click",()=>{active=!active;b.classList.toggle("is-active",active);b.textContent=active?"✓ Finish editing":"✎ Edit page";document.body.classList.toggle("visual-editing",active);if(!active)showReview();});
+    b.addEventListener("click",()=>setActive(!active));
     document.body.append(b);
   }
   function reviewPanel(){
@@ -63,7 +71,7 @@
   document.addEventListener("click",e=>{
     if(!active||e.target.closest(".visual-edit-toggle,.visual-edit-review,.site-modal"))return;
     const el=e.target.closest("h1,h2,h3,h4,p,li,a,button,figcaption,.section-intro,.eyebrow");
-    if(!el||el.closest("header.site-header,footer,.site-toolbar")||el.querySelector("input,textarea,select"))return;
+    if(!el||el.closest("header.site-header,footer,.site-toolbar")||el.querySelector("input,textarea,select,svg"))return;
     e.preventDefault();e.stopPropagation();
     const key=keyFor(el);el.dataset.siteEditKey=key;
     const before=el.textContent.trim(),after=prompt("Edit this text:",before);
@@ -75,7 +83,7 @@
   async function init(){
     try{const {data:{session}}=await client.auth.getSession();if(!session)return;
       const {data,error}=await client.rpc("is_site_admin");if(error||data!==true)return;
-      isAdmin=true;toolbar();await loadContent();
+      isAdmin=true;toolbar();await loadContent();if(autoEdit)setActive(true);
     }catch{}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
