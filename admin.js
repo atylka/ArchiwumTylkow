@@ -38,7 +38,10 @@
      location.href=page+"?edit=1";
    });}
  }
- client.auth.onAuthStateChange((_event,session)=>{
+ client.auth.onAuthStateChange((event,session)=>{
+   // INITIAL_SESSION can briefly be empty while Supabase restores persisted auth.
+   // The explicit getSession() check in verify() is authoritative on page load.
+   if(event==="INITIAL_SESSION")return;
    if(session?.user?.id===OWNER_ID){verify();return;}
    revision++;main.hidden=true;denied.hidden=false;
  });
