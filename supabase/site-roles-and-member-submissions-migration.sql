@@ -113,26 +113,28 @@ create policy "Site admins can delete family archive files"
 on storage.objects for delete to authenticated
 using (bucket_id = 'family-archive' and public.is_site_admin());
 
--- Banner/site-wide settings can be edited only by approved site admins.
-drop policy if exists "Only the site owner can manage shared site settings" on public.site_settings;
+-- Website presentation and banner controls remain owner-only.
+-- Site administrators receive record-management permissions above, not design permissions.
 drop policy if exists "Site admins can manage shared site settings" on public.site_settings;
-create policy "Site admins can manage shared site settings"
+drop policy if exists "Only the site owner can manage shared site settings" on public.site_settings;
+create policy "Only the site owner can manage shared site settings"
 on public.site_settings for all to authenticated
-using (public.is_site_admin())
-with check (public.is_site_admin());
+using (auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid)
+with check (auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid);
 
-drop policy if exists "Only the site owner can upload banner images" on storage.objects;
-drop policy if exists "Only the site owner can update banner images" on storage.objects;
 drop policy if exists "Site admins can upload banner images" on storage.objects;
 drop policy if exists "Site admins can update banner images" on storage.objects;
 drop policy if exists "Site admins can delete banner images" on storage.objects;
-create policy "Site admins can upload banner images"
+drop policy if exists "Only the site owner can upload banner images" on storage.objects;
+drop policy if exists "Only the site owner can update banner images" on storage.objects;
+drop policy if exists "Only the site owner can delete banner images" on storage.objects;
+create policy "Only the site owner can upload banner images"
 on storage.objects for insert to authenticated
-with check (bucket_id = 'banner-images' and public.is_site_admin());
-create policy "Site admins can update banner images"
+with check (bucket_id = 'banner-images' and auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid);
+create policy "Only the site owner can update banner images"
 on storage.objects for update to authenticated
-using (bucket_id = 'banner-images' and public.is_site_admin())
-with check (bucket_id = 'banner-images' and public.is_site_admin());
-create policy "Site admins can delete banner images"
+using (bucket_id = 'banner-images' and auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid)
+with check (bucket_id = 'banner-images' and auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid);
+create policy "Only the site owner can delete banner images"
 on storage.objects for delete to authenticated
-using (bucket_id = 'banner-images' and public.is_site_admin());
+using (bucket_id = 'banner-images' and auth.uid() = '7a8cd586-c68f-4078-b61d-a87f3842b07e'::uuid);
