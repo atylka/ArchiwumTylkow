@@ -322,26 +322,34 @@
       accountLink.classList.remove("is-signed-in-account");
       accountLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2A4.1 4.1 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3C19.4 16.1 16.1 14 12 14Z"/></svg>';
     }
-    // Website editing controls are reserved for the owner account only.
-    // Other granted administrators do not receive the banner/editor controls.
-    const admin=!!user&&user.id===ownerId;
+    // Approved site administrators can manage records; website presentation remains owner-only.
+    const owner=!!user&&user.id===ownerId;
+    let siteAdmin=owner;
+    if(user&&!owner&&client){
+      try{
+        const {data,error}=await client.rpc("is_site_admin");
+        if(revision!==ownerUiRevision)return;
+        if(!error)siteAdmin=!!data;
+        else console.warn("Archiwum Tylków: administrator role could not be verified.",error);
+      }catch(error){console.warn("Archiwum Tylków: administrator role check failed.",error);}
+    }
     if(revision!==ownerUiRevision)return;
     addLink.hidden=!signedIn;
-    manageLink.hidden=!admin;
-    adminLink.hidden=!admin;
-    if(bannerEditButton)bannerEditButton.hidden=!admin;
+    manageLink.hidden=!siteAdmin;
+    adminLink.hidden=!owner;
+    if(bannerEditButton)bannerEditButton.hidden=!owner;
     if(main)main.hidden=!signedIn;
     if(accessNotice)accessNotice.hidden=signedIn;
     if(ownerModal){
       ownerModal.querySelector("#owner-auth-status").textContent=signedIn
-        ?(admin?"You have site administrator access.":"You are signed in and can add family records.")
+        ?(owner?"You have site owner access.":"You are signed in and can add family records.")
         :"Sign in to add family records. Browsing is open to everyone.";
       ownerModal.querySelector("#owner-sign-in-form").hidden=signedIn;
       ownerModal.querySelector("#owner-sign-out").hidden=!signedIn;
       if(!signedIn)ownerModal.hidden=true;
     }
-    document.documentElement.classList.toggle("is-site-admin",admin);
-    document.documentElement.classList.toggle("is-member",signedIn&&!admin);
+    document.documentElement.classList.toggle("is-site-admin",siteAdmin);
+    document.documentElement.classList.toggle("is-member",signedIn&&!siteAdmin);
   }
 
   if (!config.url || !config.anonKey || !window.supabase) {
