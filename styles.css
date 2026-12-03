@@ -10893,3 +10893,13 @@ textarea,[contenteditable="true"],[contenteditable=""]{
 .site-header>.header-banner-edit:hover,.site-header>.header-banner-edit:focus-visible{background:#e2e6c9!important;border-color:#81886c!important;}
 .site-header>.header-banner-edit[hidden]{display:none!important;}
 @media(max-width:600px){.site-header>.header-banner-edit{top:5px!important;right:5px!important;width:28px!important;height:28px!important;min-width:28px!important;}}
+
+
+/* Final toolbar placement: About follows both flags; owner pencil sits at banner top-right. */
+html body>.site-toolbar>.language-switcher{display:flex!important;align-items:center!important;gap:5px!important;margin:0 auto 0 0!important;}
+html body>.site-toolbar>.language-switcher>.about-toolbar-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 27px!important;width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;margin:0 0 0 2px!important;padding:2px!important;}
+html body>.site-toolbar>.language-switcher>.about-toolbar-button img{display:block!important;width:23px!important;height:23px!important;object-fit:contain!important;}
+.site-header{position:relative!important;}
+.site-header>.header-banner-edit:not([hidden]){position:absolute!important;top:7px!important;right:8px!important;left:auto!important;bottom:auto!important;z-index:100!important;display:grid!important;place-items:center!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important;padding:6px!important;transform:none!important;}
+.site-header>.header-banner-edit[hidden]{display:none!important;}
+@media(max-width:600px){.site-header>.header-banner-edit:not([hidden]){top:5px!important;right:5px!important;width:28px!important;height:28px!important;min-width:28px!important;height:28px!important;}}
