@@ -82,9 +82,9 @@
   },true);
   async function init(){
     try{const {data:{session}}=await client.auth.getSession();if(!session)return;
-      const {data,error}=await client.rpc("is_site_admin");if(error||data!==true)return;
+      if(session.user.id!==OWNER_ID)return;
       isAdmin=true;toolbar();await loadContent();if(autoEdit)setActive(true);
-    }catch{}
+    }catch(error){console.error("Archiwum Tylków visual editor initialization failed:",error);}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
