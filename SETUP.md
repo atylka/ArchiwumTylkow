@@ -1,17 +1,21 @@
 # Activate Archiwum Tylków
 
-Archiwum Tylków uses Supabase for owner sign-in, public archive metadata, and public viewing of uploaded record scans and photographs. Only the designated archive owner can add, edit, or delete records and upload or delete files.
+Archiwum Tylków uses Supabase for accounts, public archive browsing, record attachments, and member contributions. Visitors can browse public records. Signed-in members can add records and upload their own record files. The owner and approved site administrators can manage existing records. **Only the designated owner can change the website design, banner, or administrator list.**
 
-## 1. Supabase project and owner account
+## 1. Supabase project and accounts
+
 1. Open the [Supabase dashboard](https://supabase.com/dashboard).
-2. In **Authentication → Users**, create or confirm the archive owner's account. Public sign-ups should remain disabled.
-3. Confirm the owner account UUID matches the owner UUID configured in `supabase/schema.sql`.
+2. Confirm the archive owner's account UUID matches the owner UUID configured in the SQL files.
+3. If visitors should be able to create accounts from the website's **Create Account** form, enable email sign-ups in **Authentication → Providers / Sign In**. If sign-ups are disabled, new members must be invited or created by the owner.
+4. Keep email confirmation settings consistent with how you want new accounts approved.
 
 ## 2. Public browser configuration
+
 `supabase-config.js` contains only the project URL and publishable/anon key. Never put a service-role or secret key in the website.
 
 ## 3. Database setup
-For a new project, run `supabase/schema.sql` in the Supabase SQL Editor first. Then run these migrations in order. For an existing project, run any migration that has not already been applied:
+
+For a new project, run `supabase/schema.sql` first. Then run the migrations below in order. For an existing project, compare each migration with the database and run any that have not already been applied.
 
 1. `supabase/location-registry-migration.sql`
 2. `supabase/activity-log-migration.sql`
@@ -21,32 +25,40 @@ For a new project, run `supabase/schema.sql` in the Supabase SQL Editor first. T
 6. `supabase/public-record-attachments-migration.sql`
 7. `supabase/migrations/20261113_editable_thumbnails.sql`
 8. `supabase/migrations/20261116_multiple_record_sources.sql`
-9. `supabase/banner-settings-migration.sql` (complete banner bucket, administrator upload permissions, and editor settings)
+9. `supabase/banner-settings-migration.sql`
+10. `supabase/site-roles-and-member-submissions-migration.sql`
+11. `supabase/site-content-editor-migration.sql`
+12. `supabase/owner-only-website-editing-migration.sql`
 
-After applying the banner settings migration, the banner image bucket is created/configured automatically and only the site owner or approved site administrators can upload banner artwork. If you previously ran an older banner migration, run the updated banner settings migration again so its storage bucket and policies are refreshed.\n\nThe catalog migration adds archival metadata columns and assigns stable accession numbers to existing records. It does not overwrite existing titles, descriptions, dates, locations, people, or attachments.
+The site-roles migration enables signed-in members to add records under their own account and upload their own record files. Approved site administrators can edit and delete archive records and manage archive files. The owner alone can grant or revoke administrator roles.
 
-The editable-thumbnail migration adds owner-managed source selection, zoom, and focal-position settings for record and person thumbnails. It does not replace or alter original scans.\n\nThe multiple-record-sources migration adds a list of additional scans, photographs, and PDFs to each event. Existing primary attachments are preserved.
+The owner-only website-editing migration must be run **after** the site-roles and site-content migrations. It ensures that approved record administrators cannot change the banner or published website content. Re-run it after any later migration that changes website-editing policies.
 
-The attachment migration sets `family-archive` to **public** so visitors can view record scans and photographs through the public URLs used by the site. Public bucket access means anyone with an asset URL can retrieve that file. Uploading, replacing, and deleting files remain restricted by Storage policies to the designated owner. Do not upload private or sensitive documents to this public collection.
+The catalog migration adds archival metadata columns and assigns stable accession numbers to existing records. It does not overwrite existing titles, descriptions, dates, locations, people, or attachments.
 
-The old `visitor-access-migration.sql` belongs to the retired attachment-request workflow and is not part of the current setup. Do not deploy the old `record-access` Edge Function for the current public-viewing design. If that old migration was previously applied, the unused request table can remain; the current site does not use it.
+The attachment migration makes the `family-archive` bucket public for viewing. Anyone with an asset URL can retrieve that file. Only upload material intended for public family-history access; keep untouched master scans backed up separately.
 
-## 4. Publish
-GitHub Pages should publish the `main` branch from the repository root. After applying the SQL migrations, test the site in a signed-out/private browser window and separately with the archive owner's account:
-- Visitors should be able to browse record metadata and open public scans.
-- Only the designated owner should see record editing, adding, and deletion controls.
-- A non-owner authenticated account must not be able to upload, replace, or delete archive files.
+The old `visitor-access-migration.sql` belongs to a retired attachment-request workflow and is not part of the current public-viewing design. Do not deploy the old `record-access` Edge Function for the current public-viewing design.
+
+### Optional correction and contribution inbox
+
+Run `supabase/record-correction-reports-migration.sql` if you want visitors to submit correction suggestions and record contributions for owner review. This migration creates the submission tables and owner-only review permissions.
+
+## 4. Publish and verify
+
+GitHub Pages should publish the `main` branch from the repository root. This repository's GitHub Actions workflow is a manually triggered Supabase Edge Function deployment; it does **not** verify or publish the GitHub Pages website.
+
+After database setup, test these cases in a signed-out window and with separate member, administrator, and owner accounts:
+
+- Visitors can browse record metadata and open public scans.
+- Signed-in members can add records and upload their own attachments, but cannot edit or delete existing records.
+- Approved site administrators can manage records and archive files.
+- Only the owner can open the site admin page, edit the banner or published page content, and grant or revoke administrators.
+- The public member directory and profile pages load according to the configured public-read policies.
 
 ## Security and preservation notes
-- Record metadata is publicly readable; record inserts, updates, and deletes are owner-only.
-- The `family-archive` bucket is public for viewing, but Storage write/delete operations remain owner-only.
-- Anyone with a public asset URL can access that file. Only upload material intended for public family-history access.
-- Keep untouched master scans backed up separately. Do not overwrite original scans with enhanced or annotated copies.
-- Never commit passwords, service-role keys, or private API tokens to this public repository.
 
-
-## Additional genealogy search features
-
-The Geneteka-style search hub is available at `search.html`. It includes global name/place/year/category search, a parish and place directory generated from saved record locations, an alphabetical surname index, collection statistics, and CSV export. Record detail views remain available from the result links.
-
-To enable visitor correction reports and contributor record submissions, run `supabase/record-correction-reports-migration.sql` in the Supabase SQL Editor. The migration creates the public submission tables and owner-only review permissions. After it is run, the Archive page displays pending correction reports and contributor submissions for the signed-in owner to review.
+- Keep Row Level Security enabled on every public table.
+- Never expose service-role keys, passwords, or private API tokens in this repository.
+- The `family-archive` bucket is public for viewing; do not upload private or sensitive documents.
+- Preserve original scans separately from enhanced, cropped, or annotated copies.
