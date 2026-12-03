@@ -11284,3 +11284,29 @@ body.coverage-home .coverage-stats h2{
  body.coverage-home .coverage-heading{grid-template-columns:minmax(0,1fr)!important}
  body.coverage-home .coverage-stats{margin-top:0!important}
 }
+
+
+/* 2026-12-03 visual refinement pass (keeps the existing palette and archival direction). */
+:root{--archive-rule:rgba(91,63,43,.34);--archive-row:rgba(108,75,48,.055)}
+html body{font-family:Arial,Helvetica,sans-serif;line-height:1.48}
+html body h1,html body h2,html body h3,html body .wordmark-title{font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+html body main h1,html body main h2,html body main h3{letter-spacing:.005em}
+html body main :is(.panel,.card,.content-panel,.search-panel,.records-panel,.directory-panel,.admin-panel){border-color:var(--archive-rule)}
+html body main :is(.panel,.card,.content-panel,.search-panel,.records-panel,.directory-panel,.admin-panel){box-shadow:none}
+html body .geneteka-results-table,html body .parish-results-table{border-collapse:collapse}
+html body .geneteka-results-table thead,html body .parish-results-table thead{background:rgba(91,55,35,.17)}
+html body .geneteka-results-table th,html body .parish-results-table th{border-bottom:1px solid rgba(75,48,32,.48);font-weight:700;letter-spacing:.01em}
+html body .geneteka-results-table tbody tr:nth-child(even),html body .parish-results-table tbody tr:nth-child(even){background:var(--archive-row)}
+html body .geneteka-results-table tbody tr:hover,html body .parish-results-table tbody tr:hover{background:rgba(112,70,46,.13)}
+html body .geneteka-results-table td,html body .parish-results-table td{border-bottom:1px solid rgba(91,63,43,.22)}
+html body .coverage-map-area{stroke:#f2e6d2;stroke-width:1.35;vector-effect:non-scaling-stroke;transition:filter .12s,stroke-width .12s}
+html body .coverage-map-area.is-empty{stroke:#b9ad9b;stroke-width:1;filter:saturate(.55)}
+html body .coverage-map-area.is-hovered{stroke:#4d2a20;stroke-width:2.4;filter:brightness(1.04)}
+html body .coverage-map-label{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#39281e;paint-order:stroke;stroke:rgba(245,235,216,.8);stroke-width:1.6px;stroke-linejoin:round}
+html body .coverage-map-inset-frame{fill:none;stroke:rgba(91,63,43,.5);stroke-width:1.2}
+html body .coverage-map-inset-title{font:600 12px Arial,sans-serif;fill:#493326}
+html body .site-footer{border-top:1px solid var(--archive-rule)}
+html body :is(button,.button,.small-button,.coverage-country-button){transition:background-color .12s,border-color .12s,color .12s}
+html body :is(.hero,.section,.archive-page){scroll-margin-top:8px}
+@media(max-width:760px){html body main :is(.panel,.card,.content-panel,.search-panel,.records-panel,.directory-panel,.admin-panel){border-radius:1px}}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important;animation:none!important}}
