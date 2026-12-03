@@ -18,6 +18,16 @@ function isMalopolskie(f){const p=f.properties||{};const code=String(p.JPT_KOD_J
 function isUsFeature(f){const p=f.properties||{};return norm(p.country||"").includes("united states")||p["ISO3166-1-Alpha-3"]==="USA";}
 function recordMatchesArea(r,f){const loc=norm([r.location,r.description].filter(Boolean).join(" "));if(!loc)return false;const code=String(f.properties?.JPT_KOD_JE||"");const names=[featureName(f),rawFeatureName(f).replace(/^powiat\s+/i,"").replace(/^miasto na prawach powiatu\s*/i,""),...(POLISH_AREA_ALIASES[code]||[])].map(norm).filter(name=>name.length>2);return names.some(name=>(" "+loc+" ").includes(" "+name+" "));}
 function matching(f){return records.filter(r=>recordMatchesArea(r,f));}
+function parishCount(f){
+ const names=new Set();
+ matching(f).forEach(record=>{
+  if(!isPolishRecord(record))return;
+  const name=String(record.description||"").match(/^Parish:\\s*([^\\r\\n]+)/im)?.[1]?.trim();
+  if(!name||/civil registry|registry office|urzad stanu cywilnego|urząd stanu cywilnego|\\bUSC\\b|institution/i.test(name))return;
+  names.add(norm(name));
+ });
+ return names.size;
+}
 function color(n,max){if(!n)return "#d0c8b8";const step=Math.floor((n-1)/5);const shades=["#d9a29a","#c9827b","#bd6a62","#ad5552","#963541","#842a37","#70202b","#5e1725"];return shades[Math.min(step,shades.length-1)];}
 function styleFeature(f){const n=matching(f).length,max=Math.max(1,...features.map(x=>matching(x).length));return{color:"#f5ead4",weight:1.25,opacity:1,fillColor:color(n,max),fillOpacity:n?0.9:0.72};}
 function geometryRings(g){
@@ -137,8 +147,8 @@ function renderStats(){
   const tr=document.createElement("tr");
   tr.className="coverage-stats-row"+(selectedFeature===row.feature?" is-selected":"")+(row.count?"":" is-empty");
   tr.tabIndex=row.count?0:-1;tr.setAttribute("role",row.count?"button":"row");
-  tr.setAttribute("aria-label",row.name+": "+row.count.toLocaleString()+" matching records"+(row.count?"":"; unavailable until records are added"));
-  tr.append(text("td",row.name),text("td",row.count.toLocaleString()));
+  tr.setAttribute("aria-label",row.name+": "+parishCount(row.feature)+" parishes, "+row.count.toLocaleString()+" matching records"+(row.count?"":"; unavailable until records are added"));
+  tr.append(text("td",row.name),text("td",String(parishCount(row.feature))),text("td",row.count.toLocaleString()));
   const choose=()=>{if(!row.count)return;selectArea(row.feature);const target=areaPaths.get(row.feature);if(target)target.focus();};
   tr.addEventListener("click",()=>openArea(row.feature));tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openArea(row.feature);}});
   statsBody.append(tr);
