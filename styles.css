@@ -11344,3 +11344,7 @@ body[data-page="upload"] .archive-record-form .record-form-submit{position:stick
 body[data-page="upload"] .archive-record-form .record-form-submit .button{min-width:120px!important;padding:7px 14px!important}
 body[data-page="upload"] .archive-record-form .record-form-submit .form-message{font-size:.75rem!important}
 @media(max-width:680px){body[data-page="upload"]>main.archive-page{width:calc(100% - 16px)!important;margin:7px auto 16px!important}body[data-page="upload"] .archive-record-form .record-form-section{padding:8px!important}body[data-page="upload"] .archive-record-form .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}body[data-page="upload"] .archive-record-form .form-field-wide{grid-column:1!important}body[data-page="upload"] .archive-record-form .record-form-submit{position:static!important}}
+
+
+/* Give the complete site frame a little breathing room above and below. */
+html body{padding-top:16px!important;padding-bottom:16px!important;}
