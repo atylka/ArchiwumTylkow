@@ -117,38 +117,34 @@
         const signedInUser=sessionResult.data.session.user;
         if(signedInUser.id!==ownerId)throw new Error("Only the site owner can upload or change the website banner.");
         const path=ownerId+"/banner-"+(crypto.randomUUID?crypto.randomUUID():Date.now())+"."+ext;
-        // Send the image as its original binary body to Supabase Storage.
-        // This avoids SDK upload wrappers and preserves the exact server response
-        // when Storage rejects a request, which makes 400 errors diagnosable.
-        const storageBase=String(config.url).replace(/\/+$/,"");
-        const storageUrl=storageBase+"/storage/v1/object/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
-        const uploadResponse=await fetch(storageUrl,{
-          method:"POST",
-          headers:{
-            apikey:config.anonKey,
-            Authorization:"Bearer "+sessionResult.data.session.access_token,
-            "Content-Type":f.type,
-            "Cache-Control":"max-age=3600",
-            "x-upsert":"false"
-          },
-          body:f
-        });
-        if(!uploadResponse.ok){
-          const responseText=await uploadResponse.text();
-          let responseData=null;
-          try{responseData=responseText?JSON.parse(responseText):null;}catch(_){}
-          const serverMessage=responseData?.message||responseData?.error_description||responseData?.error||responseText||uploadResponse.statusText||"Unknown Storage error";
+        // Use the Supabase Storage SDK so the project URL, auth headers,
+        // upload metadata, and response handling stay consistent.
+        const {data:uploadedFile,error:uploadError}=await client.storage
+          .from("banner-images")
+          .upload(path,f,{
+            cacheControl:"3600",
+            contentType:f.type,
+            upsert:false
+          });
+        if(uploadError){
           console.error("Banner Storage upload rejected",{
-            status:uploadResponse.status,
-            statusText:uploadResponse.statusText,
-            response:responseData||responseText,
+            message:uploadError.message,
+            statusCode:uploadError.statusCode,
+            error:uploadError.error,
             objectPath:path,
             fileType:f.type,
             fileSize:f.size
           });
-          throw new Error("Banner image upload failed: "+serverMessage+" (HTTP "+uploadResponse.status+")");
+          throw new Error("Banner image upload failed: "+[
+            uploadError.message,
+            uploadError.error,
+            uploadError.statusCode?"HTTP "+uploadError.statusCode:""
+          ].filter(Boolean).join(" · "));
         }
-        values.banner_image_url=storageBase+"/storage/v1/object/public/banner-images/"+path.split("/").map(encodeURIComponent).join("/");
+        if(!uploadedFile?.path)throw new Error("Supabase did not confirm that the banner image was stored.");
+        const {data:publicUrlData}=client.storage.from("banner-images").getPublicUrl(uploadedFile.path);
+        if(!publicUrlData?.publicUrl)throw new Error("The banner uploaded, but Supabase did not return a public image URL.");
+        values.banner_image_url=publicUrlData.publicUrl;
       }
       const result=await client.from("site_settings").upsert(values,{onConflict:"id"});
       if(result.error)throw new Error("Banner settings could not be saved: "+[result.error.message,result.error.details,result.error.hint,result.error.code].filter(Boolean).join(" · "));
