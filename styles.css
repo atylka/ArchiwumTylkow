@@ -10884,3 +10884,12 @@ input:is([type="text"],[type="search"],[type="email"],[type="url"],[type="tel"],
 textarea,[contenteditable="true"],[contenteditable=""]{
   cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M4 35 C5 29 8 20 14 12 C20 4 28 2 34 3 C35 11 31 20 24 27 C18 33 10 35 4 35Z' fill='%23f3e6c8' stroke='%23452b20' stroke-width='1.6'/%3E%3Cpath d='M5 35 C12 27 22 15 33 4' fill='none' stroke='%236b392b' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M9 30 C7 26 7 23 8 20 M13 26 C10 22 10 18 12 15 M17 22 C14 18 15 14 17 11 M21 18 C19 14 20 10 23 7 M12 32 C16 32 19 30 22 27 M17 27 C21 27 25 24 27 21 M22 22 C26 21 29 18 31 14 M27 16 C30 15 32 12 33 9' fill='none' stroke='%23945b42' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M3 37 L5 31 L9 35 Z' fill='%235b3422' stroke='%232e1d13' stroke-width='1'/%3E%3C/svg%3E") 4 36,text;
 }
+
+
+/* Admin banner pencil: visible only to approved site administrators. */
+.site-header{position:relative!important;}
+.site-header>.header-banner-edit{position:absolute!important;top:7px!important;right:8px!important;left:auto!important;bottom:auto!important;z-index:30!important;display:grid!important;place-items:center!important;width:30px!important;height:30px!important;min-width:30px!important;padding:6px!important;margin:0!important;border:1px solid rgba(91,52,45,.55)!important;border-radius:2px!important;background:rgba(244,243,226,.94)!important;color:#5b342d!important;box-shadow:0 1px 4px rgba(35,25,15,.2)!important;cursor:pointer!important;transform:none!important;}
+.site-header>.header-banner-edit svg{display:block!important;width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+.site-header>.header-banner-edit:hover,.site-header>.header-banner-edit:focus-visible{background:#e2e6c9!important;border-color:#81886c!important;}
+.site-header>.header-banner-edit[hidden]{display:none!important;}
+@media(max-width:600px){.site-header>.header-banner-edit{top:5px!important;right:5px!important;width:28px!important;height:28px!important;min-width:28px!important;}}
