@@ -2755,3 +2755,10 @@ html body>.site-toolbar>.language-switcher>.about-toolbar-button>svg{display:blo
 html body.about-page .about-page-emblem{display:block!important;width:clamp(112px,18vw,170px)!important;height:clamp(112px,18vw,170px)!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;margin:0 auto 1.1rem!important;border-radius:50%!important;}
 html body.about-page .about-intro{text-align:center!important;margin-left:auto!important;margin-right:auto!important;}
 @media(max-width:760px){html body>.site-toolbar>.primary-nav>a:not(.is-signed-in-account){flex-basis:27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;}html body>.site-toolbar>.language-switcher>.about-toolbar-button{flex-basis:27px!important;width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;}}
+
+
+/* Family identity in the masthead: emblem at far left, existing wordmark immediately to its right. */
+html body>header.site-header>.wordmark.archive-wordmark{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;}
+html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{display:block!important;flex:0 0 62px!important;width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;max-width:62px!important;max-height:62px!important;object-fit:contain!important;object-position:center!important;border-radius:50%!important;background:#fff!important;padding:2px!important;}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title{flex:0 1 auto!important;align-items:flex-start!important;text-align:left!important;}
+@media(max-width:760px){html body>header.site-header>.wordmark.archive-wordmark{gap:9px!important;}html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{flex-basis:52px!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;}}
