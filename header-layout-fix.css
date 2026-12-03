@@ -2764,5 +2764,7 @@ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title{flex:0 1
 @media(max-width:760px){html body>header.site-header>.wordmark.archive-wordmark{gap:9px!important;}html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{flex-basis:52px!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;}}
 
 
-/* Crop the wide logo artwork to its left-hand emblem only; do not scale the baked-in lettering into the circle. */
-html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{object-fit:cover!important;object-position:left center!important;padding:0!important;overflow:hidden!important;}
+
+
+/* The replacement emblem-logo.png is emblem-only artwork: center the full image without cropping or letter-aware offsets. */
+html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{object-fit:contain!important;object-position:50% 50%!important;padding:2px!important;overflow:visible!important;background:#fff!important;}
