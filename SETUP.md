@@ -26,9 +26,10 @@ For a new project, run `supabase/schema.sql` first. Then run the migrations belo
 7. `supabase/migrations/20261113_editable_thumbnails.sql`
 8. `supabase/migrations/20261116_multiple_record_sources.sql`
 9. `supabase/banner-settings-migration.sql`
-10. `supabase/site-roles-and-member-submissions-migration.sql`
-11. `supabase/site-content-editor-migration.sql`
-12. `supabase/owner-only-website-editing-migration.sql`
+10. `supabase/user-directory-migration.sql`
+11. `supabase/site-roles-and-member-submissions-migration.sql`
+12. `supabase/site-content-editor-migration.sql`
+13. `supabase/owner-only-website-editing-migration.sql`
 
 The site-roles migration enables signed-in members to add records under their own account and upload their own record files. Approved site administrators can edit and delete archive records and manage archive files. The owner alone can grant or revoke administrator roles.
 
