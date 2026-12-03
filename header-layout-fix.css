@@ -2736,3 +2736,11 @@ html body>header.site-header>.header-banner-edit{width:28px!important;height:28p
   html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account{max-width:125px!important;gap:4px!important;padding-right:4px!important;}
   html body>header.site-header+.site-toolbar>.primary-nav>a.account-icon-button.is-signed-in-account .account-username{max-width:82px!important;font-size:11px!important;}
 }
+
+
+/* Shared toolbar refinement: consistent separator and clear current-page state. */
+html body>.site-toolbar{box-sizing:border-box!important;border-top:1px solid rgba(79,49,31,.28)!important;border-bottom:1px solid rgba(79,49,31,.48)!important;box-shadow:0 1px 0 rgba(255,249,231,.35)!important}
+html body>.site-toolbar .primary-nav a[aria-current="page"],
+html body>.site-toolbar .primary-nav a[aria-current="page"]:hover{background:#76513b!important;border-color:#543725!important;color:#fff8e9!important}
+html body>.site-toolbar .primary-nav a[aria-current="page"] .nav-icon{stroke:#fff8e9!important}
+html body>.site-toolbar .primary-nav a:focus-visible{outline:2px solid #6b2838!important;outline-offset:2px!important}
