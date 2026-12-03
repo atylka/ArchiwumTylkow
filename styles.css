@@ -10903,3 +10903,6 @@ html body>.site-toolbar>.language-switcher>.about-toolbar-button img{display:blo
 .site-header>.header-banner-edit:not([hidden]){position:absolute!important;top:7px!important;right:8px!important;left:auto!important;bottom:auto!important;z-index:100!important;display:grid!important;place-items:center!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important;padding:6px!important;transform:none!important;}
 .site-header>.header-banner-edit[hidden]{display:none!important;}
 @media(max-width:600px){.site-header>.header-banner-edit:not([hidden]){top:5px!important;right:5px!important;width:28px!important;height:28px!important;min-width:28px!important;height:28px!important;}}
+
+/* Use the emblem-only crop in the square About toolbar button; the original file is a wide wordmark. */
+html body>.site-toolbar>.language-switcher>.about-toolbar-button img{content:url("emblem-icon.svg?v=20261203-cropped-emblem-1")!important;display:block!important;width:23px!important;height:23px!important;object-fit:cover!important;object-position:center!important;}
