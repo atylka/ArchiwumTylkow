@@ -160,6 +160,19 @@ async function loadFeatures(){if(country.value==="US"){note.textContent="Each st
 fitFeatures();if(statsHeading)statsHeading.textContent=country.value==="US"?"United States · States":"Małopolskie · Counties";renderStats();if(title)title.textContent=country.value==="US"?"Choose a state on the map":"Choose a county on the map";if(count)count.textContent="Select an area to inspect matching archive records.";if(recordBox)recordBox.replaceChildren(text("p","Select a county or state to see matching records."));}
 async function loadRecords(){if(!configured||!window.supabase){note.textContent="The archive connection is not configured; the map can show boundaries but not record coverage.";return;}const client=window.tylkaSupabaseClient||(window.tylkaSupabaseClient=window.supabase.createClient(config.url,config.anonKey));records=[];for(let start=0;;start+=1000){const {data,error}=await client.from("archive_records").select("id,title,category,location,description,record_date,created_at").order("created_at",{ascending:false}).range(start,start+999);if(error)throw error;const batch=data||[];records.push(...batch);if(batch.length<1000)break;}if(activity){activity.replaceChildren();records.slice(0,5).forEach(r=>{const item=document.createElement("article");item.className="activity-log-item";item.append(text("strong",r.title||"Untitled record","activity-log-entry-title"),text("span",[(r.category||"Record"),r.created_at?new Date(r.created_at).toLocaleDateString():""].filter(Boolean).join(" · "),"activity-log-entry-meta"));activity.append(item);});if(!records.length)activity.append(text("p","No records have been added yet.","empty-state"));}}
 async function refresh(){try{await loadFeatures();}catch(e){canvas.replaceChildren(text("p","The map could not be displayed: "+e.message,"coverage-loading"));console.error("Tylka coverage map:",e);}}
-country.addEventListener("change",refresh);
+country.addEventListener("change",()=>{
+ document.querySelectorAll(".coverage-country-button").forEach(button=>{
+  const active=button.dataset.country===country.value;
+  button.classList.toggle("is-active",active);
+  button.setAttribute("aria-pressed",active?"true":"false");
+ });
+ statsHeading.textContent=country.value==="US"?"United States – States":"Małopolskie – Counties";
+ refresh();
+});
+document.querySelectorAll(".coverage-country-button").forEach(button=>button.addEventListener("click",()=>{
+ if(country.value===button.dataset.country)return;
+ country.value=button.dataset.country;
+ country.dispatchEvent(new Event("change"));
+}));
 (async()=>{try{await loadRecords();}catch(e){note.textContent="The archive records could not be loaded: "+e.message;}await refresh();})();
 })();
