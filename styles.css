@@ -11097,3 +11097,114 @@ body:not(.coverage-home) .genealogy-search-main>.section-intro{margin:3px 0 8px!
  }
  body:not(.coverage-home) .admin-studio-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
 }
+
+
+/* 2026-12-03: Geneteka reference layout — compact centered pages and open area lists. */
+body.coverage-home{
+  box-sizing:border-box!important;
+  width:min(700px,100%)!important;
+  max-width:700px!important;
+  margin:0 auto!important;
+  border-left:1px solid #b7a98e!important;
+  border-right:1px solid #b7a98e!important;
+}
+body.coverage-home .site-header,
+body.coverage-home>.site-toolbar,
+body.coverage-home>.site-footer{width:100%!important;max-width:100%!important}
+body.coverage-home .coverage-home-main{
+  width:100%!important;max-width:none!important;
+  margin:0!important;padding:7px 8px 10px!important;
+}
+body.coverage-home .coverage-panel{padding:0!important}
+body.coverage-home .coverage-map-frame{
+  grid-template-columns:minmax(0,1.62fr) minmax(205px,1fr)!important;
+  gap:5px!important;align-items:start!important;
+}
+body.coverage-home .coverage-map-column{padding:0!important}
+body.coverage-home #coverage-map-canvas{padding:0!important}
+body.coverage-home #coverage-map-canvas .coverage-vector-map{
+  width:100%!important;max-width:100%!important;height:auto!important;
+}
+body.coverage-home .coverage-stats{padding:2px 3px!important}
+body.coverage-home .coverage-stats h2{
+  margin:0 0 4px!important;padding:3px 2px!important;
+  border-bottom:1px solid #c9b99e!important;
+  font:600 .86rem/1.2 Georgia,serif!important;
+}
+body.coverage-home .coverage-stats-scroll{max-height:none!important;overflow:visible!important}
+body.coverage-home .coverage-stats-table{
+  width:100%!important;border-collapse:collapse!important;
+  font: .68rem/1.16 Georgia,"Times New Roman",serif!important;
+}
+body.coverage-home .coverage-stats-table thead th{
+  padding:2px 3px!important;border:0!important;
+  background:#e7ddc9!important;color:#4b392c!important;
+  text-align:left!important;font-weight:700!important;
+}
+body.coverage-home .coverage-stats-table thead th:last-child,
+body.coverage-home .coverage-stats-table tbody td:last-child,
+body.coverage-home .coverage-stats-table tfoot th:last-child{text-align:right!important}
+body.coverage-home .coverage-stats-table tbody tr,
+body.coverage-home .coverage-stats-table tbody td{
+  border:0!important;background:transparent!important;
+}
+body.coverage-home .coverage-stats-table tbody td{
+  padding:1.5px 3px!important;color:#805a42!important;
+}
+body.coverage-home .coverage-stats-table tbody tr:hover td{
+  background:#eee4d1!important;color:#5b342d!important;
+}
+body.coverage-home .coverage-stats-table tbody tr.is-selected td{
+  background:#e8dcc5!important;font-weight:700!important;
+}
+body.coverage-home .coverage-stats-table tfoot th{
+  padding:3px!important;border:0!important;border-top:1px solid #bca98a!important;
+  background:#e7ddc9!important;color:#4b392c!important;
+}
+body.coverage-home .home-place-search{
+  display:grid!important;grid-template-columns:1fr!important;
+  gap:2px!important;margin:3px 0 5px!important;padding:0!important;
+}
+body.coverage-home .home-place-search label{font-size:.66rem!important;margin:0!important}
+body.coverage-home .home-place-search>div{display:flex!important;gap:3px!important}
+body.coverage-home .home-place-search input,
+body.coverage-home .home-place-search button{
+  box-sizing:border-box!important;height:24px!important;min-height:24px!important;
+  padding:2px 5px!important;font: .67rem Georgia,serif!important;
+}
+body.coverage-home .coverage-note{margin:4px 0 0!important;font-size:.62rem!important}
+body.coverage-home .coverage-legend{display:none!important}
+
+/* Keep record search compact and centered like the reference index. */
+body.genealogy-search-page .genealogy-search-main{
+  box-sizing:border-box!important;width:calc(100% - 16px)!important;
+  max-width:700px!important;margin:7px auto!important;padding:0!important;
+}
+body.genealogy-search-page .genealogy-search-panel{
+  margin:0!important;padding:8px!important;
+}
+body.genealogy-search-page .geneteka-type-tabs{margin:0 0 6px!important;gap:3px!important}
+body.genealogy-search-page .geneteka-search-heading{margin:3px 0!important}
+body.genealogy-search-page .genealogy-search-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:5px 7px!important;margin:5px 0!important;
+}
+body.genealogy-search-page .genealogy-search-grid label{
+  min-width:0!important;font-size:.7rem!important;gap:2px!important;
+}
+body.genealogy-search-page .genealogy-search-grid input,
+body.genealogy-search-page .genealogy-search-grid select{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:26px!important;height:26px!important;padding:3px 5px!important;
+  font-size:.73rem!important;
+}
+body.genealogy-search-page .geneteka-more-filters{margin:4px 0!important}
+body.genealogy-search-page .geneteka-results-toolbar{margin:5px 0!important;padding:4px 0!important}
+@media(max-width:600px){
+ body.coverage-home{width:100%!important;border-left:0!important;border-right:0!important}
+ body.coverage-home .coverage-home-main{padding:6px!important}
+ body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important}
+ body.coverage-home .coverage-stats{padding:6px 2px!important}
+ body.coverage-home .coverage-stats-scroll{max-height:300px!important;overflow:auto!important}
+ body.genealogy-search-page .genealogy-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
