@@ -11014,3 +11014,13 @@ body.coverage-home #coverage-map-canvas .coverage-vector-map{
   body.coverage-home #coverage-map-canvas{height:390px!important;min-height:390px!important;}
   body.coverage-home #coverage-map-canvas .coverage-vector-map{width:116%!important;margin-left:-8%!important;}
 }
+
+
+/* Site Management Center controls */
+.admin-tool-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.admin-tool-row label{font-weight:700;color:#5b342d}
+.admin-tool-row select{min-width:230px;min-height:42px;padding:8px 10px;border:1px solid #b6a384;background:#fffaf0;color:#352820;font:inherit}
+.admin-studio-section .button{margin:5px 7px 5px 0;min-height:38px;padding:8px 12px;font-size:14px}
+.admin-studio-section>a:not(.button){display:inline-block;margin:7px 9px 5px 0}
+.admin-tool-note{padding:9px 11px;background:#eee5d3;border-left:3px solid #9b805c;font-size:13px}
+@media(max-width:600px){.admin-tool-row{align-items:stretch;flex-direction:column}.admin-tool-row select,.admin-tool-row button{width:100%}}
