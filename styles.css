@@ -11024,3 +11024,79 @@ body.coverage-home #coverage-map-canvas .coverage-vector-map{
 .admin-studio-section>a:not(.button){display:inline-block;margin:7px 9px 5px 0}
 .admin-tool-note{padding:9px 11px;background:#eee5d3;border-left:3px solid #9b805c;font-size:13px}
 @media(max-width:600px){.admin-tool-row{align-items:stretch;flex-direction:column}.admin-tool-row select,.admin-tool-row button{width:100%}}
+
+
+/* Site-wide whitespace reduction: compact Geneteka-like content rhythm. */
+body:not(.coverage-home){min-height:0!important;}
+body:not(.coverage-home) main#main-content,
+body:not(.coverage-home) main.archive-page,
+body:not(.coverage-home) main.genealogy-search-main,
+body:not(.coverage-home) main.account-main,
+body:not(.coverage-home) main.public-profile-main,
+body:not(.coverage-home) main.user-directory-main,
+body:not(.coverage-home) main.about-content,
+body:not(.coverage-home) main.admin-dashboard{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  margin-top:8px!important;
+  margin-bottom:8px!important;
+  padding-top:10px!important;
+  padding-bottom:12px!important;
+}
+body:not(.coverage-home) .archive-page-header,
+body:not(.coverage-home) .genealogy-search-heading,
+body:not(.coverage-home) .admin-studio-heading,
+body:not(.coverage-home) .account-page-header,
+body:not(.coverage-home) .public-profile-heading{
+  margin:0 0 9px!important;
+  padding:0 0 7px!important;
+}
+body:not(.coverage-home) .archive-page-header h1,
+body:not(.coverage-home) .genealogy-search-heading h1,
+body:not(.coverage-home) .admin-studio-heading h1,
+body:not(.coverage-home) main h1{
+  margin:2px 0 6px!important;
+}
+body:not(.coverage-home) .archive-page-header p,
+body:not(.coverage-home) .genealogy-search-heading p,
+body:not(.coverage-home) .admin-studio-heading p,
+body:not(.coverage-home) .section-intro{
+  margin:4px 0 7px!important;
+}
+body:not(.coverage-home) .archive-folder-content,
+body:not(.coverage-home) .genealogy-search-panel,
+body:not(.coverage-home) .genealogy-results-panel,
+body:not(.coverage-home) .manage-records-panel,
+body:not(.coverage-home) .account-card,
+body:not(.coverage-home) .public-profile-card,
+body:not(.coverage-home) .user-directory-panel,
+body:not(.coverage-home) .about-public-content{
+  margin-top:8px!important;margin-bottom:8px!important;
+  padding-top:10px!important;padding-bottom:10px!important;
+}
+body:not(.coverage-home) .admin-dashboard{padding-top:10px!important;padding-bottom:12px!important}
+body:not(.coverage-home) .admin-studio-heading{padding-top:0!important;padding-bottom:8px!important}
+body:not(.coverage-home) .admin-studio-grid{gap:8px!important;margin:10px 0!important}
+body:not(.coverage-home) .admin-studio-section{margin:0!important;padding:11px!important}
+body:not(.coverage-home) .admin-studio-section p{margin:5px 0!important;line-height:1.35!important}
+body:not(.coverage-home) .public-profile-main{padding:12px 14px!important}
+body:not(.coverage-home) .public-profile-card{gap:14px!important;margin:8px 0!important;padding:12px!important}
+body:not(.coverage-home) .account-main{padding:12px!important}
+body:not(.coverage-home) .site-footer{margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
+body:not(.coverage-home) .site-footer p{margin:2px 0!important}
+body:not(.coverage-home) section,body:not(.coverage-home) article{scroll-margin-top:8px}
+body:not(.coverage-home) .genealogy-search-main>.section-intro{margin:3px 0 8px!important}
+@media(max-width:760px){
+ body:not(.coverage-home) main#main-content,
+ body:not(.coverage-home) main.archive-page,
+ body:not(.coverage-home) main.genealogy-search-main,
+ body:not(.coverage-home) main.account-main,
+ body:not(.coverage-home) main.public-profile-main,
+ body:not(.coverage-home) main.user-directory-main,
+ body:not(.coverage-home) main.about-content,
+ body:not(.coverage-home) main.admin-dashboard{
+   margin-top:5px!important;margin-bottom:5px!important;
+   padding:8px 9px 10px!important;
+ }
+ body:not(.coverage-home) .admin-studio-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+}
