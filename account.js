@@ -51,7 +51,7 @@
     if(!ownerNote||adminManager)return;
     adminManager=document.createElement("section");
     adminManager.className="site-admin-manager";
-    adminManager.innerHTML='<h3>Administrator access</h3><p>Grant or remove site-editing access for registered members. Regular members can still submit records without this role.</p><div class="site-admin-grant-row"><label for="site-admin-member-select">Member account</label><select id="site-admin-member-select"><option value="">Loading members…</option></select><button type="button" class="small-button" id="site-admin-grant">Grant admin</button></div><p class="site-admin-manager-status" id="site-admin-manager-status" role="status"></p><div class="site-admin-current-list" id="site-admin-current-list"></div>';
+    adminManager.innerHTML='<h3>Administrator access</h3><p>Grant or remove record-management access for registered members. Regular members can still submit records. Website design and banner editing remain owner-only.</p><div class="site-admin-grant-row"><label for="site-admin-member-select">Member account</label><select id="site-admin-member-select"><option value="">Loading members…</option></select><button type="button" class="small-button" id="site-admin-grant">Grant admin</button></div><p class="site-admin-manager-status" id="site-admin-manager-status" role="status"></p><div class="site-admin-current-list" id="site-admin-current-list"></div>';
     ownerNote.append(adminManager);
     const status=adminManager.querySelector("#site-admin-manager-status");
     const select=adminManager.querySelector("#site-admin-member-select");
