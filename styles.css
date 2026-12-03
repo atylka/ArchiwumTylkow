@@ -10906,3 +10906,43 @@ html body>.site-toolbar>.language-switcher>.about-toolbar-button img{display:blo
 
 /* Use the emblem-only crop in the square About toolbar button; the original file is a wide wordmark. */
 html body>.site-toolbar>.language-switcher>.about-toolbar-button img{content:url("emblem-icon.svg?v=20261203-cropped-emblem-1")!important;display:block!important;width:23px!important;height:23px!important;object-fit:cover!important;object-position:center!important;}
+
+
+/* 2026-12-03: give the Małopolskie coverage map the full section; remove its color key. */
+body.coverage-home .coverage-map-frame{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;max-width:100%!important;min-height:0!important;
+  gap:0!important;align-items:stretch!important;
+}
+body.coverage-home .coverage-map-column{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body.coverage-home #coverage-map-canvas .coverage-vector-map{
+  display:block!important;position:static!important;
+  width:116%!important;max-width:none!important;height:auto!important;
+  margin:0 0 0 -8%!important;transform:none!important;
+}
+body.coverage-home .coverage-legend{display:none!important;}
+body.coverage-home .coverage-stats{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border-top:1px solid rgba(138,101,69,.35)!important;
+}
+@media(max-width:760px){
+  body.coverage-home .coverage-map-frame{grid-template-columns:minmax(0,1fr)!important;}
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{
+    width:108%!important;max-width:none!important;margin-left:-4%!important;
+  }
+}
+@media(max-width:420px){
+  body.coverage-home #coverage-map-canvas .coverage-vector-map{
+    width:104%!important;margin-left:-2%!important;
+  }
+}
