@@ -15,8 +15,10 @@
     aboutLink.dataset.aboutToolbarLink="";
     aboutLink.title="About Archiwum";
     aboutLink.setAttribute("aria-label","About Archiwum Tylków");
-    aboutLink.innerHTML='<img src="emblem-logo.png?v=20261202-about-toolbar-1" alt="" aria-hidden="true">';
+    aboutLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>';
   }
+  // Use a clear, dependable About symbol instead of relying on the raster emblem in the toolbar.
+  aboutLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>';
   const languageSwitcher=toolbar.querySelector('.language-switcher');
   if(languageSwitcher) languageSwitcher.appendChild(aboutLink);
   else toolbar.insertBefore(aboutLink,nav);
