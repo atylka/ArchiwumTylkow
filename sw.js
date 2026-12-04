@@ -1,11 +1,11 @@
-const VERSION='tylka-app-20261204-country-terminology-4';
+const VERSION='tylka-app-20261204-country-terminology-5';
 const SHELL=[
  './','./index.html','./emblem-logo.svg','./about.html','./account.html','./add-record.html','./admin.html','./archive.html','./area-records.html','./parish-directory.html','./profile.html','./search.html','./user-directory.html','./location-registry.html',
  './styles.css?v=20261203-site-vertical-margin-1','./header-layout-fix.css?v=20261204-unified-page-width-1',
  './supabase-config.js','./script.js?v=20261120-header-add-record-1','./site-accessibility.js?v=20261204-shared-shell-1','./site-ui.js?v=20261204-shared-shell-1','./site-editor.js?v=20261204-shared-shell-1',
  './language.js?v=20261204-country-terminology-2','./thumbnail-tools.js?v=20261116-site-audit-cache-1','./coverage-map.js?v=20261204-country-terminology-3',
  './archive.js?v=20261204-country-terminology-3','./archive.js?v=20261204-country-terminology-3','./account.js?v=20261203-site-audit-1','./admin.js?v=20261203-owner-editor-fix-1',
- './about.js?v=20261201-about-editor-visible-1','./area-records.js?v=20261130-geneteka-area-8','./parish-directory.js?v=20261202-parish-audit-fix-1','./search.js?v=20261204-country-terminology-3','./profile.js?v=20261201-cache-refresh-2','./user-directory.js?v=20261201-public-admin-badge-1',
+ './about.js?v=20261201-about-editor-visible-1','./area-records.js?v=20261130-geneteka-area-8','./parish-directory.js?v=20261204-country-terminology-2','./search.js?v=20261204-country-terminology-3','./profile.js?v=20261201-cache-refresh-2','./user-directory.js?v=20261201-public-admin-badge-1',
  './pwa-register.js?v=20261204-shared-shell-1','./pwa-register.js?v=20261204-shared-shell-1',
 './brand-seal.svg','./icon.svg','./manifest.webmanifest'
 ];
