@@ -2884,3 +2884,30 @@ html body:not(.no-site-frame)>main{
     margin-left:6px!important;margin-right:6px!important;
   }
 }
+
+
+/* 2026-12-04: typographic two-line wordmark replaces the circular header emblem. */
+.site-header .header-family-emblem{display:none!important}
+.site-header .archive-wordmark{gap:0!important;flex:0 1 230px!important;max-width:230px!important}
+.site-header .archive-wordmark .wordmark-title{
+  width:190px!important;max-width:190px!important;flex:0 1 190px!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;
+  overflow:visible!important;text-align:center!important;
+}
+.site-header .archive-wordmark .wordmark-title strong{
+  width:100%!important;margin:0!important;padding:0!important;
+  color:#541522!important;font:400 31px/.88 "Great Vibes","EB Garamond",Georgia,serif!important;
+  letter-spacing:.01em!important;text-align:center!important;
+}
+.site-header .archive-wordmark .wordmark-title small{
+  width:100%!important;margin:0!important;padding:0!important;
+  color:#541522!important;font:400 39px/.88 "Great Vibes","EB Garamond",Georgia,serif!important;
+  letter-spacing:0!important;text-align:center!important;text-transform:none!important;
+}
+.site-header .archive-wordmark .wordmark-family-name{font:inherit!important;letter-spacing:inherit!important}
+@media(max-width:600px){
+  .site-header .archive-wordmark{flex-basis:160px!important;max-width:160px!important}
+  .site-header .archive-wordmark .wordmark-title{width:155px!important;max-width:155px!important;flex-basis:155px!important}
+  .site-header .archive-wordmark .wordmark-title strong{font-size:26px!important}
+  .site-header .archive-wordmark .wordmark-title small{font-size:33px!important}
+}
