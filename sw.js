@@ -1,4 +1,4 @@
-const VERSION='tylka-app-20261204-wordmark-1';
+const VERSION='tylka-app-20261204-wordmark-2';
 const SHELL=[
  './','./index.html','./emblem-logo.svg','./about.html','./account.html','./add-record.html','./admin.html','./archive.html','./area-records.html','./parish-directory.html','./profile.html','./search.html','./user-directory.html','./location-registry.html',
  './styles.css?v=20261203-site-vertical-margin-1','./header-layout-fix.css?v=20261204-unified-page-width-1',
