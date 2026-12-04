@@ -2780,3 +2780,38 @@ html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{
     min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important;
   }
 }
+
+
+/* Geneteka-inspired masthead: seal fills the header's left edge, followed by a fine divider and stacked title. */
+html body>header.site-header>.wordmark.archive-wordmark{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:14px!important;
+  box-sizing:border-box!important;padding:8px 18px!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{
+  display:block!important;flex:0 0 82px!important;
+  width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;
+  max-width:68px!important;max-height:68px!important;box-sizing:content-box!important;
+  object-fit:contain!important;object-position:center!important;
+  border:0!important;border-right:1px solid rgba(76,48,27,.62)!important;
+  border-radius:0!important;background:transparent!important;padding:0 14px 0 0!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;text-align:left!important;gap:2px!important;
+  margin:0!important;line-height:1.12!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>strong{
+  font-size:clamp(17px,2vw,24px)!important;letter-spacing:.13em!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
+  font-size:clamp(13px,1.45vw,17px)!important;font-style:italic!important;
+}
+@media(max-width:760px){
+ html body>header.site-header>.wordmark.archive-wordmark{gap:10px!important;padding:6px 10px!important;}
+ html body>header.site-header>.wordmark.archive-wordmark>.header-family-emblem{
+  flex-basis:68px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;padding-right:9px!important;
+ }
+ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>strong{font-size:16px!important;letter-spacing:.08em!important;}
+ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{font-size:12px!important;}
+}
