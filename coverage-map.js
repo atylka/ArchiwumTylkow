@@ -28,7 +28,8 @@ function parishCount(f){
  });
  return names.size;
 }
-function placeCount(f){const places=new Set();matching(f).forEach(record=>{const value=String(record.location||"").trim();if(value)places.add(norm(value));});return places.size;}\nfunction color(n,max){if(!n)return "#d0c8b8";const step=Math.floor((n-1)/5);const shades=["#d9a29a","#c9827b","#bd6a62","#ad5552","#963541","#842a37","#70202b","#5e1725"];return shades[Math.min(step,shades.length-1)];}
+function placeCount(f){const places=new Set();matching(f).forEach(record=>{const value=String(record.location||"").trim();if(value)places.add(norm(value));});return places.size;}
+function color(n,max){if(!n)return "#d0c8b8";const step=Math.floor((n-1)/5);const shades=["#d9a29a","#c9827b","#bd6a62","#ad5552","#963541","#842a37","#70202b","#5e1725"];return shades[Math.min(step,shades.length-1)];}
 function styleFeature(f){const n=matching(f).length,max=Math.max(1,...features.map(x=>matching(x).length));return{color:"#f5ead4",weight:1.25,opacity:1,fillColor:color(n,max),fillOpacity:n?0.9:0.72};}
 function geometryRings(g){
  if(!g)return [];
@@ -147,7 +148,9 @@ function renderStats(){
   const tr=document.createElement("tr");
   tr.className="coverage-stats-row"+(selectedFeature===row.feature?" is-selected":"")+(row.count?"":" is-empty");
   tr.tabIndex=row.count?0:-1;tr.setAttribute("role",row.count?"button":"row");
-  tr.setAttribute("aria-label",row.name+": "+parishCount(row.feature)+" parishes, "+row.count.toLocaleString()+" matching records"+(row.count?"":"; unavailable until records are added"));
+  const placeCountValue=country.value==="US"?placeCount(row.feature):parishCount(row.feature),placeLabel=country.value==="US"?"locations":"parishes";
+  tr.setAttribute("aria-label",row.name+": "+placeCountValue+" "+placeLabel+", "+row.count.toLocaleString()+" matching records"+(row.count?"":"; unavailable until records are added"));
+  tr.append(text("td",row.name),text("td",String(placeCountValue)),text("td",row.count.toLocaleString()));
   tr.append(text("td",row.name),text("td",String(parishCount(row.feature))),text("td",row.count.toLocaleString()));
   const choose=()=>{if(!row.count)return;selectArea(row.feature);const target=areaPaths.get(row.feature);if(target)target.focus();};
   tr.addEventListener("click",()=>openArea(row.feature));tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openArea(row.feature);}});
