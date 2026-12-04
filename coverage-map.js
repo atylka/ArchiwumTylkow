@@ -151,7 +151,6 @@ function renderStats(){
   const placeCountValue=country.value==="US"?placeCount(row.feature):parishCount(row.feature),placeLabel=country.value==="US"?"locations":"parishes";
   tr.setAttribute("aria-label",row.name+": "+placeCountValue+" "+placeLabel+", "+row.count.toLocaleString()+" matching records"+(row.count?"":"; unavailable until records are added"));
   tr.append(text("td",row.name),text("td",String(placeCountValue)),text("td",row.count.toLocaleString()));
-  tr.append(text("td",row.name),text("td",String(parishCount(row.feature))),text("td",row.count.toLocaleString()));
   const choose=()=>{if(!row.count)return;selectArea(row.feature);const target=areaPaths.get(row.feature);if(target)target.focus();};
   tr.addEventListener("click",()=>openArea(row.feature));tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openArea(row.feature);}});
   statsBody.append(tr);
