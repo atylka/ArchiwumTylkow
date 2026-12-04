@@ -2848,3 +2848,39 @@ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
 html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title .wordmark-family-name{
   font-weight:400!important;
 }
+
+
+/* 2026-12-04: one shared page frame width across every site page. */
+html body:not(.no-site-frame){
+  box-sizing:border-box!important;
+  width:min(700px,100%)!important;
+  max-width:700px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  border-left:1px solid #b7a98e!important;
+  border-right:1px solid #b7a98e!important;
+}
+html body:not(.no-site-frame)>.site-header,
+html body:not(.no-site-frame)>.site-toolbar,
+html body:not(.no-site-frame)>.site-footer{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+html body:not(.no-site-frame)>main{
+  box-sizing:border-box!important;
+  width:calc(100% - 20px)!important;
+  max-width:none!important;
+  margin-left:10px!important;
+  margin-right:10px!important;
+}
+@media(max-width:700px){
+  html body:not(.no-site-frame){
+    width:100%!important;max-width:100%!important;
+    border-left:0!important;border-right:0!important;
+  }
+  html body:not(.no-site-frame)>main{
+    width:calc(100% - 12px)!important;
+    margin-left:6px!important;margin-right:6px!important;
+  }
+}
