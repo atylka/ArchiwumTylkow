@@ -2911,3 +2911,22 @@ html body:not(.no-site-frame)>main{
   .site-header .archive-wordmark .wordmark-title strong{font-size:26px!important}
   .site-header .archive-wordmark .wordmark-title small{font-size:33px!important}
 }
+
+
+/* Use the exact two requested words; suppress the previous longer header wording. */
+.site-header .archive-wordmark .wordmark-title strong,
+.site-header .archive-wordmark .wordmark-title small{font-size:0!important}
+.site-header .archive-wordmark .wordmark-title strong::before{
+  content:"Archiwum";display:block;width:100%;
+  font:400 31px/.88 "Great Vibes","EB Garamond",Georgia,serif;
+  color:#541522;text-align:center;letter-spacing:.01em;
+}
+.site-header .archive-wordmark .wordmark-title small::before{
+  content:"Tylków";display:block;width:100%;
+  font:400 39px/.88 "Great Vibes","EB Garamond",Georgia,serif;
+  color:#541522;text-align:center;letter-spacing:0;
+}
+@media(max-width:600px){
+  .site-header .archive-wordmark .wordmark-title strong::before{font-size:26px}
+  .site-header .archive-wordmark .wordmark-title small::before{font-size:33px}
+}
