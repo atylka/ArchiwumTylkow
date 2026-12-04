@@ -2930,3 +2930,38 @@ html body:not(.no-site-frame)>main{
   .site-header .archive-wordmark .wordmark-title strong::before{font-size:26px}
   .site-header .archive-wordmark .wordmark-title small::before{font-size:33px}
 }
+
+
+/* Final header lockup: exactly two centered lines, with the lower surname scaled wider. */
+html body header.site-header .wordmark.archive-wordmark{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;width:auto!important;max-width:260px!important;min-width:190px!important;
+  margin:0!important;padding:0!important;gap:0!important;overflow:visible!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:220px!important;max-width:220px!important;min-width:220px!important;margin:0!important;padding:0!important;
+  gap:0!important;line-height:.88!important;text-align:center!important;overflow:visible!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title strong,
+html body header.site-header .archive-wordmark .wordmark-title small{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  font-size:0!important;line-height:.9!important;letter-spacing:0!important;text-transform:none!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title strong::before{
+  content:"Archiwum"!important;display:block!important;width:100%!important;
+  color:#541522!important;font:400 34px/.9 "Great Vibes","Brush Script MT",cursive!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+html body header.site-header .archive-wordmark .wordmark-title small::before{
+  content:"Tylków"!important;display:block!important;width:100%!important;
+  color:#541522!important;font:400 47px/.88 "Great Vibes","Brush Script MT",cursive!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+html body header.site-header .header-family-emblem{display:none!important}
+@media(max-width:600px){
+ html body header.site-header .wordmark.archive-wordmark{min-width:0!important;max-width:180px!important}
+ html body header.site-header .archive-wordmark .wordmark-title{width:175px!important;min-width:175px!important;max-width:175px!important}
+ html body header.site-header .archive-wordmark .wordmark-title strong::before{font-size:28px!important}
+ html body header.site-header .archive-wordmark .wordmark-title small::before{font-size:39px!important}
+}
