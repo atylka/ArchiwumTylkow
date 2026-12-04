@@ -1,7 +1,7 @@
-const VERSION='tylka-app-20261204-masthead-divider-1';
+const VERSION='tylka-app-20261204-family-name-emphasis-1';
 const SHELL=[
  './','./index.html','./emblem-logo.svg','./about.html','./account.html','./add-record.html','./admin.html','./archive.html','./area-records.html','./parish-directory.html','./profile.html','./search.html','./user-directory.html','./location-registry.html',
- './styles.css?v=20261203-site-vertical-margin-1','./header-layout-fix.css?v=20261204-masthead-divider-1',
+ './styles.css?v=20261203-site-vertical-margin-1','./header-layout-fix.css?v=20261204-family-name-emphasis-1',
  './supabase-config.js','./script.js?v=20261120-header-add-record-1','./site-accessibility.js?v=20261102-a11y2','./site-ui.js?v=20261203-banner-upload-sdk-2','./site-editor.js?v=20261203-management-center-1',
  './language.js?v=20261203-about-pencil-fix-1','./thumbnail-tools.js?v=20261116-site-audit-cache-1','./coverage-map.js?v=20261203-country-buttons-1',
  './archive.js?v=20261201-site-roles-3','./archive.js?v=20261201-manage-records-search-layout-1','./account.js?v=20261203-site-audit-1','./admin.js?v=20261203-owner-editor-fix-1',
