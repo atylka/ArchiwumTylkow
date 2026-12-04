@@ -2839,3 +2839,12 @@ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title .wordmar
   font-size:18px!important;line-height:1.05!important;
  }
 }
+
+
+/* Keep the family-name line elegant and lighter, not heavy bold. */
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
+  font-weight:400!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title .wordmark-family-name{
+  font-weight:400!important;
+}
