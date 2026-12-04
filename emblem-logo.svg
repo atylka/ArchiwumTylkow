@@ -1,30 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">Archiwum Genealogiczne – Rodzina Tylków</title>
 <defs>
-  <path id="topArc" d="M 62,256 A 194,194 0 0,1 450,256"/>
-  <path id="bottomArc" d="M 450,256 A 194,194 0 0,1 62,256"/>
+  <path id="topArc" d="M 75,256 A 181,181 0 0,1 437,256"/>
+  <path id="bottomArc" d="M 75,256 A 181,181 0 0,0 437,256"/>
 </defs>
-<circle cx="256" cy="256" r="246" fill="#f7ecd3" stroke="#5a2b12" stroke-width="10"/>
-<circle cx="256" cy="256" r="229" fill="none" stroke="#5a2b12" stroke-width="3"/>
-<circle cx="256" cy="256" r="168" fill="none" stroke="#5a2b12" stroke-width="4"/>
-<text fill="#5a2b12" font-family="Georgia,serif" font-size="28" font-weight="bold" letter-spacing="1.2">
+<!-- Transparent outside the seal; no white outer border -->
+<circle cx="256" cy="256" r="248" fill="#ead2a6"/>
+<circle cx="256" cy="256" r="239" fill="none" stroke="#542b16" stroke-width="9"/>
+<circle cx="256" cy="256" r="224" fill="none" stroke="#542b16" stroke-width="3"/>
+<circle cx="256" cy="256" r="166" fill="none" stroke="#542b16" stroke-width="3"/>
+<text fill="#542b16" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" letter-spacing="1.25">
   <textPath href="#topArc" startOffset="50%" text-anchor="middle">ARCHIWUM GENEALOGICZNE</textPath>
 </text>
-<text fill="#5a2b12" font-family="Georgia,serif" font-size="30" font-weight="bold" letter-spacing="1.5">
+<text fill="#542b16" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="bold" letter-spacing="1.5">
   <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">RODZINA TYLKÓW</textPath>
 </text>
-<circle cx="61" cy="256" r="7" fill="#5a2b12"/><circle cx="451" cy="256" r="7" fill="#5a2b12"/>
-<g fill="none" stroke="#5a2b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
- <path d="M256 345V214M256 260L205 213M256 278L310 220M205 213L177 180M205 213L218 172M310 220L295 175M310 220L345 188M256 214L256 160"/>
+<circle cx="74" cy="256" r="6" fill="#542b16"/>
+<circle cx="438" cy="256" r="6" fill="#542b16"/>
+<!-- A fuller, recognizable family tree with a substantial trunk and branching canopy -->
+<g fill="none" stroke="#542b16" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M256 354 C253 319 256 280 256 238 C256 207 256 180 256 151" stroke-width="10"/>
+  <path d="M255 280 C225 255 199 231 179 197" stroke-width="8"/>
+  <path d="M257 270 C288 245 315 220 336 187" stroke-width="8"/>
+  <path d="M255 309 C218 296 188 278 160 252" stroke-width="8"/>
+  <path d="M258 307 C293 293 324 273 354 247" stroke-width="8"/>
+  <path d="M256 231 C236 211 224 190 216 166" stroke-width="7"/>
+  <path d="M257 225 C278 203 291 183 300 159" stroke-width="7"/>
+  <path d="M256 354 C215 350 184 355 145 369" stroke-width="5"/>
+  <path d="M256 354 C299 350 330 355 367 369" stroke-width="5"/>
 </g>
-<g fill="#5a2b12">
- <ellipse cx="177" cy="180" rx="12" ry="22" transform="rotate(-42 177 180)"/>
- <ellipse cx="218" cy="172" rx="12" ry="22" transform="rotate(25 218 172)"/>
- <ellipse cx="256" cy="160" rx="12" ry="22"/>
- <ellipse cx="295" cy="175" rx="12" ry="22" transform="rotate(-25 295 175)"/>
- <ellipse cx="345" cy="188" rx="12" ry="22" transform="rotate(42 345 188)"/>
- <ellipse cx="205" cy="245" rx="11" ry="20" transform="rotate(-55 205 245)"/>
- <ellipse cx="308" cy="250" rx="11" ry="20" transform="rotate(55 308 250)"/>
+<g fill="#542b16">
+  <ellipse cx="170" cy="187" rx="13" ry="27" transform="rotate(-38 170 187)"/>
+  <ellipse cx="213" cy="158" rx="12" ry="25" transform="rotate(-18 213 158)"/>
+  <ellipse cx="256" cy="143" rx="13" ry="28"/>
+  <ellipse cx="302" cy="158" rx="12" ry="25" transform="rotate(18 302 158)"/>
+  <ellipse cx="342" cy="187" rx="13" ry="27" transform="rotate(38 342 187)"/>
+  <ellipse cx="151" cy="247" rx="12" ry="25" transform="rotate(-57 151 247)"/>
+  <ellipse cx="190" cy="230" rx="11" ry="23" transform="rotate(-35 190 230)"/>
+  <ellipse cx="361" cy="245" rx="12" ry="25" transform="rotate(57 361 245)"/>
+  <ellipse cx="322" cy="228" rx="11" ry="23" transform="rotate(35 322 228)"/>
+  <ellipse cx="187" cy="285" rx="12" ry="24" transform="rotate(-65 187 285)"/>
+  <ellipse cx="326" cy="285" rx="12" ry="24" transform="rotate(65 326 285)"/>
 </g>
-<path d="M165 354Q256 328 347 354" fill="none" stroke="#5a2b12" stroke-width="6" stroke-linecap="round"/>
 </svg>
