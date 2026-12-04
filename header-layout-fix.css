@@ -2815,3 +2815,27 @@ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
  html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>strong{font-size:16px!important;letter-spacing:.08em!important;}
  html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{font-size:12px!important;}
 }
+
+
+/* Masthead type hierarchy: make the family name the prominent line. */
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>strong{
+  font-size:clamp(13px,1.45vw,17px)!important;
+  letter-spacing:.12em!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
+  font-size:clamp(19px,2.25vw,27px)!important;
+  font-weight:600!important;
+  line-height:1.05!important;
+  letter-spacing:.035em!important;
+}
+html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title .wordmark-family-name{
+  font-size:inherit!important;
+}
+@media(max-width:760px){
+ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>strong{
+  font-size:12px!important;letter-spacing:.07em!important;
+ }
+ html body>header.site-header>.wordmark.archive-wordmark>.wordmark-title>small{
+  font-size:18px!important;line-height:1.05!important;
+ }
+}
