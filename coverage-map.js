@@ -18,6 +18,7 @@ function isMalopolskie(f){const p=f.properties||{};const code=String(p.JPT_KOD_J
 function isUsFeature(f){const p=f.properties||{};return norm(p.country||"").includes("united states")||p["ISO3166-1-Alpha-3"]==="USA";}
 function recordMatchesArea(r,f){const loc=norm([r.location,r.description].filter(Boolean).join(" "));if(!loc)return false;const code=String(f.properties?.JPT_KOD_JE||"");const names=[featureName(f),rawFeatureName(f).replace(/^powiat\s+/i,"").replace(/^miasto na prawach powiatu\s*/i,""),...(POLISH_AREA_ALIASES[code]||[])].map(norm).filter(name=>name.length>2);return names.some(name=>(" "+loc+" ").includes(" "+name+" "));}
 function matching(f){return records.filter(r=>recordMatchesArea(r,f));}
+function isPolishRecord(record){const text=String(record.location||"")+" "+String(record.description||"");return country.value!=="US"&&(/\\b(?:poland|polska|rzeczpospolita)\\b|ma[lł]opolsk|krak[oó]w|nowy s[aą]cz|tarn[oó]w|bochnia|brzesko|gorlice|limanowa|miech[oó]w|my[sś]lenice|nowy targ|olkusz|o[sś]wi[eę]cim|proszowice|wadowice|wieliczka|tatrza[nń]ski|^Parish:/im.test(text));}
 function parishCount(f){
  const names=new Set();
  matching(f).forEach(record=>{
