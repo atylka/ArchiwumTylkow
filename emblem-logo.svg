@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">Archiwum Genealogiczne – Rodzina Tylków</title>
 <defs>
-  <path id="topArc" d="M 75,256 A 181,181 0 0,1 437,256"/>
-  <path id="bottomArc" d="M 75,256 A 181,181 0 0,0 437,256"/>
+  <path id="topArc" d="M 75,256 A 181,181 0 0,0 437,256"/>
+  <path id="bottomArc" d="M 75,256 A 181,181 0 0,1 437,256"/>
 </defs>
 <!-- Transparent outside the seal; no white outer border -->
 <circle cx="256" cy="256" r="248" fill="#ead2a6"/>
