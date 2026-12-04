@@ -4,9 +4,11 @@ const norm=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,
 const categoryNames={births:"Births",deaths:"Deaths",marriages:"Marriages",immigration:"Immigration",photos:"Photographs",notes:"Sources"};
 function yearOf(record){const match=[record.record_date,record.registration_date,record.title,record.description].join(" ").match(/(?:17|18|19|20)\d{2}/);return match?Number(match[0]):null;}
 function parishName(record){const match=String(record.description||"").match(/^Parish:\s*([^\r\n]+)/im);if(!match)return "";const name=match[1].trim();if(!name)return "";if(/\b(civil registry|registry office|urzad stanu cywilnego|urząd stanu cywilnego|\bUSC\b|institution)\b/i.test(name))return "";return name;}
+function isUnitedStatesRecord(record){const location=String(record.location||"");return /\\b(?:united states|united states of america|usa|u\\.s\\.a?\\.)\\b/i.test(location)||/\\b(?:Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\\b/i.test(location);}
 function isPolishRecord(record){
  const location=String(record.location||"");
  const description=String(record.description||"");
+ if(isUnitedStatesRecord(record))return false;
  const polishPlace=/(?:\bpoland\b|\bpolska\b|rzeczpospolita|ma[lł]opolsk|krak[oó]w|nowy s[aą]cz|tarn[oó]w|bochnia|brzesko|chrzan[oó]w|d[aą]browa tarnowska|gorlice|limanowa|miech[oó]w|my[sś]lenice|nowy targ|olkusz|o[sś]wi[eę]cim|proszowice|sucha beskidzka|wadowice|wieliczka|tatrza[nń]ski)/i.test(location);
  const polishRegister=/^Page (?:number|entry):\s*[^\r\n]+$/im.test(description);
  return polishPlace||polishRegister;
